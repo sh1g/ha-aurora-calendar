@@ -20,6 +20,10 @@ import type {
 } from "./types.js";
 import { CONFIG_DEFAULTS } from "./types.js";
 import {
+  applyTypography, loadFontStylesheet, normalizeTypography, TYPOGRAPHY_RANGES,
+  type TypographyFamily, type TypographyNumber,
+} from "./typography.js";
+import {
   draftError as draftErrorFn,
   normalizeDraft as normalizeDraftFn,
 } from "./draft-utils.js";
@@ -178,7 +182,7 @@ export class AuroraCalendarCard extends LitElement {
 
   setConfig(config: AuroraCalendarConfig): void {
     const integration = config.integration || "aurora_calendar";
-    this._config = { ...CONFIG_DEFAULTS, ...config, integration };
+    this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
     this._storageKey = `aurora-calendar-${integration}`;
   }
 
@@ -205,6 +209,10 @@ export class AuroraCalendarCard extends LitElement {
 
   // hass is set by HA on every state change — init view only once, then keep events fresh
   updated(changed: Map<string, unknown>): void {
+    if (changed.has("_config") && this._config) {
+      applyTypography(this, this._config, "view_title_");
+      loadFontStylesheet(this._config.font_stylesheet_url);
+    }
     this._scheduleSettledGridHeightSync();
     if (changed.has("hass") && this.hass && !this._defaultViewLoaded) {
       this._initViewMode();
@@ -2329,8 +2337,9 @@ export class AuroraCalendarCard extends LitElement {
 
     .view-title {
       grid-area: title;
-      font-size: 1.42rem;
-      font-weight: 800;
+      font-size: var(--aurora-view-title-font-size);
+      font-weight: var(--aurora-view-title-font-weight);
+      font-family: var(--aurora-view-title-font-family, inherit);
       color: var(--primary-text-color);
       justify-self: center;
       text-align: center;
@@ -3025,19 +3034,26 @@ export class AuroraCalendarCard extends LitElement {
 // are handled by HA automatically (ha-switch, ha-select, ha-textfield)
 // ------------------------------------------------------------------
 
+const FONT_PRESETS = [
+  "inherit", '"Segoe UI", sans-serif', "Arial, sans-serif", "Georgia, serif",
+  '"Nunito", sans-serif', '"Inter", sans-serif', '"Roboto", sans-serif',
+  '"Open Sans", sans-serif', '"Montserrat", sans-serif', '"Atkinson Hyperlegible Next", sans-serif',
+] as const;
+
 @customElement("aurora-calendar-card-editor")
 export class AuroraCalendarCardEditor extends LitElement {
   @property({ attribute: false }) hass!: HomeAssistant;
   @state() private _config!: AuroraCalendarConfig;
+  @state() private _customFonts = new Set<TypographyFamily>();
 
   setConfig(config: AuroraCalendarConfig): void {
     const integration = config.integration || "aurora_calendar";
-    this._config = { ...CONFIG_DEFAULTS, ...config, integration };
+    this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
   }
 
   private _set(field: keyof AuroraCalendarConfig, value: unknown): void {
     if (!this._config) return;
-    const config = { ...this._config, [field]: value };
+    const config = normalizeTypography({ ...this._config, [field]: value });
     this._config = config;
     this.dispatchEvent(new CustomEvent("config-changed", {
       detail: { config },
@@ -3105,6 +3121,75 @@ export class AuroraCalendarCardEditor extends LitElement {
           @input=${(e: Event) => this._setBoundedNumber(field, e, min, max)}
         />
       </label>
+    `;
+  }
+
+  private _setTypographyNumber(field: TypographyNumber, input: HTMLInputElement | HTMLSelectElement): void {
+    if (!input.value.trim()) return;
+    const value = Number(input.value);
+    const [min, max] = TYPOGRAPHY_RANGES[field];
+    if (Number.isFinite(value) && value >= min && value <= max) this._set(field, value);
+  }
+
+  private _renderTypographyNumber(label: string, field: TypographyNumber, suffix = "") {
+    const [min, max, step] = TYPOGRAPHY_RANGES[field];
+    const value = String(this._config[field]);
+    if (step === 100) {
+      const weights = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
+      return html`
+        <label class="selector-control">
+          <span>${label}</span>
+          <select name=${field} .value=${value}
+            @change=${(e: Event) => this._setTypographyNumber(field, e.target as HTMLSelectElement)}>
+            ${weights.map((weight) => html`<option value=${weight} ?selected=${String(weight) === value}>${weight}</option>`)}
+          </select>
+        </label>
+      `;
+    }
+    return html`
+      <label class="slider-control">
+        <span class="slider-header"><span>${label}</span><output>${value}${suffix}</output></span>
+        <input type="range" name=${field} min=${min} max=${max} step=${step} .value=${value}
+          @input=${(e: Event) => this._setTypographyNumber(field, e.target as HTMLInputElement)} />
+      </label>
+    `;
+  }
+
+  private _renderFontFamily(locale: string, label: string, field: TypographyFamily) {
+    const family = this._config[field];
+    const custom = this._customFonts.has(field) || !FONT_PRESETS.some((preset) => preset === family);
+    const selected = custom ? "custom" : family;
+    return html`
+      <div class="selector-control">
+        <label class="selector-control">
+          <span>${label}</span>
+          <select name=${field} .value=${selected}
+            @change=${(e: Event) => {
+              const value = (e.target as HTMLSelectElement).value;
+              const customFonts = new Set(this._customFonts);
+              if (value === "custom") customFonts.add(field);
+              else if (FONT_PRESETS.some((preset) => preset === value)) {
+                customFonts.delete(field);
+                this._set(field, value);
+              }
+              this._customFonts = customFonts;
+            }}>
+            ${FONT_PRESETS.map((preset) => html`
+              <option value=${preset} ?selected=${preset === selected}>
+                ${preset === "inherit" ? t(locale, "default") : preset}
+              </option>
+            `)}
+            <option value="custom" ?selected=${custom}>${t(locale, "customFont")}</option>
+          </select>
+        </label>
+        ${custom ? html`
+          <label class="selector-control">
+            <span>${t(locale, "customFontStack")}</span>
+            <input type="text" name=${field + "_custom"} .value=${family}
+              @change=${(e: Event) => this._set(field, (e.target as HTMLInputElement).value)} />
+          </label>
+        ` : nothing}
+      </div>
     `;
   }
 
@@ -3279,55 +3364,50 @@ export class AuroraCalendarCardEditor extends LitElement {
             </label>
 
             <div class="event-typography">
-              <label class="selector-control">
-                <span>${t(locale, "eventFontSize")}</span>
-                <ha-selector
-                  .hass=${this.hass}
-                  .selector=${{
-                    select: {
-                      mode: "dropdown",
-                      options: [
-                        { value: "12", label: t(locale, "small") },
-                        { value: "14", label: t(locale, "medium") },
-                        { value: "16", label: t(locale, "large") },
-                        { value: "18", label: t(locale, "extraLarge") },
-                      ],
-                    },
-                  }}
-                  .value=${String(this._config.event_font_size)}
-                  @value-changed=${(e: CustomEvent<{ value?: string }>) => {
-                    const value = Number(e.detail?.value);
-                    if (Number.isInteger(value) && value >= 11 && value <= 24) {
-                      this._set("event_font_size", value);
-                    }
-                  }}
-                ></ha-selector>
-              </label>
-
-              <label class="selector-control">
-                <span>${t(locale, "eventFont")}</span>
-                <ha-selector
-                  .hass=${this.hass}
-                  .selector=${{
-                    select: {
-                      mode: "dropdown",
-                      options: [
-                        { value: "inherit", label: t(locale, "default") },
-                        { value: '"Nunito", "Segoe UI", sans-serif', label: t(locale, "friendlyRounded") },
-                        { value: '"Aptos", "Segoe UI", sans-serif', label: t(locale, "cleanDashboard") },
-                        { value: '"Georgia", serif', label: t(locale, "serif") },
-                      ],
-                    },
-                  }}
-                  .value=${this._config.event_font_family}
-                  @value-changed=${(e: CustomEvent<{ value?: string }>) => {
-                    if (typeof e.detail?.value === "string") {
-                      this._set("event_font_family", e.detail.value);
-                    }
-                  }}
-                ></ha-selector>
-              </label>
+              ${this._renderTypographyNumber(t(locale, "eventFontSize"), "event_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "eventFontWeight"), "event_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "eventFont"), "event_font_family")}
+              ${this._renderTypographyNumber(t(locale, "eventLineHeight"), "event_line_height")}
+              ${this._renderTypographyNumber(t(locale, "eventLetterSpacing"), "event_letter_spacing", " px")}
+              ${this._renderTypographyNumber(t(locale, "eventTimeFontSize"), "event_time_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "eventTimeFontWeight"), "event_time_font_weight")}
             </div>
+          </section>
+
+          <section class="editor-section">
+            <h3>${t(locale, "monthTypography")}</h3>
+            <div class="event-typography">
+              ${this._renderTypographyNumber(t(locale, "monthDayFontSize"), "month_day_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "monthDayFontWeight"), "month_day_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "monthDayFontFamily"), "month_day_font_family")}
+              ${this._renderTypographyNumber(t(locale, "monthWeekdayFontSize"), "month_weekday_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "monthWeekdayFontWeight"), "month_weekday_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "monthWeekdayFontFamily"), "month_weekday_font_family")}
+            </div>
+          </section>
+
+          <section class="editor-section">
+            <h3>${t(locale, "viewTitleTypography")}</h3>
+            <div class="event-typography">
+              ${this._renderTypographyNumber(t(locale, "viewTitleFontSize"), "view_title_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "viewTitleFontWeight"), "view_title_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "viewTitleFontFamily"), "view_title_font_family")}
+            </div>
+          </section>
+
+          <section class="editor-section">
+            <h3>${t(locale, "fontSource")}</h3>
+            <label class="selector-control">
+              <span>${t(locale, "fontStylesheetUrl")}</span>
+              <input type="text" name="font_stylesheet_url" inputmode="url" .value=${this._config.font_stylesheet_url}
+                @change=${(e: Event) => {
+                  const input = e.target as HTMLInputElement;
+                  this._set("font_stylesheet_url", input.value);
+                  input.value = this._config.font_stylesheet_url;
+                }} />
+              <small>${t(locale, "fontStylesheetHelp")}</small>
+            </label>
+            <small>${t(locale, "fontFamilyHelp")}</small>
           </section>
 
           <section class="editor-section">
@@ -3577,6 +3657,19 @@ export class AuroraCalendarCardEditor extends LitElement {
       font-size: 0.78rem;
       font-weight: 600;
       padding: 0 2px;
+    }
+
+    .selector-control select,
+    .selector-control input[type="text"] {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 1px solid var(--divider-color);
+      border-radius: 6px;
+      background: var(--card-background-color);
+      color: var(--primary-text-color);
+      font: inherit;
     }
 
     .text-button {

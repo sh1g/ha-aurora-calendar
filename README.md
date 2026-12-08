@@ -145,6 +145,49 @@ weather_icon_style: static          # static | animated
 
 ---
 
+### Typography
+
+Event title settings apply to timed and all-day events in every view. Time text uses its own size and weight and shares the event family. Month day and weekday settings apply to Month and Biweek. The title settings apply to the centered date range.
+
+| Setting | Default | Range |
+| --- | --- | --- |
+| `event_font_size` | 14 px | 11–24 px |
+| `event_font_weight` | 800 | 400–900, by 100 |
+| `event_line_height` | 1.18 | 1–1.5 |
+| `event_letter_spacing` | 0 px | −1–2 px |
+| `event_time_font_size` | 12 px | 9–24 px |
+| `event_time_font_weight` | 500 | 400–800, by 100 |
+| `month_day_font_size` | 27 px | 18–40 px |
+| `month_day_font_weight` | 800 | 400–900, by 100 |
+| `month_weekday_font_size` | 11 px | 8–20 px |
+| `month_weekday_font_weight` | 600 | 400–900, by 100 |
+| `view_title_font_size` | 23 px | 16–36 px |
+| `view_title_font_weight` | 800 | 400–900, by 100 |
+
+Each `*_font_family` field below defaults to `inherit` and accepts a CSS font-family stack. In the editor, choose a preset or **Custom** and enter the full stack. Presets select a family only. To load a web font, supply the CSS link from Google Fonts or a same-origin `/local/` stylesheet, or make the stylesheet available through a Home Assistant dashboard resource.
+
+```yaml
+event_font_size: 18
+event_font_weight: 600
+event_font_family: inherit
+event_line_height: 1.1
+event_letter_spacing: 0
+event_time_font_size: 12
+event_time_font_weight: 500
+month_day_font_size: 27
+month_day_font_weight: 700
+month_day_font_family: inherit
+month_weekday_font_size: 11
+month_weekday_font_weight: 600
+month_weekday_font_family: inherit
+view_title_font_size: 23
+view_title_font_weight: 700
+view_title_font_family: inherit
+font_stylesheet_url: ""
+```
+
+For example, set `font_stylesheet_url: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"` and `event_font_family: '"Inter", "Segoe UI", sans-serif'`. The browser needs internet access to the Google CSS and font servers. For consistent offline rendering and no external font requests, define your fonts in a local stylesheet such as `/local/fonts/family-fonts.css` and reference the family name in the card. Leave the URL empty to use fonts already available to the browser.
+
 ## Development
 
 ```bash

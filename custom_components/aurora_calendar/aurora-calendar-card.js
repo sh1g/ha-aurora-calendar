@@ -83,6 +83,21 @@ const CONFIG_DEFAULTS = {
     visible_end_hour: 22,
     event_font_size: 14,
     event_font_family: "inherit",
+    event_font_weight: 800,
+    event_line_height: 1.18,
+    event_letter_spacing: 0,
+    event_time_font_size: 12,
+    event_time_font_weight: 500,
+    month_day_font_size: 27,
+    month_day_font_weight: 800,
+    month_day_font_family: "inherit",
+    month_weekday_font_size: 11,
+    month_weekday_font_weight: 600,
+    month_weekday_font_family: "inherit",
+    view_title_font_size: 23,
+    view_title_font_weight: 800,
+    view_title_font_family: "inherit",
+    font_stylesheet_url: "",
     show_calendar_grid_lines: true,
     keep_all_day_events_visible: false,
     wrap_event_titles: false,
@@ -96,6 +111,88 @@ const CONFIG_DEFAULTS = {
     weather_icon_style: "static",
     tap_day_opens_day_view: true,
 };
+
+const TYPOGRAPHY_RANGES = {
+    event_font_size: [11, 24, 1],
+    event_font_weight: [400, 900, 100],
+    event_line_height: [1, 1.5, 0.05],
+    event_letter_spacing: [-1, 2, 0.1],
+    event_time_font_size: [9, 24, 1],
+    event_time_font_weight: [400, 800, 100],
+    month_day_font_size: [18, 40, 1],
+    month_day_font_weight: [400, 900, 100],
+    month_weekday_font_size: [8, 20, 1],
+    month_weekday_font_weight: [400, 900, 100],
+    view_title_font_size: [16, 36, 1],
+    view_title_font_weight: [400, 900, 100],
+};
+const FAMILY_FIELDS = [
+    "event_font_family", "month_day_font_family", "month_weekday_font_family", "view_title_font_family",
+];
+const NUMBER_FIELDS = Object.keys(TYPOGRAPHY_RANGES);
+const STYLE_FIELDS = [...NUMBER_FIELDS, ...FAMILY_FIELDS];
+function normalizeTypography(config) {
+    const result = { ...config };
+    for (const field of NUMBER_FIELDS) {
+        const raw = config[field];
+        const value = typeof raw === "number" || (typeof raw === "string" && raw.trim()) ? Number(raw) : NaN;
+        const [min, max, step] = TYPOGRAPHY_RANGES[field];
+        // YAML can supply intermediate decimal values, including the 1.18 default.
+        const clamped = Math.min(max, Math.max(min, value));
+        result[field] = Number.isFinite(value)
+            ? (step >= 1 ? min + Math.round((clamped - min) / step) * step : clamped)
+            : CONFIG_DEFAULTS[field];
+    }
+    for (const field of FAMILY_FIELDS) {
+        result[field] = typeof config[field] === "string" && config[field].trim()
+            ? config[field] : CONFIG_DEFAULTS[field];
+    }
+    result.font_stylesheet_url = typeof config.font_stylesheet_url === "string" &&
+        resolveFontStylesheet(config.font_stylesheet_url) ? config.font_stylesheet_url.trim() : "";
+    return result;
+}
+function applyTypography(element, config, prefix) {
+    for (const field of STYLE_FIELDS) {
+        if (!field.startsWith(prefix))
+            continue;
+        const unit = field.endsWith("_size") || field === "event_letter_spacing" ? "px" : "";
+        element.style.setProperty(`--aurora-${field.replace(/_/g, "-")}`, `${config[field]}${unit}`);
+    }
+}
+function resolveFontStylesheet(value) {
+    const input = value.trim();
+    if (/[\\\u0000-\u001f\u007f]/.test(input))
+        return;
+    try {
+        const local = input.startsWith("/local/");
+        if (!local && !/^https:\/\//i.test(input))
+            return;
+        const url = local ? new URL(input, document.location.origin) : new URL(input);
+        if (url.username || url.password)
+            return;
+        if (!local && url.protocol !== "https:")
+            return;
+        if (local && (url.origin !== document.location.origin || !url.pathname.startsWith("/local/") ||
+            /%(?:2f|5c|25)/i.test(url.pathname)))
+            return;
+        url.hash = "";
+        return url.href;
+    }
+    catch {
+        return;
+    }
+}
+function loadFontStylesheet(value) {
+    const href = resolveFontStylesheet(value);
+    if (!href || Array.from(document.querySelectorAll('link[rel~="stylesheet"]'))
+        .some((link) => link.href === href))
+        return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.referrerPolicy = "no-referrer";
+    document.head.append(link);
+}
 
 /**
  * Pure helpers for working with the create/edit-event draft state.
@@ -167,6 +264,28 @@ const TRANSLATIONS = {
         dimPastEventsDesc: "Reduces opacity once an event has ended.",
         eventFont: "Event font",
         eventFontSize: "Event font size",
+        eventFontWeight: "Event title weight",
+        eventLineHeight: "Event line height",
+        eventLetterSpacing: "Event letter spacing",
+        eventTimeFontSize: "Event time size",
+        eventTimeFontWeight: "Event time weight",
+        monthTypography: "Month typography",
+        monthDayFontSize: "Day number size",
+        monthDayFontWeight: "Day number weight",
+        monthDayFontFamily: "Day number font family",
+        monthWeekdayFontSize: "Weekday header size",
+        monthWeekdayFontWeight: "Weekday header weight",
+        monthWeekdayFontFamily: "Weekday header font family",
+        viewTitleTypography: "Calendar title typography",
+        viewTitleFontSize: "Title size",
+        viewTitleFontWeight: "Title weight",
+        viewTitleFontFamily: "Title font family",
+        fontSource: "Font source",
+        fontStylesheetUrl: "Font stylesheet URL",
+        fontStylesheetHelp: "Paste a Google Fonts CSS URL or use a /local/ stylesheet. Leave blank to use fonts already available in the browser or Home Assistant.",
+        fontFamilyHelp: "Web fonts need a font stylesheet URL or a Home Assistant dashboard stylesheet resource.",
+        customFont: "Custom",
+        customFontStack: "CSS font-family stack",
         eventDisplay: "Event display",
         extraLarge: "Extra large",
         features: "Features",
@@ -1233,8 +1352,8 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
     _applyAppearanceVars() {
         if (!this.config)
             return;
-        this.style.setProperty("--aurora-event-font-size", `${this.config.event_font_size}px`);
-        this.style.setProperty("--aurora-event-font-family", this.config.event_font_family || "inherit");
+        applyTypography(this, this.config, "event_");
+        applyTypography(this, this.config, "month_");
     }
     render() {
         const today = localToday();
@@ -1572,8 +1691,9 @@ AuroraCalendarMonth.styles = i$3 `
     .col-header {
       text-align: center;
       padding: 8px 0 6px;
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: var(--aurora-month-weekday-font-size);
+      font-weight: var(--aurora-month-weekday-font-weight);
+      font-family: var(--aurora-month-weekday-font-family, inherit);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--secondary-text-color);
@@ -1717,8 +1837,9 @@ AuroraCalendarMonth.styles = i$3 `
     }
 
     .day-num {
-      font-size: var(--aurora-day-num-font-size, 1.7rem);
-      font-weight: 800;
+      font-size: var(--aurora-month-day-font-size);
+      font-weight: var(--aurora-month-day-font-weight);
+      font-family: var(--aurora-month-day-font-family, inherit);
       width: 1.4em;
       height: 1.4em;
       display: flex;
@@ -1740,13 +1861,11 @@ AuroraCalendarMonth.styles = i$3 `
       background: var(--primary-color);
       color: var(--text-primary-color, #fff);
       border-radius: 6px;
-      font-weight: 700;
     }
 
     button.day-num {
       background: none;
       border: none;
-      font-family: inherit;
       cursor: pointer;
       padding: 0;
     }
@@ -1774,7 +1893,7 @@ AuroraCalendarMonth.styles = i$3 `
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .chip.all-day-chip {
@@ -1806,11 +1925,6 @@ AuroraCalendarMonth.styles = i$3 `
       pointer-events: none;
     }
 
-    .chip.all-day-chip .chip-title {
-      font-size: 1em;
-      line-height: 1.05;
-    }
-
     .chip.all-day-chip .event-avatar {
       width: 20px;
       height: 20px;
@@ -1832,14 +1946,18 @@ AuroraCalendarMonth.styles = i$3 `
     }
 
     .chip-title {
-      font-size: 1em;
-      font-weight: 800;
+      font-size: var(--aurora-event-font-size);
+      font-family: var(--aurora-event-font-family, inherit);
+      font-weight: var(--aurora-event-font-weight);
+      line-height: var(--aurora-event-line-height);
+      letter-spacing: var(--aurora-event-letter-spacing);
     }
 
     .chip-time {
       margin-top: 2px;
-      font-size: 0.82em;
-      font-weight: 500;
+      font-size: var(--aurora-event-time-font-size);
+      font-weight: var(--aurora-event-time-font-weight);
+      font-family: var(--aurora-event-font-family, inherit);
       opacity: 0.82;
     }
 
@@ -2029,8 +2147,7 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
     _applyAppearanceVars() {
         if (!this.config)
             return;
-        this.style.setProperty("--aurora-event-font-size", `${this.config.event_font_size}px`);
-        this.style.setProperty("--aurora-event-font-family", this.config.event_font_family || "inherit");
+        applyTypography(this, this.config, "event_");
     }
     render() {
         const today = localToday();
@@ -2569,7 +2686,7 @@ AuroraCalendarWeekBox.styles = i$3 `
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .chip.all-day-chip {
@@ -2601,11 +2718,6 @@ AuroraCalendarWeekBox.styles = i$3 `
       pointer-events: none;
     }
 
-    .chip.all-day-chip .chip-title {
-      font-size: 1em;
-      line-height: 1.05;
-    }
-
     .chip.all-day-chip .event-avatar {
       width: 20px;
       height: 20px;
@@ -2627,14 +2739,18 @@ AuroraCalendarWeekBox.styles = i$3 `
     }
 
     .chip-title {
-      font-size: 1em;
-      font-weight: 800;
+      font-size: var(--aurora-event-font-size);
+      font-family: var(--aurora-event-font-family, inherit);
+      font-weight: var(--aurora-event-font-weight);
+      line-height: var(--aurora-event-line-height);
+      letter-spacing: var(--aurora-event-letter-spacing);
     }
 
     .chip-time {
       margin-top: 2px;
-      font-size: 0.82em;
-      font-weight: 500;
+      font-size: var(--aurora-event-time-font-size);
+      font-weight: var(--aurora-event-time-font-weight);
+      font-family: var(--aurora-event-font-family, inherit);
       opacity: 0.82;
     }
 
@@ -2914,8 +3030,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     _applyAppearanceVars() {
         if (!this.config)
             return;
-        this.style.setProperty("--aurora-event-font-size", `${this.config.event_font_size}px`);
-        this.style.setProperty("--aurora-event-font-family", this.config.event_font_family || "inherit");
+        applyTypography(this, this.config, "event_");
     }
     _syncScrollbarGutter() {
         const scroll = this.shadowRoot?.querySelector(".tg-scroll");
@@ -3140,8 +3255,8 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     // whole lines that fit rather than letting the block grow or the text spill.
     _titleLines(blockHeight, showTimeRow) {
         const fontSize = this.config.event_font_size;
-        const titleLineH = fontSize * 1.15;
-        const timeRowH = showTimeRow ? fontSize * 0.82 * 1.2 + 2 : 0;
+        const titleLineH = fontSize * this.config.event_line_height;
+        const timeRowH = showTimeRow ? this.config.event_time_font_size * 1.2 + 2 : 0;
         const paddingY = 12;
         return Math.max(1, Math.floor((blockHeight - paddingY - timeRowH) / titleLineH));
     }
@@ -3562,14 +3677,15 @@ AuroraCalendarTimeGrid.styles = i$3 `
       overflow: hidden;
       text-overflow: ellipsis;
       margin-bottom: 2px;
-      line-height: 1.5;
-      font-weight: 700;
+      line-height: var(--aurora-event-line-height);
+      font-weight: var(--aurora-event-font-weight);
+      letter-spacing: var(--aurora-event-letter-spacing);
       cursor: pointer;
       background: var(--aurora-chip-bg);
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .wrap-titles .allday-chip {
@@ -3699,7 +3815,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .ev-block:hover {
@@ -3764,7 +3880,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .move-confirm {
@@ -3855,12 +3971,14 @@ AuroraCalendarTimeGrid.styles = i$3 `
     }
 
     .ev-title {
-      font-size: 1em;
-      font-weight: 800;
+      font-size: var(--aurora-event-font-size);
+      font-family: var(--aurora-event-font-family, inherit);
+      font-weight: var(--aurora-event-font-weight);
+      line-height: var(--aurora-event-line-height);
+      letter-spacing: var(--aurora-event-letter-spacing);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.15;
     }
 
     .wrap-titles .ev-title {
@@ -3873,8 +3991,10 @@ AuroraCalendarTimeGrid.styles = i$3 `
 
     .ev-time {
       margin-top: 2px;
-      font-size: 0.82em;
-      font-weight: 500;
+      line-height: 1.2;
+      font-size: var(--aurora-event-time-font-size);
+      font-weight: var(--aurora-event-time-font-weight);
+      font-family: var(--aurora-event-font-family, inherit);
       opacity: 0.82;
       white-space: nowrap;
       overflow: hidden;
@@ -4102,7 +4222,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
     // ------------------------------------------------------------------
     setConfig(config) {
         const integration = config.integration || "aurora_calendar";
-        this._config = { ...CONFIG_DEFAULTS, ...config, integration };
+        this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
         this._storageKey = `aurora-calendar-${integration}`;
     }
     getCardSize() {
@@ -4124,6 +4244,10 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
     }
     // hass is set by HA on every state change — init view only once, then keep events fresh
     updated(changed) {
+        if (changed.has("_config") && this._config) {
+            applyTypography(this, this._config, "view_title_");
+            loadFontStylesheet(this._config.font_stylesheet_url);
+        }
         this._scheduleSettledGridHeightSync();
         if (changed.has("hass") && this.hass && !this._defaultViewLoaded) {
             this._initViewMode();
@@ -6144,8 +6268,9 @@ AuroraCalendarCard.styles = i$3 `
 
     .view-title {
       grid-area: title;
-      font-size: 1.42rem;
-      font-weight: 800;
+      font-size: var(--aurora-view-title-font-size);
+      font-weight: var(--aurora-view-title-font-weight);
+      font-family: var(--aurora-view-title-font-family, inherit);
       color: var(--primary-text-color);
       justify-self: center;
       text-align: center;
@@ -6906,15 +7031,24 @@ AuroraCalendarCard = __decorate([
 // Visual card editor — uses native HA elements so themes and upgrades
 // are handled by HA automatically (ha-switch, ha-select, ha-textfield)
 // ------------------------------------------------------------------
+const FONT_PRESETS = [
+    "inherit", '"Segoe UI", sans-serif', "Arial, sans-serif", "Georgia, serif",
+    '"Nunito", sans-serif', '"Inter", sans-serif', '"Roboto", sans-serif',
+    '"Open Sans", sans-serif', '"Montserrat", sans-serif', '"Atkinson Hyperlegible Next", sans-serif',
+];
 let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
+    constructor() {
+        super(...arguments);
+        this._customFonts = new Set();
+    }
     setConfig(config) {
         const integration = config.integration || "aurora_calendar";
-        this._config = { ...CONFIG_DEFAULTS, ...config, integration };
+        this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
     }
     _set(field, value) {
         if (!this._config)
             return;
-        const config = { ...this._config, [field]: value };
+        const config = normalizeTypography({ ...this._config, [field]: value });
         this._config = config;
         this.dispatchEvent(new CustomEvent("config-changed", {
             detail: { config },
@@ -6963,6 +7097,75 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
           @input=${(e) => this._setBoundedNumber(field, e, min, max)}
         />
       </label>
+    `;
+    }
+    _setTypographyNumber(field, input) {
+        if (!input.value.trim())
+            return;
+        const value = Number(input.value);
+        const [min, max] = TYPOGRAPHY_RANGES[field];
+        if (Number.isFinite(value) && value >= min && value <= max)
+            this._set(field, value);
+    }
+    _renderTypographyNumber(label, field, suffix = "") {
+        const [min, max, step] = TYPOGRAPHY_RANGES[field];
+        const value = String(this._config[field]);
+        if (step === 100) {
+            const weights = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
+            return b `
+        <label class="selector-control">
+          <span>${label}</span>
+          <select name=${field} .value=${value}
+            @change=${(e) => this._setTypographyNumber(field, e.target)}>
+            ${weights.map((weight) => b `<option value=${weight} ?selected=${String(weight) === value}>${weight}</option>`)}
+          </select>
+        </label>
+      `;
+        }
+        return b `
+      <label class="slider-control">
+        <span class="slider-header"><span>${label}</span><output>${value}${suffix}</output></span>
+        <input type="range" name=${field} min=${min} max=${max} step=${step} .value=${value}
+          @input=${(e) => this._setTypographyNumber(field, e.target)} />
+      </label>
+    `;
+    }
+    _renderFontFamily(locale, label, field) {
+        const family = this._config[field];
+        const custom = this._customFonts.has(field) || !FONT_PRESETS.some((preset) => preset === family);
+        const selected = custom ? "custom" : family;
+        return b `
+      <div class="selector-control">
+        <label class="selector-control">
+          <span>${label}</span>
+          <select name=${field} .value=${selected}
+            @change=${(e) => {
+            const value = e.target.value;
+            const customFonts = new Set(this._customFonts);
+            if (value === "custom")
+                customFonts.add(field);
+            else if (FONT_PRESETS.some((preset) => preset === value)) {
+                customFonts.delete(field);
+                this._set(field, value);
+            }
+            this._customFonts = customFonts;
+        }}>
+            ${FONT_PRESETS.map((preset) => b `
+              <option value=${preset} ?selected=${preset === selected}>
+                ${preset === "inherit" ? t(locale, "default") : preset}
+              </option>
+            `)}
+            <option value="custom" ?selected=${custom}>${t(locale, "customFont")}</option>
+          </select>
+        </label>
+        ${custom ? b `
+          <label class="selector-control">
+            <span>${t(locale, "customFontStack")}</span>
+            <input type="text" name=${field + "_custom"} .value=${family}
+              @change=${(e) => this._set(field, e.target.value)} />
+          </label>
+        ` : A}
+      </div>
     `;
     }
     render() {
@@ -7136,55 +7339,50 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </label>
 
             <div class="event-typography">
-              <label class="selector-control">
-                <span>${t(locale, "eventFontSize")}</span>
-                <ha-selector
-                  .hass=${this.hass}
-                  .selector=${{
-            select: {
-                mode: "dropdown",
-                options: [
-                    { value: "12", label: t(locale, "small") },
-                    { value: "14", label: t(locale, "medium") },
-                    { value: "16", label: t(locale, "large") },
-                    { value: "18", label: t(locale, "extraLarge") },
-                ],
-            },
-        }}
-                  .value=${String(this._config.event_font_size)}
-                  @value-changed=${(e) => {
-            const value = Number(e.detail?.value);
-            if (Number.isInteger(value) && value >= 11 && value <= 24) {
-                this._set("event_font_size", value);
-            }
-        }}
-                ></ha-selector>
-              </label>
-
-              <label class="selector-control">
-                <span>${t(locale, "eventFont")}</span>
-                <ha-selector
-                  .hass=${this.hass}
-                  .selector=${{
-            select: {
-                mode: "dropdown",
-                options: [
-                    { value: "inherit", label: t(locale, "default") },
-                    { value: '"Nunito", "Segoe UI", sans-serif', label: t(locale, "friendlyRounded") },
-                    { value: '"Aptos", "Segoe UI", sans-serif', label: t(locale, "cleanDashboard") },
-                    { value: '"Georgia", serif', label: t(locale, "serif") },
-                ],
-            },
-        }}
-                  .value=${this._config.event_font_family}
-                  @value-changed=${(e) => {
-            if (typeof e.detail?.value === "string") {
-                this._set("event_font_family", e.detail.value);
-            }
-        }}
-                ></ha-selector>
-              </label>
+              ${this._renderTypographyNumber(t(locale, "eventFontSize"), "event_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "eventFontWeight"), "event_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "eventFont"), "event_font_family")}
+              ${this._renderTypographyNumber(t(locale, "eventLineHeight"), "event_line_height")}
+              ${this._renderTypographyNumber(t(locale, "eventLetterSpacing"), "event_letter_spacing", " px")}
+              ${this._renderTypographyNumber(t(locale, "eventTimeFontSize"), "event_time_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "eventTimeFontWeight"), "event_time_font_weight")}
             </div>
+          </section>
+
+          <section class="editor-section">
+            <h3>${t(locale, "monthTypography")}</h3>
+            <div class="event-typography">
+              ${this._renderTypographyNumber(t(locale, "monthDayFontSize"), "month_day_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "monthDayFontWeight"), "month_day_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "monthDayFontFamily"), "month_day_font_family")}
+              ${this._renderTypographyNumber(t(locale, "monthWeekdayFontSize"), "month_weekday_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "monthWeekdayFontWeight"), "month_weekday_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "monthWeekdayFontFamily"), "month_weekday_font_family")}
+            </div>
+          </section>
+
+          <section class="editor-section">
+            <h3>${t(locale, "viewTitleTypography")}</h3>
+            <div class="event-typography">
+              ${this._renderTypographyNumber(t(locale, "viewTitleFontSize"), "view_title_font_size", " px")}
+              ${this._renderTypographyNumber(t(locale, "viewTitleFontWeight"), "view_title_font_weight")}
+              ${this._renderFontFamily(locale, t(locale, "viewTitleFontFamily"), "view_title_font_family")}
+            </div>
+          </section>
+
+          <section class="editor-section">
+            <h3>${t(locale, "fontSource")}</h3>
+            <label class="selector-control">
+              <span>${t(locale, "fontStylesheetUrl")}</span>
+              <input type="text" name="font_stylesheet_url" inputmode="url" .value=${this._config.font_stylesheet_url}
+                @change=${(e) => {
+            const input = e.target;
+            this._set("font_stylesheet_url", input.value);
+            input.value = this._config.font_stylesheet_url;
+        }} />
+              <small>${t(locale, "fontStylesheetHelp")}</small>
+            </label>
+            <small>${t(locale, "fontFamilyHelp")}</small>
           </section>
 
           <section class="editor-section">
@@ -7436,6 +7634,19 @@ AuroraCalendarCardEditor.styles = i$3 `
       padding: 0 2px;
     }
 
+    .selector-control select,
+    .selector-control input[type="text"] {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 1px solid var(--divider-color);
+      border-radius: 6px;
+      background: var(--card-background-color);
+      color: var(--primary-text-color);
+      font: inherit;
+    }
+
     .text-button {
       border: 0;
       background: transparent;
@@ -7505,6 +7716,9 @@ __decorate([
 __decorate([
     r()
 ], AuroraCalendarCardEditor.prototype, "_config", void 0);
+__decorate([
+    r()
+], AuroraCalendarCardEditor.prototype, "_customFonts", void 0);
 AuroraCalendarCardEditor = __decorate([
     t$1("aurora-calendar-card-editor")
 ], AuroraCalendarCardEditor);

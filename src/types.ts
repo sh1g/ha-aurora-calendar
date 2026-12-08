@@ -27,6 +27,21 @@ export interface AuroraCalendarConfig {
   visible_end_hour: number;
   event_font_size: number;
   event_font_family: string;
+  event_font_weight: number;
+  event_line_height: number;
+  event_letter_spacing: number;
+  event_time_font_size: number;
+  event_time_font_weight: number;
+  month_day_font_size: number;
+  month_day_font_weight: number;
+  month_day_font_family: string;
+  month_weekday_font_size: number;
+  month_weekday_font_weight: number;
+  month_weekday_font_family: string;
+  view_title_font_size: number;
+  view_title_font_weight: number;
+  view_title_font_family: string;
+  font_stylesheet_url: string;
   show_calendar_grid_lines: boolean;
   keep_all_day_events_visible: boolean;
   wrap_event_titles: boolean;
@@ -56,6 +71,21 @@ export const CONFIG_DEFAULTS: Omit<AuroraCalendarConfig, "type" | "integration">
   visible_end_hour: 22,
   event_font_size: 14,
   event_font_family: "inherit",
+  event_font_weight: 800,
+  event_line_height: 1.18,
+  event_letter_spacing: 0,
+  event_time_font_size: 12,
+  event_time_font_weight: 500,
+  month_day_font_size: 27,
+  month_day_font_weight: 800,
+  month_day_font_family: "inherit",
+  month_weekday_font_size: 11,
+  month_weekday_font_weight: 600,
+  month_weekday_font_family: "inherit",
+  view_title_font_size: 23,
+  view_title_font_weight: 800,
+  view_title_font_family: "inherit",
+  font_stylesheet_url: "",
   show_calendar_grid_lines: true,
   keep_all_day_events_visible: false,
   wrap_event_titles: false,

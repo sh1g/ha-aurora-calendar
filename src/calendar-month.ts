@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, WeatherByDate, WeekStart } from "./types.js";
 import { contrastText, shadeColor } from "./color-utils.js";
+import { applyTypography } from "./typography.js";
 import { eventHasConcluded } from "./event-utils.js";
 import { dateKey, localToday } from "./utils.js";
 import { formatWeekday, t } from "./localize.js";
@@ -77,8 +78,8 @@ export class AuroraCalendarMonth extends LitElement {
 
   private _applyAppearanceVars(): void {
     if (!this.config) return;
-    this.style.setProperty("--aurora-event-font-size", `${this.config.event_font_size}px`);
-    this.style.setProperty("--aurora-event-font-family", this.config.event_font_family || "inherit");
+    applyTypography(this, this.config, "event_");
+    applyTypography(this, this.config, "month_");
   }
 
   render() {
@@ -441,8 +442,9 @@ export class AuroraCalendarMonth extends LitElement {
     .col-header {
       text-align: center;
       padding: 8px 0 6px;
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: var(--aurora-month-weekday-font-size);
+      font-weight: var(--aurora-month-weekday-font-weight);
+      font-family: var(--aurora-month-weekday-font-family, inherit);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--secondary-text-color);
@@ -586,8 +588,9 @@ export class AuroraCalendarMonth extends LitElement {
     }
 
     .day-num {
-      font-size: var(--aurora-day-num-font-size, 1.7rem);
-      font-weight: 800;
+      font-size: var(--aurora-month-day-font-size);
+      font-weight: var(--aurora-month-day-font-weight);
+      font-family: var(--aurora-month-day-font-family, inherit);
       width: 1.4em;
       height: 1.4em;
       display: flex;
@@ -609,13 +612,11 @@ export class AuroraCalendarMonth extends LitElement {
       background: var(--primary-color);
       color: var(--text-primary-color, #fff);
       border-radius: 6px;
-      font-weight: 700;
     }
 
     button.day-num {
       background: none;
       border: none;
-      font-family: inherit;
       cursor: pointer;
       padding: 0;
     }
@@ -643,7 +644,7 @@ export class AuroraCalendarMonth extends LitElement {
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .chip.all-day-chip {
@@ -675,11 +676,6 @@ export class AuroraCalendarMonth extends LitElement {
       pointer-events: none;
     }
 
-    .chip.all-day-chip .chip-title {
-      font-size: 1em;
-      line-height: 1.05;
-    }
-
     .chip.all-day-chip .event-avatar {
       width: 20px;
       height: 20px;
@@ -701,14 +697,18 @@ export class AuroraCalendarMonth extends LitElement {
     }
 
     .chip-title {
-      font-size: 1em;
-      font-weight: 800;
+      font-size: var(--aurora-event-font-size);
+      font-family: var(--aurora-event-font-family, inherit);
+      font-weight: var(--aurora-event-font-weight);
+      line-height: var(--aurora-event-line-height);
+      letter-spacing: var(--aurora-event-letter-spacing);
     }
 
     .chip-time {
       margin-top: 2px;
-      font-size: 0.82em;
-      font-weight: 500;
+      font-size: var(--aurora-event-time-font-size);
+      font-weight: var(--aurora-event-time-font-weight);
+      font-family: var(--aurora-event-font-family, inherit);
       opacity: 0.82;
     }
 

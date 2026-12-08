@@ -24,6 +24,28 @@ type TranslationKey =
   | "dimPastEventsDesc"
   | "eventFont"
   | "eventFontSize"
+  | "eventFontWeight"
+  | "eventLineHeight"
+  | "eventLetterSpacing"
+  | "eventTimeFontSize"
+  | "eventTimeFontWeight"
+  | "monthTypography"
+  | "monthDayFontSize"
+  | "monthDayFontWeight"
+  | "monthDayFontFamily"
+  | "monthWeekdayFontSize"
+  | "monthWeekdayFontWeight"
+  | "monthWeekdayFontFamily"
+  | "viewTitleTypography"
+  | "viewTitleFontSize"
+  | "viewTitleFontWeight"
+  | "viewTitleFontFamily"
+  | "fontSource"
+  | "fontStylesheetUrl"
+  | "fontStylesheetHelp"
+  | "fontFamilyHelp"
+  | "customFont"
+  | "customFontStack"
   | "extraLarge"
   | "features"
   | "filters"
@@ -134,6 +156,28 @@ const TRANSLATIONS: Record<string, TranslationMap> = {
     dimPastEventsDesc: "Reduces opacity once an event has ended.",
     eventFont: "Event font",
     eventFontSize: "Event font size",
+    eventFontWeight: "Event title weight",
+    eventLineHeight: "Event line height",
+    eventLetterSpacing: "Event letter spacing",
+    eventTimeFontSize: "Event time size",
+    eventTimeFontWeight: "Event time weight",
+    monthTypography: "Month typography",
+    monthDayFontSize: "Day number size",
+    monthDayFontWeight: "Day number weight",
+    monthDayFontFamily: "Day number font family",
+    monthWeekdayFontSize: "Weekday header size",
+    monthWeekdayFontWeight: "Weekday header weight",
+    monthWeekdayFontFamily: "Weekday header font family",
+    viewTitleTypography: "Calendar title typography",
+    viewTitleFontSize: "Title size",
+    viewTitleFontWeight: "Title weight",
+    viewTitleFontFamily: "Title font family",
+    fontSource: "Font source",
+    fontStylesheetUrl: "Font stylesheet URL",
+    fontStylesheetHelp: "Paste a Google Fonts CSS URL or use a /local/ stylesheet. Leave blank to use fonts already available in the browser or Home Assistant.",
+    fontFamilyHelp: "Web fonts need a font stylesheet URL or a Home Assistant dashboard stylesheet resource.",
+    customFont: "Custom",
+    customFontStack: "CSS font-family stack",
     eventDisplay: "Event display",
     extraLarge: "Extra large",
     features: "Features",

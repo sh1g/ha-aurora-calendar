@@ -2,6 +2,7 @@ import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, ViewMode, WeatherByDate } from "./types.js";
 import { contrastText, shadeColor } from "./color-utils.js";
+import { applyTypography } from "./typography.js";
 import { eventHasConcluded } from "./event-utils.js";
 import { dateKey, localToday } from "./utils.js";
 import { formatMonth, formatWeekday, t } from "./localize.js";
@@ -123,8 +124,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
   private _applyAppearanceVars(): void {
     if (!this.config) return;
-    this.style.setProperty("--aurora-event-font-size", `${this.config.event_font_size}px`);
-    this.style.setProperty("--aurora-event-font-family", this.config.event_font_family || "inherit");
+    applyTypography(this, this.config, "event_");
   }
 
   private _syncScrollbarGutter(): void {
@@ -354,8 +354,8 @@ export class AuroraCalendarTimeGrid extends LitElement {
   // whole lines that fit rather than letting the block grow or the text spill.
   private _titleLines(blockHeight: number, showTimeRow: boolean): number {
     const fontSize = this.config.event_font_size;
-    const titleLineH = fontSize * 1.15;
-    const timeRowH = showTimeRow ? fontSize * 0.82 * 1.2 + 2 : 0;
+    const titleLineH = fontSize * this.config.event_line_height;
+    const timeRowH = showTimeRow ? this.config.event_time_font_size * 1.2 + 2 : 0;
     const paddingY = 12;
     return Math.max(1, Math.floor((blockHeight - paddingY - timeRowH) / titleLineH));
   }
@@ -875,14 +875,15 @@ export class AuroraCalendarTimeGrid extends LitElement {
       overflow: hidden;
       text-overflow: ellipsis;
       margin-bottom: 2px;
-      line-height: 1.5;
-      font-weight: 700;
+      line-height: var(--aurora-event-line-height);
+      font-weight: var(--aurora-event-font-weight);
+      letter-spacing: var(--aurora-event-letter-spacing);
       cursor: pointer;
       background: var(--aurora-chip-bg);
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .wrap-titles .allday-chip {
@@ -1012,7 +1013,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .ev-block:hover {
@@ -1077,7 +1078,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .move-confirm {
@@ -1168,12 +1169,14 @@ export class AuroraCalendarTimeGrid extends LitElement {
     }
 
     .ev-title {
-      font-size: 1em;
-      font-weight: 800;
+      font-size: var(--aurora-event-font-size);
+      font-family: var(--aurora-event-font-family, inherit);
+      font-weight: var(--aurora-event-font-weight);
+      line-height: var(--aurora-event-line-height);
+      letter-spacing: var(--aurora-event-letter-spacing);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.15;
     }
 
     .wrap-titles .ev-title {
@@ -1186,8 +1189,10 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
     .ev-time {
       margin-top: 2px;
-      font-size: 0.82em;
-      font-weight: 500;
+      line-height: 1.2;
+      font-size: var(--aurora-event-time-font-size);
+      font-weight: var(--aurora-event-time-font-weight);
+      font-family: var(--aurora-event-font-family, inherit);
       opacity: 0.82;
       white-space: nowrap;
       overflow: hidden;

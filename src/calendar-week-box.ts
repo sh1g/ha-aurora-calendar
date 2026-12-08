@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, WeatherByDate } from "./types.js";
 import { contrastText, shadeColor } from "./color-utils.js";
+import { applyTypography } from "./typography.js";
 import { eventHasConcluded } from "./event-utils.js";
 import { dateKey, localToday } from "./utils.js";
 import { formatFullWeekRange, formatMonth, formatWeekday, t } from "./localize.js";
@@ -72,8 +73,7 @@ export class AuroraCalendarWeekBox extends LitElement {
 
   private _applyAppearanceVars(): void {
     if (!this.config) return;
-    this.style.setProperty("--aurora-event-font-size", `${this.config.event_font_size}px`);
-    this.style.setProperty("--aurora-event-font-family", this.config.event_font_family || "inherit");
+    applyTypography(this, this.config, "event_");
   }
 
   render() {
@@ -636,7 +636,7 @@ export class AuroraCalendarWeekBox extends LitElement {
       border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
-      font-family: var(--aurora-event-font-family);
+      font-family: var(--aurora-event-font-family, inherit);
     }
 
     .chip.all-day-chip {
@@ -668,11 +668,6 @@ export class AuroraCalendarWeekBox extends LitElement {
       pointer-events: none;
     }
 
-    .chip.all-day-chip .chip-title {
-      font-size: 1em;
-      line-height: 1.05;
-    }
-
     .chip.all-day-chip .event-avatar {
       width: 20px;
       height: 20px;
@@ -694,14 +689,18 @@ export class AuroraCalendarWeekBox extends LitElement {
     }
 
     .chip-title {
-      font-size: 1em;
-      font-weight: 800;
+      font-size: var(--aurora-event-font-size);
+      font-family: var(--aurora-event-font-family, inherit);
+      font-weight: var(--aurora-event-font-weight);
+      line-height: var(--aurora-event-line-height);
+      letter-spacing: var(--aurora-event-letter-spacing);
     }
 
     .chip-time {
       margin-top: 2px;
-      font-size: 0.82em;
-      font-weight: 500;
+      font-size: var(--aurora-event-time-font-size);
+      font-weight: var(--aurora-event-time-font-weight);
+      font-family: var(--aurora-event-font-family, inherit);
       opacity: 0.82;
     }
 
