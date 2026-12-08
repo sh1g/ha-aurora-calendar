@@ -1,4 +1,5 @@
 import type { AuroraDayStyleRule, AuroraEventStyleRule } from "./style-rules.js";
+import type { DayMediaRule } from "./day-media.js";
 
 export type ViewMode = "Month" | "Week" | "Biweek" | "Today" | "Next 7 Days";
 
@@ -34,6 +35,11 @@ export interface AuroraCalendarConfig {
   event_font_family: string;
   event_styles: AuroraEventStyleRule[];
   day_styles: AuroraDayStyleRule[];
+  day_media?: DayMediaRule[];
+  day_media_badge_size?: number;
+  day_media_badge_gap?: number;
+  day_media_max_badges?: number;
+  day_media_background_opacity?: number;
   event_font_weight: number;
   event_line_height: number;
   event_letter_spacing: number;
@@ -83,6 +89,10 @@ export const CONFIG_DEFAULTS: Omit<AuroraCalendarConfig, "type" | "integration">
   event_font_family: "inherit",
   event_styles: [],
   day_styles: [],
+  day_media: [],
+  day_media_badge_size: 30,
+  day_media_badge_gap: 4,
+  day_media_max_badges: 3,
   event_font_weight: 800,
   event_line_height: 1.18,
   event_letter_spacing: 0,

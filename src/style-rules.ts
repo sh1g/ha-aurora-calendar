@@ -80,8 +80,7 @@ function booleanMatch(expected: unknown, actual: boolean): MatchResult {
   return typeof expected === "boolean" ? expected === actual : undefined;
 }
 
-function matchEvent(rule: unknown, event: CalendarEvent, now: Date, depth = 0): MatchResult {
-  return matchRule(rule, (key, value) => {
+function eventField(key: string, value: unknown, event: CalendarEvent, now: Date): MatchResult {
     switch (key) {
       case "calendar": return matchText(event.calendarEntity, value);
       case "title": return matchText(event.title, value);
@@ -91,7 +90,10 @@ function matchEvent(rule: unknown, event: CalendarEvent, now: Date, depth = 0): 
       case "past": return booleanMatch(value, eventHasConcluded(event, now));
       default: return undefined;
     }
-  }, depth);
+}
+
+function matchEvent(rule: unknown, event: CalendarEvent, now: Date, depth = 0): MatchResult {
+  return matchRule(rule, (key, value) => eventField(key, value, event, now), depth);
 }
 
 export function matchesEvent(rule: EventMatch, event: CalendarEvent, now = new Date()): boolean {
@@ -108,6 +110,12 @@ function weekdayIndex(value: unknown): number {
 }
 
 export function matchesDay(rule: DayMatch, day: Date, events: readonly CalendarEvent[], now = new Date()): boolean {
+  return matchDayContext(rule, day, events, now);
+}
+
+export function matchDayContext(
+  rule: unknown, day: Date, events: readonly CalendarEvent[], now: Date, event?: CalendarEvent,
+): boolean {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const date = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
   const weekday = day.getDay();
@@ -115,7 +123,7 @@ export function matchesDay(rule: DayMatch, day: Date, events: readonly CalendarE
   return matchRule(rule, (key, value, depth) => {
     switch (key) {
       case "today": return booleanMatch(value, date === today);
-      case "past": return booleanMatch(value, date < today);
+      case "past": return event ? eventField(key, value, event, now) : booleanMatch(value, date < today);
       case "future": return booleanMatch(value, date > today);
       case "weekend": return booleanMatch(value, weekend);
       case "weekday": return booleanMatch(value, !weekend);
@@ -132,7 +140,7 @@ export function matchesDay(rule: DayMatch, day: Date, events: readonly CalendarE
         if (results.includes(undefined)) return undefined;
         return results.some(Boolean) !== none;
       }
-      default: return undefined;
+      default: return event ? eventField(key, value, event, now) : undefined;
     }
   }) === true;
 }

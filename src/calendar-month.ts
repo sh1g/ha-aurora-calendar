@@ -3,6 +3,8 @@ import { customElement, property } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, WeatherByDate, WeekStart } from "./types.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { EventTitleFit } from "./event-title-fit.js";
+import { normalizeDayMedia, resolveDayMedia } from "./day-media.js";
+import { dayMediaCss, renderDayBackground, renderDayBadges } from "./day-media-rendering.js";
 import { cornerIconClass, dayCellStyle, eventAppearanceCss, eventAppearanceMap, eventChipStyle, eventTitle } from "./style-rendering.js";
 import { resolveDayStyle, type EventAppearance } from "./style-rules.js";
 import { applyTypography } from "./typography.js";
@@ -78,6 +80,11 @@ export class AuroraCalendarMonth extends LitElement {
   @property({ type: Boolean }) dayClickable = false;
   private _autoScrollKey = "";
   private _eventAppearance = new Map<CalendarEvent, EventAppearance>();
+  private _dayMedia = normalizeDayMedia({});
+
+  protected willUpdate(changed: Map<string, unknown>): void {
+    if (changed.has("config")) this._dayMedia = normalizeDayMedia(this.config);
+  }
 
   updated(): void {
     this._applyAppearanceVars();
@@ -116,6 +123,8 @@ export class AuroraCalendarMonth extends LitElement {
                 day.getFullYear() === this.currentYear);
             const isPast = day < today && !isToday;
             const events = this._eventsOn(day);
+            const media = resolveDayMedia(this._dayMedia, day, events, days[0], days[days.length - 1], now);
+            const topBadges = renderDayBadges(media.badges, "top", this._dayMedia.badgeGap);
             const dayStyle = resolveDayStyle(this.config.day_styles, day, events, now);
             const first = events[0];
             const tint = first ? this._eventAppearance.get(first)?.background_color ?? first.color : undefined;
@@ -128,9 +137,10 @@ export class AuroraCalendarMonth extends LitElement {
             return html`
               <div
                 style=${styleMap(dayCellStyle(dayStyle, tint))}
-                class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""}"
+                class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""} ${media.background ? "has-day-media" : ""}"
               >
-                <div class="day-meta">
+                ${renderDayBackground(media.background)}
+                <div class="day-meta ${media.badges.some((badge) => badge.position.startsWith("top")) ? "has-top-badges" : ""} ${weather ? "has-weather" : ""}">
                   ${this.dayClickable
                     ? html`<button
                         class="day-num clickable ${isToday ? "circle" : ""}"
@@ -154,6 +164,7 @@ export class AuroraCalendarMonth extends LitElement {
                       <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
                     </button>
                   ` : ""}
+                  ${topBadges}
                 </div>
                 <div class="events-wrap">
                   <div
@@ -171,6 +182,7 @@ export class AuroraCalendarMonth extends LitElement {
                   ${grouped.activeTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   </div>
                 </div>
+                ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap)}
               </div>
             `;
           })}
@@ -428,6 +440,7 @@ export class AuroraCalendarMonth extends LitElement {
 
   static styles = css`
     ${eventAppearanceCss}
+    ${dayMediaCss}
     :host {
       display: block;
       height: 100%;

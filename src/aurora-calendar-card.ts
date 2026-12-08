@@ -23,6 +23,7 @@ import {
   applyTypography, loadFontStylesheet, normalizeTypography, TYPOGRAPHY_RANGES,
   type TypographyFamily, type TypographyNumber,
 } from "./typography.js";
+import { renderDayMediaEditor } from "./day-media-editor.js";
 import {
   draftError as draftErrorFn,
   normalizeDraft as normalizeDraftFn,
@@ -3392,6 +3393,11 @@ export class AuroraCalendarCardEditor extends LitElement {
               ${this._renderTypographyNumber(t(locale, "eventTimeFontWeight"), "event_time_font_weight")}
             </div>
           </section>
+
+          ${renderDayMediaEditor(
+            Array.isArray(this._config.day_media) ? this._config.day_media : [],
+            (rules) => this._set("day_media", rules),
+          )}
 
           <section class="editor-section">
             <h3>${t(locale, "monthTypography")}</h3>
