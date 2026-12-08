@@ -114,7 +114,7 @@ export class AuroraCalendarMonth extends LitElement {
         <div class="col-headers">
           ${dayHeaders.map((d) => html`<div class="col-header">${d}</div>`)}
         </div>
-        <div class="cells ${this.config.height_mode === "natural" ? "natural-rows" : ""}">
+        <div class="cells">
           ${days.map((day) => {
             const isToday = sameDay(day, today);
             const isCurrent =
@@ -480,20 +480,13 @@ export class AuroraCalendarMonth extends LitElement {
     .cells {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      /* Constrained cards must fit their rows inside the clipping viewport. */
-      grid-auto-rows: minmax(48px, 1fr);
+      grid-auto-rows: 1fr;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-    }
-
-    .cells.natural-rows {
-      grid-auto-rows: minmax(72px, 1fr);
-      overflow-y: visible;
     }
 
     .cell {
-      min-height: 0;
+      min-height: 72px;
       padding: 6px;
       border-right: 1px solid var(--divider-color, #e0e0e0);
       border-bottom: 1px solid var(--divider-color, #e0e0e0);

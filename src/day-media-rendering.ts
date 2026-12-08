@@ -13,22 +13,30 @@ function markCachedImage(element?: Element): void {
 export function renderDayBackground(media?: Background) {
   if (!media) return nothing;
   const watermark = media.render_mode === "watermark";
-  const align = media.position.includes("top") ? "start" : media.position.includes("bottom") ? "end" : "center";
-  const justify = media.position.includes("left") ? "start" : media.position.includes("right") ? "end" : "center";
-  return keyed(media.source, html`<div class="day-media-background" aria-hidden="true"
-    data-mode=${media.render_mode} style=${styleMap({ mixBlendMode: media.blend_mode, opacity: media.opacity })}>
-    <span class="day-media-image" style=${styleMap({
+  const x = media.position.includes("left") ? 0 : media.position.includes("right") ? 100 : 50;
+  const y = media.position.includes("top") ? 0 : media.position.includes("bottom") ? 100 : 50;
+  return keyed(`${media.render_mode}:${media.source}`, html`
+    <div class="day-media-background" aria-hidden="true"
+      data-mode=${media.render_mode} style=${styleMap({ mixBlendMode: media.blend_mode, opacity: media.opacity })}>
+      ${watermark ? html`<img class="day-media-watermark" alt="" src=${media.source} style=${styleMap({
+        "--day-media-scale": `${media.scale}%`,
+        left: `${x}%`,
+        top: `${y}%`,
+        transform: `translate(-${x}%, -${y}%)`,
+        objectPosition: `${x}% ${y}%`,
+        objectFit: media.object_fit,
+      })}
+        @error=${(event: Event) => { (event.currentTarget as HTMLImageElement).hidden = true; }}
+      >` : html`<span class="day-media-fill" style=${styleMap({
       "--day-media-image": `url(${JSON.stringify(media.source)})`,
-      "--day-media-scale": watermark ? `${media.scale}%` : "100%",
-      alignSelf: watermark ? align : undefined,
-      justifySelf: watermark ? justify : undefined,
-      backgroundPosition: watermark ? "center" : media.position,
+      backgroundPosition: media.position,
       backgroundSize: media.size,
       backgroundRepeat: media.repeat,
     })}></span><img hidden alt="" src=${media.source}
     @load=${(event: Event) => (event.currentTarget as HTMLImageElement).parentElement?.setAttribute("data-loaded", "")}
     ${ref(markCachedImage)}
-  ></div>`);
+  >`}
+    </div>`);
 }
 
 export function renderDayBadges(badges: readonly Badge[], edge: "top" | "bottom", gap: number) {
@@ -58,25 +66,28 @@ export function renderDayBadges(badges: readonly Badge[], edge: "top" | "bottom"
 
 export const dayMediaCss = css`
   .cell.has-day-media { isolation: isolate; }
-  .cell.has-day-media::before { z-index: -1; }
-  .day-media-background {
+  .cell.has-day-media::before { z-index: 1; }
+  .cell.has-day-media > .events-wrap { z-index: 2; }
+  .cell.has-day-media > .day-meta { z-index: 3; }
+  .cell.has-day-media > .day-media-badges { position: relative; z-index: 3; }
+  .cell > .day-media-background {
     position: absolute;
     inset: 0;
-    z-index: -2;
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    z-index: 0;
     overflow: hidden;
     pointer-events: none;
   }
-  .day-media-image {
-    width: 100%;
-    height: 100%;
+  .day-media-fill {
+    position: absolute;
+    inset: 0;
   }
-  .day-media-background[data-mode="watermark"] .day-media-image {
+  .day-media-watermark {
+    position: absolute;
     width: clamp(min(12px, 100%), var(--day-media-scale), 100%);
     height: clamp(min(12px, 100%), var(--day-media-scale), 100%);
   }
-  .day-media-background[data-loaded] .day-media-image { background-image: var(--day-media-image); }
+  .day-media-watermark[hidden] { display: none; }
+  .day-media-background[data-loaded] .day-media-fill { background-image: var(--day-media-image); }
   .day-meta.has-top-badges:not(.has-weather) {
     display: flex;
     align-items: center;

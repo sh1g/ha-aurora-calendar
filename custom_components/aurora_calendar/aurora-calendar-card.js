@@ -1929,22 +1929,30 @@ function renderDayBackground(media) {
     if (!media)
         return A;
     const watermark = media.render_mode === "watermark";
-    const align = media.position.includes("top") ? "start" : media.position.includes("bottom") ? "end" : "center";
-    const justify = media.position.includes("left") ? "start" : media.position.includes("right") ? "end" : "center";
-    return i(media.source, b `<div class="day-media-background" aria-hidden="true"
-    data-mode=${media.render_mode} style=${o$2({ mixBlendMode: media.blend_mode, opacity: media.opacity })}>
-    <span class="day-media-image" style=${o$2({
+    const x = media.position.includes("left") ? 0 : media.position.includes("right") ? 100 : 50;
+    const y = media.position.includes("top") ? 0 : media.position.includes("bottom") ? 100 : 50;
+    return i(`${media.render_mode}:${media.source}`, b `
+    <div class="day-media-background" aria-hidden="true"
+      data-mode=${media.render_mode} style=${o$2({ mixBlendMode: media.blend_mode, opacity: media.opacity })}>
+      ${watermark ? b `<img class="day-media-watermark" alt="" src=${media.source} style=${o$2({
+        "--day-media-scale": `${media.scale}%`,
+        left: `${x}%`,
+        top: `${y}%`,
+        transform: `translate(-${x}%, -${y}%)`,
+        objectPosition: `${x}% ${y}%`,
+        objectFit: media.object_fit,
+    })}
+        @error=${(event) => { event.currentTarget.hidden = true; }}
+      >` : b `<span class="day-media-fill" style=${o$2({
         "--day-media-image": `url(${JSON.stringify(media.source)})`,
-        "--day-media-scale": watermark ? `${media.scale}%` : "100%",
-        alignSelf: watermark ? align : undefined,
-        justifySelf: watermark ? justify : undefined,
-        backgroundPosition: watermark ? "center" : media.position,
+        backgroundPosition: media.position,
         backgroundSize: media.size,
         backgroundRepeat: media.repeat,
     })}></span><img hidden alt="" src=${media.source}
     @load=${(event) => event.currentTarget.parentElement?.setAttribute("data-loaded", "")}
     ${n(markCachedImage)}
-  ></div>`);
+  >`}
+    </div>`);
 }
 function renderDayBadges(badges, edge, gap) {
     const group = (side) => badges.filter((badge) => badge.position === `${edge}_${side}`)
@@ -1973,25 +1981,28 @@ function renderDayBadges(badges, edge, gap) {
 }
 const dayMediaCss = i$6 `
   .cell.has-day-media { isolation: isolate; }
-  .cell.has-day-media::before { z-index: -1; }
-  .day-media-background {
+  .cell.has-day-media::before { z-index: 1; }
+  .cell.has-day-media > .events-wrap { z-index: 2; }
+  .cell.has-day-media > .day-meta { z-index: 3; }
+  .cell.has-day-media > .day-media-badges { position: relative; z-index: 3; }
+  .cell > .day-media-background {
     position: absolute;
     inset: 0;
-    z-index: -2;
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    z-index: 0;
     overflow: hidden;
     pointer-events: none;
   }
-  .day-media-image {
-    width: 100%;
-    height: 100%;
+  .day-media-fill {
+    position: absolute;
+    inset: 0;
   }
-  .day-media-background[data-mode="watermark"] .day-media-image {
+  .day-media-watermark {
+    position: absolute;
     width: clamp(min(12px, 100%), var(--day-media-scale), 100%);
     height: clamp(min(12px, 100%), var(--day-media-scale), 100%);
   }
-  .day-media-background[data-loaded] .day-media-image { background-image: var(--day-media-image); }
+  .day-media-watermark[hidden] { display: none; }
+  .day-media-background[data-loaded] .day-media-fill { background-image: var(--day-media-image); }
   .day-meta.has-top-badges:not(.has-weather) {
     display: flex;
     align-items: center;
@@ -2215,7 +2226,7 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
         <div class="col-headers">
           ${dayHeaders.map((d) => b `<div class="col-header">${d}</div>`)}
         </div>
-        <div class="cells ${this.config.height_mode === "natural" ? "natural-rows" : ""}">
+        <div class="cells">
           ${days.map((day) => {
             const isToday = sameDay$2(day, today);
             const isCurrent = !this.dimOtherMonths ||
@@ -2559,20 +2570,13 @@ AuroraCalendarMonth.styles = i$6 `
     .cells {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      /* Constrained cards must fit their rows inside the clipping viewport. */
-      grid-auto-rows: minmax(48px, 1fr);
+      grid-auto-rows: 1fr;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-    }
-
-    .cells.natural-rows {
-      grid-auto-rows: minmax(72px, 1fr);
-      overflow-y: visible;
     }
 
     .cell {
-      min-height: 0;
+      min-height: 72px;
       padding: 6px;
       border-right: 1px solid var(--divider-color, #e0e0e0);
       border-bottom: 1px solid var(--divider-color, #e0e0e0);

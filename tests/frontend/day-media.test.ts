@@ -186,18 +186,15 @@ it.each(["Month", "Biweek"])("renders layered media and separate badge space in 
   await calendar.updateComplete;
   const cell = calendar.shadowRoot!.querySelector<HTMLElement>(".cell.today")!;
   const backdrop = cell.querySelector(".day-media-background")!;
-  const image = backdrop.querySelector<HTMLElement>(".day-media-image")!;
+  const image = backdrop.querySelector<HTMLImageElement>(".day-media-watermark")!;
   expect(backdrop.parentElement).toBe(cell);
+  expect(backdrop.closest(".events-wrap, .events-scroll, .all-day-stack")).toBeNull();
   expect(backdrop.getAttribute("data-mode")).toBe("watermark");
   expect(image.style.getPropertyValue("--day-media-scale")).toBe("50%");
-  expect(image.style.backgroundSize).toBe("contain");
-  expect(image.style.justifySelf).toBe("end");
-  expect(image.style.alignSelf).toBe("end");
-  expect(backdrop.hasAttribute("data-loaded")).toBe(false);
-  backdrop.querySelector("img")!.dispatchEvent(new Event("error"));
-  expect(backdrop.hasAttribute("data-loaded")).toBe(false);
-  backdrop.querySelector("img")!.dispatchEvent(new Event("load"));
-  expect(backdrop.hasAttribute("data-loaded")).toBe(true);
+  expect(image.style.objectFit).toBe("contain");
+  expect(image.style.objectPosition).toBe("100% 100%");
+  expect(image.style.transform).toBe("translate(-100%, -100%)");
+  expect(image.hidden).toBe(false);
   const photos = cell.querySelectorAll<HTMLImageElement>(".day-media-badge");
   expect(photos).toHaveLength(2);
   expect(photos[0].parentElement?.style.gap).toBe("4px");
@@ -222,16 +219,45 @@ it.each(["Month", "Biweek"])("renders layered media and separate badge space in 
   expect(await layout(900)).toBe("14px");
   expect(cell.querySelector(".day-media-background")).toBe(backdrop);
   expect(cell.querySelectorAll(".day-media-background")).toHaveLength(1);
-  expect(backdrop.hasAttribute("data-loaded")).toBe(true);
+  expect(image.hidden).toBe(false);
   expect((backdrop as HTMLElement).style.opacity).toBe("0.07");
-  expect(image.style.alignSelf).toBe("end");
-  expect(image.style.justifySelf).toBe("end");
+  expect(image.style.left).toBe("100%");
+  expect(image.style.top).toBe("100%");
   expect(cell.querySelectorAll(".day-media-badge")).toHaveLength(2);
   expect(dayMediaCss.cssText).toContain("clamp(min(12px, 100%), var(--day-media-scale), 100%)");
-  expect(AuroraCalendarMonth.styles.cssText).toContain("grid-auto-rows: minmax(48px, 1fr)");
-  expect(dayMediaCss.cssText).toMatch(/day-media-background\s*\{[^}]*z-index: -2[^}]*overflow: hidden/);
-  expect(dayMediaCss.cssText).toMatch(/has-day-media::before\s*\{[^}]*z-index: -1/);
+  expect(AuroraCalendarMonth.styles.cssText).toContain("grid-auto-rows: 1fr");
+  expect(dayMediaCss.cssText).toMatch(/\.cell > \.day-media-background\s*\{[^}]*position: absolute;[^}]*inset: 0;[^}]*z-index: 0[^}]*overflow: hidden/);
+  expect(dayMediaCss.cssText).toMatch(/has-day-media::before\s*\{[^}]*z-index: 1/);
   expect(eventAppearanceCss.cssText).toMatch(/word-break: normal;\s*overflow-wrap: normal;/);
+});
+
+it("keeps one date-owned watermark as events change and hides only a failed source", async () => {
+  const calendar = new AuroraCalendarMonth();
+  calendar.config = { ...config, day_media: [{
+    match: { day_of_week: "Saturday" }, media: { type: "background", source: "/local/saturday.jpg" },
+  }] };
+  calendar.start = calendar.end = today;
+  calendar.currentMonth = 11;
+  calendar.currentYear = 2026;
+  document.body.append(calendar);
+  await calendar.updateComplete;
+  const cell = calendar.shadowRoot!.querySelector(".cell")!;
+  const layer = cell.querySelector(".day-media-background")!;
+  const image = layer.querySelector<HTMLImageElement>("img")!;
+  for (const events of [[birthday], [birthday, holiday], []]) {
+    calendar.events = events;
+    await calendar.updateComplete;
+    expect(cell.querySelectorAll(".day-media-background")).toHaveLength(1);
+    expect(layer.parentElement).toBe(cell);
+    expect(layer.querySelector("img")).toBe(image);
+    expect(image.hidden).toBe(false);
+  }
+  image.dispatchEvent(new Event("error"));
+  expect(image.hidden).toBe(true);
+  calendar.events = [holiday];
+  await calendar.updateComplete;
+  expect(layer.querySelector("img")).toBe(image);
+  expect(image.hidden).toBe(true);
 });
 
 it.each(["Week", "Today", "Next 7 Days"] as const)("keeps %s compatible with configured media", async (mode) => {
