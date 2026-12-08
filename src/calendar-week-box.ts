@@ -645,7 +645,7 @@ export class AuroraCalendarWeekBox extends LitElement {
       padding-top: 4px;
       padding-bottom: 4px;
       margin-bottom: 2px;
-      font-size: var(--aurora-allday-font-size, 13px);
+      font-size: var(--aurora-event-font-size);
       line-height: 1.05;
     }
 

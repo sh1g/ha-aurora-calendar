@@ -1783,7 +1783,7 @@ AuroraCalendarMonth.styles = i$3 `
       padding-top: 3px;
       padding-bottom: 3px;
       margin-bottom: 2px;
-      font-size: var(--aurora-allday-font-size, 13px);
+      font-size: var(--aurora-event-font-size);
       line-height: 1.05;
     }
 
@@ -2578,7 +2578,7 @@ AuroraCalendarWeekBox.styles = i$3 `
       padding-top: 4px;
       padding-bottom: 4px;
       margin-bottom: 2px;
-      font-size: var(--aurora-allday-font-size, 13px);
+      font-size: var(--aurora-event-font-size);
       line-height: 1.05;
     }
 

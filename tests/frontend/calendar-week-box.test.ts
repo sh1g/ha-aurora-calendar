@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import "../../src/calendar-week-box";
 import { CONFIG_DEFAULTS } from "../../src/types";
 
+it("uses the configured event font size for all-day chips", () => {
+  const component = customElements.get("aurora-calendar-week-box") as unknown as {
+    styles: { cssText: string };
+  };
+  const rule = component.styles.cssText.match(/^\s*\.chip\.all-day-chip\s*\{([^}]*)\}/m)?.[1];
+  expect(rule).toContain("font-size: var(--aurora-event-font-size)");
+  expect(rule).not.toContain("--aurora-allday-font-size");
+});
+
 function mountWeek(dayClickable: boolean) {
   const days = Array.from({ length: 7 }, (_, i) => new Date(2026, 5, 1 + i)); // Jun 1..7 2026
   const el = document.createElement("aurora-calendar-week-box") as any;
