@@ -99,7 +99,7 @@ describe("Day Media rules", () => {
 
   it("defaults to a contained bottom-right watermark with subtle opacity", () => {
     const rule = background("default-mode");
-    const defaults = { render_mode: "watermark", opacity: 0.05, scale: 50, object_fit: "contain",
+    const defaults = { render_mode: "watermark", opacity: 0.07, scale: 50, object_fit: "contain",
       size: "contain", repeat: "no-repeat", position: "bottom_right", blend_mode: "normal" };
     expect(resolved([rule]).background).toMatchObject(defaults);
     expect(resolved([{ ...rule, media: { ...rule.media, render_mode: "invalid" } } as DayMediaRule]).background)

@@ -6,6 +6,7 @@ export const BADGE_POSITIONS = ["top_right", "top_left", "bottom_right", "bottom
 export const BACKGROUND_POSITIONS = ["center", "top", "bottom", "left", "right"] as const;
 export const WATERMARK_POSITIONS = [...BACKGROUND_POSITIONS, "top_left", "top_right", "bottom_left", "bottom_right"] as const;
 export const BACKGROUND_MODES = ["watermark", "fill"] as const;
+export const DEFAULT_WATERMARK_OPACITY = 0.07;
 export const BADGE_SHAPES = ["circle", "rounded", "square"] as const;
 export const OBJECT_FITS = ["cover", "contain"] as const;
 export const SPAN_MODES = ["all_days", "first_day", "last_day"] as const;
@@ -123,7 +124,7 @@ export function normalizeDayMedia(config: Settings) {
       const renderMode = option(media.render_mode, BACKGROUND_MODES, "watermark");
       const watermark = renderMode === "watermark";
       const maxOpacity = watermark ? 0.25 : 0.5;
-      const opacity = number(config.day_media_background_opacity, 0, maxOpacity, watermark ? 0.05 : 0.08);
+      const opacity = number(config.day_media_background_opacity, 0, maxOpacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08);
       const objectFit = option(media.object_fit, OBJECT_FITS, watermark ? "contain" : "cover");
       appearance = {
         ...base, type: "background", render_mode: renderMode,

@@ -1330,6 +1330,7 @@ const BADGE_POSITIONS = ["top_right", "top_left", "bottom_right", "bottom_left"]
 const BACKGROUND_POSITIONS = ["center", "top", "bottom", "left", "right"];
 const WATERMARK_POSITIONS = [...BACKGROUND_POSITIONS, "top_left", "top_right", "bottom_left", "bottom_right"];
 const BACKGROUND_MODES = ["watermark", "fill"];
+const DEFAULT_WATERMARK_OPACITY = 0.07;
 const BADGE_SHAPES = ["circle", "rounded", "square"];
 const OBJECT_FITS = ["cover", "contain"];
 const SPAN_MODES = ["all_days", "first_day", "last_day"];
@@ -1411,7 +1412,7 @@ function normalizeDayMedia(config) {
             const renderMode = option(media.render_mode, BACKGROUND_MODES, "watermark");
             const watermark = renderMode === "watermark";
             const maxOpacity = watermark ? 0.25 : 0.5;
-            const opacity = number(config.day_media_background_opacity, 0, maxOpacity, watermark ? 0.05 : 0.08);
+            const opacity = number(config.day_media_background_opacity, 0, maxOpacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08);
             const objectFit = option(media.object_fit, OBJECT_FITS, watermark ? "contain" : "cover");
             appearance = {
                 ...base, type: "background", render_mode: renderMode,
@@ -1558,7 +1559,7 @@ function renderDayMediaEditor(rules, update) {
           ${watermark ? b `
             ${numeric("Scale (%)", "scale", media.scale ?? 50, 20, 90)}
             ${select("Position", "position", media.position ?? "bottom_right", WATERMARK_POSITIONS)}
-            ${numeric("Opacity", "opacity", Math.min(0.25, media.opacity ?? 0.05), 0, 0.25, 0.01)}
+            ${numeric("Opacity", "opacity", Math.min(0.25, media.opacity ?? DEFAULT_WATERMARK_OPACITY), 0, 0.25, 0.01)}
           ` : b `
             ${select("Position", "position", media.position ?? "center", BACKGROUND_POSITIONS)}
             ${select("Background size", "size", media.size ?? media.object_fit ?? "cover", BACKGROUND_SIZES)}

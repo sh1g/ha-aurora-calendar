@@ -1,7 +1,7 @@
 import { html } from "lit";
 import {
   BACKGROUND_MODES, BACKGROUND_POSITIONS, BACKGROUND_REPEATS, BACKGROUND_SIZES, BADGE_POSITIONS, BADGE_SHAPES,
-  BLEND_MODES, OBJECT_FITS, SPAN_MODES, WATERMARK_POSITIONS, type DayMediaRule,
+  BLEND_MODES, DEFAULT_WATERMARK_OPACITY, OBJECT_FITS, SPAN_MODES, WATERMARK_POSITIONS, type DayMediaRule,
 } from "./day-media.js";
 
 export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayMediaRule[]) => void) {
@@ -85,7 +85,7 @@ export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayM
           ${watermark ? html`
             ${numeric("Scale (%)", "scale", media.scale ?? 50, 20, 90)}
             ${select("Position", "position", media.position ?? "bottom_right", WATERMARK_POSITIONS)}
-            ${numeric("Opacity", "opacity", Math.min(0.25, media.opacity ?? 0.05), 0, 0.25, 0.01)}
+            ${numeric("Opacity", "opacity", Math.min(0.25, media.opacity ?? DEFAULT_WATERMARK_OPACITY), 0, 0.25, 0.01)}
           ` : html`
             ${select("Position", "position", media.position ?? "center", BACKGROUND_POSITIONS)}
             ${select("Background size", "size", media.size ?? media.object_fit ?? "cover", BACKGROUND_SIZES)}
