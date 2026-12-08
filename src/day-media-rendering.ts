@@ -1,7 +1,14 @@
 import { css, html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
+import { ref } from "lit/directives/ref.js";
 import { styleMap } from "lit/directives/style-map.js";
 import type { Badge, Background } from "./day-media.js";
+
+function markCachedImage(element?: Element): void {
+  if (element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0) {
+    element.parentElement?.setAttribute("data-loaded", "");
+  }
+}
 
 export function renderDayBackground(media?: Background) {
   if (!media) return nothing;
@@ -12,8 +19,7 @@ export function renderDayBackground(media?: Background) {
     data-mode=${media.render_mode} style=${styleMap({ mixBlendMode: media.blend_mode, opacity: media.opacity })}>
     <span class="day-media-image" style=${styleMap({
       "--day-media-image": `url(${JSON.stringify(media.source)})`,
-      width: watermark ? `${media.scale}%` : "100%",
-      height: watermark ? `${media.scale}%` : "100%",
+      "--day-media-scale": watermark ? `${media.scale}%` : "100%",
       alignSelf: watermark ? align : undefined,
       justifySelf: watermark ? justify : undefined,
       backgroundPosition: watermark ? "center" : media.position,
@@ -21,6 +27,7 @@ export function renderDayBackground(media?: Background) {
       backgroundRepeat: media.repeat,
     })}></span><img hidden alt="" src=${media.source}
     @load=${(event: Event) => (event.currentTarget as HTMLImageElement).parentElement?.setAttribute("data-loaded", "")}
+    ${ref(markCachedImage)}
   ></div>`);
 }
 
@@ -60,6 +67,14 @@ export const dayMediaCss = css`
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     overflow: hidden;
     pointer-events: none;
+  }
+  .day-media-image {
+    width: 100%;
+    height: 100%;
+  }
+  .day-media-background[data-mode="watermark"] .day-media-image {
+    width: clamp(min(12px, 100%), var(--day-media-scale), 100%);
+    height: clamp(min(12px, 100%), var(--day-media-scale), 100%);
   }
   .day-media-background[data-loaded] .day-media-image { background-image: var(--day-media-image); }
   .day-meta.has-top-badges:not(.has-weather) {

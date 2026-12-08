@@ -189,8 +189,7 @@ it.each(["Month", "Biweek"])("renders layered media and separate badge space in 
   const image = backdrop.querySelector<HTMLElement>(".day-media-image")!;
   expect(backdrop.parentElement).toBe(cell);
   expect(backdrop.getAttribute("data-mode")).toBe("watermark");
-  expect(image.style.width).toBe("50%");
-  expect(image.style.height).toBe("50%");
+  expect(image.style.getPropertyValue("--day-media-scale")).toBe("50%");
   expect(image.style.backgroundSize).toBe("contain");
   expect(image.style.justifySelf).toBe("end");
   expect(image.style.alignSelf).toBe("end");
@@ -221,6 +220,15 @@ it.each(["Month", "Biweek"])("renders layered media and separate badge space in 
   expect(await layout(900)).toBe("14px");
   expect(await layout(899)).toBe("10px");
   expect(await layout(900)).toBe("14px");
+  expect(cell.querySelector(".day-media-background")).toBe(backdrop);
+  expect(cell.querySelectorAll(".day-media-background")).toHaveLength(1);
+  expect(backdrop.hasAttribute("data-loaded")).toBe(true);
+  expect((backdrop as HTMLElement).style.opacity).toBe("0.07");
+  expect(image.style.alignSelf).toBe("end");
+  expect(image.style.justifySelf).toBe("end");
+  expect(cell.querySelectorAll(".day-media-badge")).toHaveLength(2);
+  expect(dayMediaCss.cssText).toContain("clamp(min(12px, 100%), var(--day-media-scale), 100%)");
+  expect(AuroraCalendarMonth.styles.cssText).toContain("grid-auto-rows: minmax(48px, 1fr)");
   expect(dayMediaCss.cssText).toMatch(/day-media-background\s*\{[^}]*z-index: -2[^}]*overflow: hidden/);
   expect(dayMediaCss.cssText).toMatch(/has-day-media::before\s*\{[^}]*z-index: -1/);
   expect(eventAppearanceCss.cssText).toMatch(/word-break: normal;\s*overflow-wrap: normal;/);
