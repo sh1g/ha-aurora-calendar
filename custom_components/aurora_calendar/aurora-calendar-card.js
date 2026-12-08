@@ -32,45 +32,45 @@ typeof SuppressedError === "function" ? SuppressedError : function (error, suppr
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$3=globalThis,e$2=t$3.ShadowRoot&&(void 0===t$3.ShadyCSS||t$3.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$2=Symbol(),o$4=new WeakMap;let n$3 = class n{constructor(t,e,o){if(this._$cssResult$=true,o!==s$2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$2&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$4.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$4.set(s,t));}return t}toString(){return this.cssText}};const r$4=t=>new n$3("string"==typeof t?t:t+"",void 0,s$2),i$3=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(true===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$3(o,t,s$2)},S$1=(s,o)=>{if(e$2)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$3.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$2=e$2?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$4(e)})(t):t;
+const t$4=globalThis,e$3=t$4.ShadowRoot&&(void 0===t$4.ShadyCSS||t$4.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$2=Symbol(),o$5=new WeakMap;let n$4 = class n{constructor(t,e,o){if(this._$cssResult$=true,o!==s$2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$3&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$5.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$5.set(s,t));}return t}toString(){return this.cssText}};const r$4=t=>new n$4("string"==typeof t?t:t+"",void 0,s$2),i$5=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(true===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$4(o,t,s$2)},S$1=(s,o)=>{if(e$3)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$4.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$2=e$3?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$4(e)})(t):t;
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{is:i$2,defineProperty:e$1,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$3,getOwnPropertySymbols:o$3,getPrototypeOf:n$2}=Object,a$1=globalThis,c$1=a$1.trustedTypes,l$1=c$1?c$1.emptyScript:"",p$1=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$2(t,s),b$1={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$1(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$2(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$3(t),...o$3(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$2(s));}else void 0!==s&&i.push(c$2(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=false,h){if(void 0!==t){const r=this.constructor;if(false===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$1?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
-
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */
-const t$2=globalThis,i$1=t=>t,s$1=t$2.trustedTypes,e=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,h="$lit$",o$2=`lit$${Math.random().toFixed(9).slice(2)}$`,n$1="?"+o$2,r$2=`<${n$1}>`,l=document,c=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u=Array.isArray,d=t=>u(t)||"function"==typeof t?.[Symbol.iterator],f="[ \t\n\f\r]",v=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p=RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e?e.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v?"!--"===u[1]?c=_:void 0!==u[1]?c=m:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p):void 0!==u[3]&&(c=p):c===p?">"===u[0]?(c=n??v,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p:'"'===u[3]?$:g):c===$||c===g?c=p:c===_||c===m?c=v:(c=p,n=void 0);const x=c===p&&t[i+1].startsWith("/>")?" ":"";l+=c===v?s+r$2:d>=0?(e.push(a),s.slice(0,d)+h+s.slice(d)+o$2+x):s+o$2+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h)){const i=v[a++],s=r.getAttribute(t).split(o$2),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$2)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$2),i=t.length-1;if(i>0){r.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c());}}}else if(8===r.nodeType)if(r.data===n$1)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$2,t+1));)d.push({type:7,index:l}),t+=o$2.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,true);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c()),this.O(c()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(false,true,s);t!==this._$AB;){const s=i$1(t).nextSibling;i$1(t).remove(),t=s;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=M(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t);}}const B=t$2.litHtmlPolyfillSupport;B?.(S,k),(t$2.litHtmlVersions??=[]).push("3.3.2");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c(),t),t,void 0,s??{});}return h._$AI(t),h};
-
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */const s=globalThis;class i extends y$1{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0;}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const r=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=D(r,this.renderRoot,this.renderOptions);}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(true);}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(false);}render(){return E}}i._$litElement$=true,i["finalized"]=true,s.litElementHydrateSupport?.({LitElement:i});const o$1=s.litElementPolyfillSupport;o$1?.({LitElement:i});(s.litElementVersions??=[]).push("4.2.2");
+ */const{is:i$4,defineProperty:e$2,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$3,getOwnPropertySymbols:o$4,getPrototypeOf:n$3}=Object,a$1=globalThis,c$1=a$1.trustedTypes,l$1=c$1?c$1.emptyScript:"",p$1=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$4(t,s),b$1={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$2(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$3(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$3(t),...o$4(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$2(s));}else void 0!==s&&i.push(c$2(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=false,h){if(void 0!==t){const r=this.constructor;if(false===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$1?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$1=t=>(e,o)=>{ void 0!==o?o.addInitializer(()=>{customElements.define(t,e);}):customElements.define(t,e);};
+const t$3=globalThis,i$3=t=>t,s$1=t$3.trustedTypes,e$1=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,h="$lit$",o$3=`lit$${Math.random().toFixed(9).slice(2)}$`,n$2="?"+o$3,r$2=`<${n$2}>`,l=document,c=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u=Array.isArray,d=t=>u(t)||"function"==typeof t?.[Symbol.iterator],f="[ \t\n\f\r]",v=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p=RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$1?e$1.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v?"!--"===u[1]?c=_:void 0!==u[1]?c=m:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p):void 0!==u[3]&&(c=p):c===p?">"===u[0]?(c=n??v,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p:'"'===u[3]?$:g):c===$||c===g?c=p:c===_||c===m?c=v:(c=p,n=void 0);const x=c===p&&t[i+1].startsWith("/>")?" ":"";l+=c===v?s+r$2:d>=0?(e.push(a),s.slice(0,d)+h+s.slice(d)+o$3+x):s+o$3+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h)){const i=v[a++],s=r.getAttribute(t).split(o$3),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$3)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$3),i=t.length-1;if(i>0){r.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c());}}}else if(8===r.nodeType)if(r.data===n$2)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$3,t+1));)d.push({type:7,index:l}),t+=o$3.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,true);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c()),this.O(c()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(false,true,s);t!==this._$AB;){const s=i$3(t).nextSibling;i$3(t).remove(),t=s;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=M(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t);}}const B=t$3.litHtmlPolyfillSupport;B?.(S,k),(t$3.litHtmlVersions??=[]).push("3.3.2");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c(),t),t,void 0,s??{});}return h._$AI(t),h};
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const o={attribute:true,type:String,converter:u$1,reflect:false,hasChanged:f$1},r$1=(t=o,e,r)=>{const{kind:n,metadata:i}=r;let s=globalThis.litPropertyMetadata.get(i);if(void 0===s&&globalThis.litPropertyMetadata.set(i,s=new Map),"setter"===n&&((t=Object.create(t)).wrapped=true),s.set(r.name,t),"accessor"===n){const{name:o}=r;return {set(r){const n=e.get.call(this);e.set.call(this,r),this.requestUpdate(o,n,t,true,r);},init(e){return void 0!==e&&this.C(o,void 0,t,e),e}}}if("setter"===n){const{name:o}=r;return function(r){const n=this[o];e.call(this,r),this.requestUpdate(o,n,t,true,r);}}throw Error("Unsupported decorator location: "+n)};function n(t){return (e,o)=>"object"==typeof o?r$1(t,e,o):((t,e,o)=>{const r=e.hasOwnProperty(o);return e.constructor.createProperty(o,t),r?Object.getOwnPropertyDescriptor(e,o):void 0})(t,e,o)}
+ */const s=globalThis;let i$2 = class i extends y$1{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0;}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const r=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=D(r,this.renderRoot,this.renderOptions);}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(true);}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(false);}render(){return E}};i$2._$litElement$=true,i$2["finalized"]=true,s.litElementHydrateSupport?.({LitElement:i$2});const o$2=s.litElementPolyfillSupport;o$2?.({LitElement:i$2});(s.litElementVersions??=[]).push("4.2.2");
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function r(r){return n({...r,state:true,attribute:false})}
+ */
+const t$2=t=>(e,o)=>{ void 0!==o?o.addInitializer(()=>{customElements.define(t,e);}):customElements.define(t,e);};
+
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const o$1={attribute:true,type:String,converter:u$1,reflect:false,hasChanged:f$1},r$1=(t=o$1,e,r)=>{const{kind:n,metadata:i}=r;let s=globalThis.litPropertyMetadata.get(i);if(void 0===s&&globalThis.litPropertyMetadata.set(i,s=new Map),"setter"===n&&((t=Object.create(t)).wrapped=true),s.set(r.name,t),"accessor"===n){const{name:o}=r;return {set(r){const n=e.get.call(this);e.set.call(this,r),this.requestUpdate(o,n,t,true,r);},init(e){return void 0!==e&&this.C(o,void 0,t,e),e}}}if("setter"===n){const{name:o}=r;return function(r){const n=this[o];e.call(this,r),this.requestUpdate(o,n,t,true,r);}}throw Error("Unsupported decorator location: "+n)};function n$1(t){return (e,o)=>"object"==typeof o?r$1(t,e,o):((t,e,o)=>{const r=e.hasOwnProperty(o);return e.constructor.createProperty(o,t),r?Object.getOwnPropertyDescriptor(e,o):void 0})(t,e,o)}
+
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */function r(r){return n$1({...r,state:true,attribute:false})}
 
 const CONFIG_DEFAULTS = {
     week_start: "sunday",
@@ -82,7 +82,12 @@ const CONFIG_DEFAULTS = {
     visible_start_hour: 6,
     visible_end_hour: 22,
     event_font_size: 14,
+    event_font_auto_fit: false,
+    event_font_unbounded_below_width: 0,
+    event_font_min_size: 14,
     event_font_family: "inherit",
+    event_styles: [],
+    day_styles: [],
     event_font_weight: 800,
     event_line_height: 1.18,
     event_letter_spacing: 0,
@@ -114,6 +119,7 @@ const CONFIG_DEFAULTS = {
 
 const TYPOGRAPHY_RANGES = {
     event_font_size: [11, 24, 1],
+    event_font_min_size: [10, 24, 1],
     event_font_weight: [400, 900, 100],
     event_line_height: [1, 1.5, 0.05],
     event_letter_spacing: [-1, 2, 0.1],
@@ -147,13 +153,20 @@ function normalizeTypography(config) {
         result[field] = typeof config[field] === "string" && config[field].trim()
             ? config[field] : CONFIG_DEFAULTS[field];
     }
+    result.event_font_auto_fit = config.event_font_auto_fit === true;
+    const rawBreakpoint = config.event_font_unbounded_below_width;
+    const breakpoint = typeof rawBreakpoint === "number" || typeof rawBreakpoint === "string"
+        ? Number(rawBreakpoint) : NaN;
+    result.event_font_unbounded_below_width = Number.isFinite(breakpoint)
+        ? Math.min(4000, Math.max(0, breakpoint)) : 0;
+    result.event_font_min_size = Math.min(result.event_font_min_size, result.event_font_size);
     result.font_stylesheet_url = typeof config.font_stylesheet_url === "string" &&
         resolveFontStylesheet(config.font_stylesheet_url) ? config.font_stylesheet_url.trim() : "";
     return result;
 }
 function applyTypography(element, config, prefix) {
     for (const field of STYLE_FIELDS) {
-        if (!field.startsWith(prefix))
+        if (!field.startsWith(prefix) || field === "event_font_min_size")
             continue;
         const unit = field.endsWith("_size") || field === "event_letter_spacing" ? "px" : "";
         element.style.setProperty(`--aurora-${field.replace(/_/g, "-")}`, `${config[field]}${unit}`);
@@ -264,6 +277,11 @@ const TRANSLATIONS = {
         dimPastEventsDesc: "Reduces opacity once an event has ended.",
         eventFont: "Event font",
         eventFontSize: "Event font size",
+        eventFontAutoFit: "Auto-fit event title size",
+        eventFontAutoFitDesc: "When auto-fit is enabled, Aurora keeps words intact and reduces the whole event title only when needed, between the configured maximum and minimum sizes.",
+        eventFontUnboundedWidth: "Remove min below width",
+        eventFontUnboundedWidthDesc: "Auto-fit normally respects the configured minimum title size. Below this calendar width, Aurora may shrink the whole event title below that minimum as needed to keep words intact. Use 0 to always keep the minimum.",
+        eventFontMinSize: "Minimum event title size",
         eventFontWeight: "Event title weight",
         eventLineHeight: "Event line height",
         eventLetterSpacing: "Event letter spacing",
@@ -953,14 +971,14 @@ function localeFromHass(hass) {
         navigator.language ||
         "en");
 }
-function t(locale, key) {
+function t$1(locale, key) {
     const normalized = normalizeLocale(locale);
     return (TRANSLATIONS[normalized]?.[key] ||
         TRANSLATIONS[baseLocale(normalized)]?.[key] ||
         TRANSLATIONS.en[key] || key);
 }
 function viewModeLabel(locale, mode) {
-    return t(locale, VIEW_LABEL_KEYS[mode]);
+    return t$1(locale, VIEW_LABEL_KEYS[mode]);
 }
 function formatWeekday(locale, date, width = "short") {
     return new Intl.DateTimeFormat(locale, { weekday: width }).format(date);
@@ -1262,6 +1280,179 @@ function normalizeTempUnit(unit) {
     return unit;
 }
 
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+const t={ATTRIBUTE:1},e=t=>(...e)=>({_$litDirective$:t,values:e});let i$1 = class i{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,i){this._$Ct=t,this._$AM=e,this._$Ci=i;}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}};
+
+/**
+ * @license
+ * Copyright 2018 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const n="important",i=" !"+n,o=e(class extends i$1{constructor(t$1){if(super(t$1),t$1.type!==t.ATTRIBUTE||"style"!==t$1.name||t$1.strings?.length>2)throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.")}render(t){return Object.keys(t).reduce((e,r)=>{const s=t[r];return null==s?e:e+`${r=r.includes("-")?r:r.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g,"-$&").toLowerCase()}:${s};`},"")}update(e,[r]){const{style:s}=e.element;if(void 0===this.ft)return this.ft=new Set(Object.keys(r)),this.render(r);for(const t of this.ft)null==r[t]&&(this.ft.delete(t),t.includes("-")?s.removeProperty(t):s[t]=null);for(const t in r){const e=r[t];if(null!=e){this.ft.add(t);const r="string"==typeof e&&e.endsWith(i);t.includes("-")||r?s.setProperty(t,r?e.slice(0,-11):e,r?n:""):s[t]=e;}}return E}});
+
+function titleFitMinimum(normalMin, max, threshold, width) {
+    return width > 1 && width < threshold ? 1 : Math.min(normalMin, max);
+}
+function fitTitleSize(title, width, min, max, hasInlineIcon, measure) {
+    const words = title.trim().split(/\s+/u);
+    for (let size = max; size > min; size--) {
+        if (words.every((word, index) => measure(word, size) + (index === 0 && hasInlineIcon ? size * 1.25 : 0) <= width))
+            return size;
+    }
+    return min;
+}
+/** Measures rendered title boxes together after layout, then applies one size per title. */
+class EventTitleFit {
+    constructor(host, layoutSelector, additionalTargets) {
+        this.host = host;
+        this.layoutSelector = layoutSelector;
+        this.additionalTargets = additionalTargets;
+        this.observedWidths = new Map();
+        this.hasFittedTitles = false;
+        // Glyph measurements are layout-independent. Fitted sizes are never cached.
+        this.wordWidths = new Map();
+        this.onResize = (entries) => {
+            let changed = false;
+            for (const { target, contentRect } of entries) {
+                const previous = this.observedWidths.get(target);
+                if (previous === undefined)
+                    continue;
+                const width = contentRect.width;
+                // Keep the last accepted width so fractional jitter is ignored but real changes accumulate.
+                if (Math.abs(width - previous) < 1 && (width > 1) === (previous > 1))
+                    continue;
+                this.observedWidths.set(target, width);
+                changed = true;
+            }
+            if (changed && this.host.config?.event_font_auto_fit)
+                this.schedule();
+        };
+        this.onFontsLoaded = () => {
+            this.wordWidths.clear();
+            this.schedule();
+        };
+        this.schedule = () => {
+            if (this.frame === undefined && this.host.isConnected) {
+                this.frame = requestAnimationFrame(() => {
+                    this.frame = undefined;
+                    this.fitTitles();
+                });
+            }
+        };
+        host.addController(this);
+    }
+    hostConnected() {
+        if (typeof ResizeObserver !== "undefined") {
+            this.observer = new ResizeObserver(this.onResize);
+            this.observeLayout();
+        }
+        this.host.ownerDocument.fonts?.addEventListener("loadingdone", this.onFontsLoaded);
+        this.schedule();
+    }
+    hostDisconnected() {
+        this.observer?.disconnect();
+        this.observer = undefined;
+        this.observedWidths.clear();
+        this.layout = undefined;
+        this.wordWidths.clear();
+        this.host.ownerDocument.fonts?.removeEventListener("loadingdone", this.onFontsLoaded);
+        if (this.frame !== undefined)
+            cancelAnimationFrame(this.frame);
+        this.frame = undefined;
+    }
+    hostUpdated() {
+        this.observeLayout();
+        this.schedule();
+    }
+    observeLayout() {
+        const root = this.host.shadowRoot;
+        this.layout = root?.querySelector(this.layoutSelector) ?? undefined;
+        const observer = this.observer;
+        if (!observer)
+            return;
+        const targets = new Set([
+            this.host,
+            ...Array.from(root?.querySelectorAll(this.additionalTargets) ?? []),
+        ]);
+        if (this.layout)
+            targets.add(this.layout);
+        for (const target of this.observedWidths.keys()) {
+            if (!targets.has(target)) {
+                observer.unobserve(target);
+                this.observedWidths.delete(target);
+            }
+        }
+        for (const target of targets) {
+            if (!this.observedWidths.has(target)) {
+                this.observedWidths.set(target, NaN);
+                observer.observe(target);
+            }
+        }
+    }
+    fitTitles() {
+        const config = this.host.config;
+        const root = this.host.shadowRoot;
+        if (!config || !root)
+            return;
+        if (!config.event_font_auto_fit) {
+            if (this.hasFittedTitles) {
+                root.querySelectorAll("[data-event-title]").forEach((title) => {
+                    title.style.removeProperty("--aurora-fitted-title-size");
+                });
+                this.hasFittedTitles = false;
+            }
+            return;
+        }
+        const titles = Array.from(root.querySelectorAll("[data-event-title]"));
+        this.canvas ?? (this.canvas = this.host.ownerDocument.createElement("canvas").getContext("2d"));
+        const canvas = this.canvas;
+        if (!canvas)
+            return;
+        const layoutWidth = this.layout ? this.observedWidths.get(this.layout) ?? this.layout.clientWidth : 0;
+        const sizes = titles.map((title) => {
+            const style = getComputedStyle(title);
+            // The title box already excludes chip borders, padding, and reserved avatar/overlay space.
+            const width = title.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+            if (width <= 1)
+                return undefined;
+            const chip = title.closest(".aurora-event-chip");
+            const styledMax = parseFloat(chip?.style.getPropertyValue("--aurora-rule-font-size") ?? "");
+            const max = styledMax || config.event_font_size;
+            const min = titleFitMinimum(config.event_font_min_size, max, config.event_font_unbounded_below_width, layoutWidth);
+            return fitTitleSize(title.dataset.eventTitle ?? "", width, min, max, title.querySelector(".before-title") !== null, (word, size) => {
+                const font = `${style.fontStyle || "normal"} ${style.fontWeight || "400"} ${size}px ${style.fontFamily || "sans-serif"}`;
+                const spacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing || "0px";
+                const key = JSON.stringify([font, spacing, word]);
+                const cached = this.wordWidths.get(key);
+                if (cached !== undefined)
+                    return cached;
+                canvas.font = font;
+                if ("letterSpacing" in canvas)
+                    canvas.letterSpacing = spacing;
+                const measured = canvas.measureText(word).width +
+                    ("letterSpacing" in canvas ? 0 : (parseFloat(spacing) || 0) * [...word].length);
+                if (this.wordWidths.size >= 2048)
+                    this.wordWidths.clear();
+                this.wordWidths.set(key, measured);
+                return measured;
+            });
+        });
+        titles.forEach((title, index) => {
+            const size = sizes[index];
+            if (size === undefined)
+                return;
+            this.hasFittedTitles = true;
+            const value = `${size}px`;
+            if (title.style.getPropertyValue("--aurora-fitted-title-size") !== value) {
+                title.style.setProperty("--aurora-fitted-title-size", value);
+            }
+        });
+    }
+}
+
 function hexToRgb(color) {
     const raw = color.trim().replace(/^#/, "");
     const hex = raw.length === 3
@@ -1292,6 +1483,272 @@ function shadeColor(color, amount) {
         return color;
     return `#${toHex(rgb.r + amount)}${toHex(rgb.g + amount)}${toHex(rgb.b + amount)}`;
 }
+
+const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+function matchRule(rule, field, depth = 0) {
+    if (depth > 12 || !isRecord(rule))
+        return undefined;
+    let matches = true;
+    for (const [key, value] of Object.entries(rule)) {
+        let result;
+        if (key === "any" || key === "all" || key === "and") {
+            if (!Array.isArray(value) || value.length === 0)
+                return undefined;
+            const results = value.map((child) => matchRule(child, field, depth + 1));
+            if (results.includes(undefined))
+                return undefined;
+            result = key === "any" ? results.some(Boolean) : results.every(Boolean);
+        }
+        else if (key === "not") {
+            const nested = matchRule(value, field, depth + 1);
+            result = nested === undefined ? undefined : !nested;
+        }
+        else {
+            result = field(key, value, depth);
+        }
+        if (result === undefined)
+            return undefined;
+        matches && (matches = result);
+    }
+    return matches;
+}
+function matchText(text, query) {
+    const lower = text.toLowerCase();
+    if (typeof query === "string")
+        return lower.includes(query.toLowerCase());
+    if (!isRecord(query) || !Object.keys(query).length)
+        return undefined;
+    let matches = true;
+    for (const [key, value] of Object.entries(query)) {
+        if (typeof value !== "string")
+            return undefined;
+        if (key === "exact")
+            matches = lower === value.toLowerCase() && matches;
+        else if (key === "contains")
+            matches = lower.includes(value.toLowerCase()) && matches;
+        else if (key === "regex") {
+            // Bound inputs and reject backreferences and quantified groups.
+            if (value.length > 128 || /\\[1-9]|\)[*+?{]/.test(value) ||
+                (value.match(/[*+{]/g)?.length ?? 0) > 3)
+                return undefined;
+            try {
+                matches = new RegExp(value, "i").test(text.slice(0, 1024)) && matches;
+            }
+            catch {
+                return undefined;
+            }
+        }
+        else
+            return undefined;
+    }
+    return matches;
+}
+function booleanMatch(expected, actual) {
+    return typeof expected === "boolean" ? expected === actual : undefined;
+}
+function matchEvent(rule, event, now, depth = 0) {
+    return matchRule(rule, (key, value) => {
+        switch (key) {
+            case "calendar": return matchText(event.calendarEntity, value);
+            case "title": return matchText(event.title, value);
+            case "description": return matchText(event.description ?? "", value);
+            case "location": return matchText(event.location ?? "", value);
+            case "all_day": return booleanMatch(value, event.all_day);
+            case "past": return booleanMatch(value, eventHasConcluded(event, now));
+            default: return undefined;
+        }
+    }, depth);
+}
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+function weekdayIndex(value) {
+    if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 6)
+        return value;
+    if (typeof value !== "string")
+        return -1;
+    const name = value.trim().toLowerCase();
+    return WEEKDAYS.findIndex((day) => name === day || name === day.slice(0, 3));
+}
+function matchesDay(rule, day, events, now = new Date()) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const date = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+    const weekday = day.getDay();
+    const weekend = weekday === 0 || weekday === 6;
+    return matchRule(rule, (key, value, depth) => {
+        switch (key) {
+            case "today": return booleanMatch(value, date === today);
+            case "past": return booleanMatch(value, date < today);
+            case "future": return booleanMatch(value, date > today);
+            case "weekend": return booleanMatch(value, weekend);
+            case "weekday": return booleanMatch(value, !weekend);
+            case "day_of_week": {
+                const days = (Array.isArray(value) ? value : [value]).map(weekdayIndex);
+                return days.length && !days.includes(-1) ? days.includes(weekday) : undefined;
+            }
+            case "has_event":
+            case "no_event": {
+                const none = key === "no_event";
+                if (typeof value === "boolean")
+                    return booleanMatch(value, none ? events.length === 0 : events.length > 0);
+                if (!isRecord(value))
+                    return undefined;
+                const results = events.map((event) => matchEvent(value, event, now, depth + 1));
+                if (results.includes(undefined))
+                    return undefined;
+                return results.some(Boolean) !== none;
+            }
+            default: return undefined;
+        }
+    }) === true;
+}
+function safeColor(value) {
+    if (typeof value !== "string")
+        return;
+    const color = value.trim();
+    if (/^#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/i.test(color) ||
+        /^var\(--[a-z][\w-]*\)$/i.test(color))
+        return color;
+    if (/^(?:[a-z]+|(?:rgb|rgba|hsl|hsla)\([\d.%, /+-]+\))$/i.test(color) &&
+        !/^(inherit|initial|unset|revert)$/i.test(color) &&
+        typeof CSS !== "undefined" && CSS.supports("color", color))
+        return color;
+}
+function bounded(value, max) {
+    if (typeof value === "number" && Number.isFinite(value))
+        return Math.max(0, Math.min(max, value));
+}
+function defined(style) {
+    return Object.fromEntries(Object.entries(style).filter(([, value]) => value !== undefined));
+}
+function sanitizeEventStyle(style) {
+    if (!isRecord(style))
+        return {};
+    const fontSize = bounded(style.font_size, 24);
+    return defined({
+        font_size: fontSize === undefined ? undefined : Math.max(11, Math.round(fontSize)),
+        background_color: safeColor(style.background_color) ?? safeColor(style.color),
+        font_color: safeColor(style.font_color),
+        opacity: bounded(style.opacity, 1),
+        border_color: safeColor(style.border_color),
+        border_width: bounded(style.border_width, 8),
+        border_radius: bounded(style.border_radius, 32),
+        accent_color: safeColor(style.accent_color),
+        icon: typeof style.icon === "string" && /^mdi:[a-z0-9-]+$/.test(style.icon) ? style.icon : undefined,
+        icon_position: style.icon_position === "before_title" || style.icon_position === "corner"
+            ? style.icon_position : undefined,
+        hide: typeof style.hide === "boolean" ? style.hide : undefined,
+        hide_time: typeof style.hide_time === "boolean" ? style.hide_time : undefined,
+    });
+}
+function sanitizeDayStyle(style) {
+    if (!isRecord(style))
+        return {};
+    return defined({
+        background_color: style.background_color === "auto" ? "auto" : safeColor(style.background_color),
+        background_opacity: bounded(style.background_opacity, 1),
+        opacity: bounded(style.opacity, 1),
+        border_color: safeColor(style.border_color),
+        border_width: bounded(style.border_width, 8),
+    });
+}
+function priority(rule) {
+    return typeof rule.priority === "number" && Number.isSafeInteger(rule.priority) ? rule.priority : 0;
+}
+function resolveStyle(rules, matches, sanitize) {
+    if (!Array.isArray(rules))
+        return {};
+    const matching = rules.filter(isRecord).filter((rule) => matches(rule.match))
+        .sort((a, b) => priority(b) - priority(a));
+    const result = {};
+    // Apply weakest first. Stable sorting plus reversal gives earlier ties precedence.
+    for (const rule of matching.reverse()) {
+        Object.assign(result, sanitize(rule.style));
+    }
+    return result;
+}
+function resolveEventStyle(rules, event, now = new Date()) {
+    return resolveStyle(rules, (rule) => matchEvent(rule, event, now) === true, sanitizeEventStyle);
+}
+function resolveDayStyle(rules, day, events, now = new Date()) {
+    return resolveStyle(rules, (rule) => matchesDay(rule, day, events, now), sanitizeDayStyle);
+}
+
+function eventAppearanceMap(events, rules, now = new Date()) {
+    return new Map(events.map((event) => [event, resolveEventStyle(rules, event, now)]));
+}
+function eventChipStyle(event, appearance = {}) {
+    const color = safeColor(event.color) ?? "#3b82f6";
+    const background = appearance.background_color ?? color;
+    return {
+        "--aurora-chip-bg": background,
+        "--aurora-chip-fg": appearance.font_color ?? contrastText(background),
+        "--aurora-rule-font-size": appearance.font_size === undefined ? undefined : `${appearance.font_size}px`,
+        "--aurora-chip-border-color": appearance.accent_color ?? appearance.border_color ?? shadeColor(color, -32),
+        "--aurora-rule-border-width": appearance.border_width === undefined ? undefined : `${appearance.border_width}px`,
+        "--aurora-rule-radius": appearance.border_radius === undefined ? undefined : `${appearance.border_radius}px`,
+        "--aurora-rule-opacity": appearance.opacity,
+        // If both colors are provided, retain the left accent and outline the remaining edges.
+        "box-shadow": appearance.accent_color && appearance.border_color
+            ? `inset 0 0 0 1px ${appearance.border_color}` : undefined,
+    };
+}
+function cornerIconClass(appearance) {
+    return appearance?.icon && appearance.icon_position === "corner" ? "has-corner-icon" : "";
+}
+function eventTitle(title, appearance) {
+    if (!appearance?.icon)
+        return title;
+    return b `<ha-icon
+    class="aurora-style-icon ${appearance.icon_position === "corner" ? "corner" : "before-title"}"
+    icon=${appearance.icon} aria-hidden="true"
+  ></ha-icon>${title}`;
+}
+function dayCellStyle(appearance, eventColor) {
+    const color = appearance.background_color === "auto"
+        ? safeColor(eventColor) : appearance.background_color;
+    const strength = appearance.background_opacity ?? (appearance.background_color === "auto" ? 0.12 : 1);
+    return {
+        "--aurora-day-tint": color ? `color-mix(in srgb, ${color} ${strength * 100}%, transparent)` : undefined,
+        "--aurora-day-border": appearance.border_color,
+        "--aurora-day-border-width": appearance.border_width === undefined
+            ? undefined : `${appearance.border_width}px`,
+        opacity: appearance.opacity,
+    };
+}
+const eventAppearanceCss = i$5 `
+  .aurora-event-chip {
+    opacity: var(--aurora-rule-opacity, 1);
+  }
+  .aurora-event-chip.has-corner-icon {
+    padding-inline-start: max(25px, 1.6em);
+  }
+  .aurora-event-chip [data-event-title] {
+    font-size: var(--aurora-fitted-title-size, var(--aurora-rule-font-size, var(--aurora-event-font-size)));
+  }
+  .wrap-titles .aurora-event-chip [data-event-title] {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+    overflow: hidden;
+  }
+  .aurora-style-icon {
+    --mdc-icon-size: 1em;
+    color: inherit;
+    pointer-events: none;
+  }
+  .aurora-style-icon.before-title {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.12em;
+    margin-inline-end: 0.25em;
+  }
+  .aurora-style-icon.corner {
+    position: absolute;
+    inset-inline-start: 0.4em;
+    inset-block-start: 0.2em;
+  }
+`;
 
 function sameDay$2(a, b) {
     return (a.getFullYear() === b.getFullYear() &&
@@ -1331,9 +1788,9 @@ function fmtTimeRange$1(event, format, locale) {
     const enD = en.toLocaleDateString(locale, dateOpts);
     return `${sD} ${startT} - ${enD} ${endT}`;
 }
-let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
+let AuroraCalendarMonth = class AuroraCalendarMonth extends i$2 {
     constructor() {
-        super(...arguments);
+        super();
         this.events = [];
         this.dimOtherMonths = true;
         this.weekStart = "sunday";
@@ -1343,6 +1800,8 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
         this.persons = [];
         this.dayClickable = false;
         this._autoScrollKey = "";
+        this._eventAppearance = new Map();
+        new EventTitleFit(this, ".cells", ".cell:first-child");
     }
     updated() {
         this._applyAppearanceVars();
@@ -1356,6 +1815,8 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
         applyTypography(this, this.config, "month_");
     }
     render() {
+        const now = new Date();
+        this._eventAppearance = eventAppearanceMap(this.events, this.config.event_styles, now);
         const today = localToday();
         const days = this._days();
         const firstHeader = this.weekStart === "monday" ? 1 : 0;
@@ -1376,6 +1837,9 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
                     day.getFullYear() === this.currentYear);
             const isPast = day < today && !isToday;
             const events = this._eventsOn(day);
+            const dayStyle = resolveDayStyle(this.config.day_styles, day, events, now);
+            const first = events[0];
+            const tint = first ? this._eventAppearance.get(first)?.background_color ?? first.color : undefined;
             const grouped = this._groupEvents(events, day);
             const focusEventId = isToday ? this._focusEventId(events, day) : "";
             const weather = this.weatherByDate[dateKey(day)];
@@ -1383,16 +1847,14 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
             const shouldDimOtherMonth = this.dimOtherMonths && !isCurrent;
             return b `
               <div
-                class="cell
-                  ${isToday ? "today" : ""}
-                  ${!isCurrent ? "other-month" : ""}
-                  ${isPast ? "past" : ""}"
+                style=${o(dayCellStyle(dayStyle, tint))}
+                class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""}"
               >
                 <div class="day-meta">
                   ${this.dayClickable
                 ? b `<button
                         class="day-num clickable ${isToday ? "circle" : ""}"
-                        aria-label=${t(this.locale, "tapDayAria")}
+                        aria-label=${t$1(this.locale, "tapDayAria")}
                         @click=${() => this._selectDay(day)}
                       >${day.getDate()}</button>`
                 : b `<div class="day-num ${isToday ? "circle" : ""}">
@@ -1402,12 +1864,12 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
                     <button
                       class="weather-pill"
                       title="${weather.condition}"
-                      aria-label=${t(this.locale, "openWeatherForecast")}
+                      aria-label=${t$1(this.locale, "openWeatherForecast")}
                       @click=${this._openWeatherMoreInfo}
                     >
                       <span class="weather-temps">
-                        <span>${t(this.locale, "hi")}: ${temps?.high || "--"}</span>
-                        <span>${t(this.locale, "lo")}: ${temps?.low || "--"}</span>
+                        <span>${t$1(this.locale, "hi")}: ${temps?.high || "--"}</span>
+                        <span>${t$1(this.locale, "lo")}: ${temps?.low || "--"}</span>
                       </span>
                       <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
                     </button>
@@ -1437,22 +1899,22 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
     `;
     }
     _renderEventChip(e, focusEventId, shouldDimOtherMonth, asAllDay) {
+        const appearance = this._eventAppearance.get(e);
         const concluded = eventHasConcluded(e);
         const dim = this.config.dim_past_events && concluded;
-        const time = this.config.show_event_time && !e.all_day && !asAllDay
+        const time = this.config.show_event_time && !appearance?.hide_time && !e.all_day && !asAllDay
             ? fmtTimeRange$1(e, this.config.time_format, this.locale)
             : "";
-        const textColor = contrastText(e.color);
         const avatar = this._personAvatar(e);
         return b `
       <div
-        class="chip aurora-event-chip ${e.all_day ? "all-day-chip" : ""} ${dim || shouldDimOtherMonth ? "dim" : ""}"
+        class="chip aurora-event-chip ${cornerIconClass(appearance)} ${e.all_day ? "all-day-chip" : ""} ${dim || shouldDimOtherMonth ? "dim" : ""}"
         data-focus-event=${e.id === focusEventId ? "true" : "false"}
         data-event-concluded=${concluded ? "true" : "false"}
         @click=${() => this._openEvent(e)}
-        style="--aurora-chip-bg:${e.color};--aurora-chip-border-color:${shadeColor(e.color, -32)};--aurora-chip-fg:${textColor};"
+        style="${o(eventChipStyle(e, appearance))}"
       >
-        <div class="chip-title">${e.title}</div>
+        <div class="chip-title" data-event-title=${e.title}>${eventTitle(e.title, appearance)}</div>
         ${time ? b `<div class="chip-time">${time}</div>` : ""}
         ${avatar}
       </div>
@@ -1470,6 +1932,8 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
     _eventsOn(day) {
         return this.events
             .filter((e) => {
+            if (this._eventAppearance.get(e)?.hide)
+                return false;
             if (e.all_day) {
                 // HA all-day end is exclusive (next day midnight)
                 const s = new Date(e.start + "T00:00:00");
@@ -1662,7 +2126,8 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i {
         this.dispatchEvent(moreInfoEvent);
     }
 };
-AuroraCalendarMonth.styles = i$3 `
+AuroraCalendarMonth.styles = i$5 `
+    ${eventAppearanceCss}
     :host {
       display: block;
       height: 100%;
@@ -1850,6 +2315,15 @@ AuroraCalendarMonth.styles = i$3 `
       line-height: 1;
     }
 
+    .cell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--aurora-day-tint, transparent);
+      box-shadow: inset 0 0 0 var(--aurora-day-border-width, 0px) var(--aurora-day-border, transparent);
+    }
+
     .day-meta {
       position: relative;
       min-height: 42px;
@@ -1883,14 +2357,14 @@ AuroraCalendarMonth.styles = i$3 `
       position: relative;
       min-height: 34px;
       padding: var(--aurora-event-padding, 4px 26px 4px 6px);
-      border-radius: var(--aurora-event-radius, 7px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 7px));
       margin-bottom: 4px;
       overflow: hidden;
       line-height: 1.18;
       box-shadow: var(--aurora-event-shadow, 0 1px 2px rgba(0, 0, 0, 0.16));
       cursor: pointer;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -1917,7 +2391,7 @@ AuroraCalendarMonth.styles = i$3 `
     }
 
     .chip.under-all-day {
-      opacity: var(--under-all-day-opacity, 0.18) !important;
+      opacity: calc(var(--under-all-day-opacity, 0.18) * var(--aurora-rule-opacity, 1)) !important;
       filter: saturate(0.55);
     }
 
@@ -1938,13 +2412,6 @@ AuroraCalendarMonth.styles = i$3 `
       text-overflow: ellipsis;
     }
 
-    .wrap-titles .chip-title {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: break-word;
-    }
-
     .chip-title {
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -1962,7 +2429,7 @@ AuroraCalendarMonth.styles = i$3 `
     }
 
     .chip.dim {
-      opacity: 0.38;
+      opacity: calc(0.38 * var(--aurora-rule-opacity, 1));
     }
 
     .event-avatar {
@@ -2047,46 +2514,46 @@ AuroraCalendarMonth.styles = i$3 `
 
   `;
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "events", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "start", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "end", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "currentMonth", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "currentYear", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "config", void 0);
 __decorate([
-    n({ type: Boolean })
+    n$1({ type: Boolean })
 ], AuroraCalendarMonth.prototype, "dimOtherMonths", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "weekStart", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "weatherByDate", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "weatherEntity", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "locale", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarMonth.prototype, "persons", void 0);
 __decorate([
-    n({ type: Boolean })
+    n$1({ type: Boolean })
 ], AuroraCalendarMonth.prototype, "dayClickable", void 0);
 AuroraCalendarMonth = __decorate([
-    t$1("aurora-calendar-month")
+    t$2("aurora-calendar-month")
 ], AuroraCalendarMonth);
 
 function sameDay$1(a, b) {
@@ -2127,9 +2594,9 @@ function fmtTimeRange(event, format, locale) {
     const enD = en.toLocaleDateString(locale, dateOpts);
     return `${sD} ${startT} - ${enD} ${endT}`;
 }
-let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
+let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$2 {
     constructor() {
-        super(...arguments);
+        super();
         this.events = [];
         this.days = [];
         this.weatherByDate = {};
@@ -2138,6 +2605,8 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
         this.persons = [];
         this.dayClickable = false;
         this._autoScrollKey = "";
+        this._eventAppearance = new Map();
+        new EventTitleFit(this, ".week-box-grid", ".day-cell:first-child");
     }
     updated() {
         this._applyAppearanceVars();
@@ -2150,6 +2619,8 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
         applyTypography(this, this.config, "event_");
     }
     render() {
+        const now = new Date();
+        this._eventAppearance = eventAppearanceMap(this.events, this.config.event_styles, now);
         const today = localToday();
         const days = this.days.slice(0, 7);
         const nextWeekLabel = this._nextWeekLabel(days);
@@ -2170,7 +2641,7 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
                   ${this.dayClickable
                 ? b `<button
                         class="date-num clickable ${isToday ? "circle" : ""}"
-                        aria-label=${t(this.locale, "tapDayAria")}
+                        aria-label=${t$1(this.locale, "tapDayAria")}
                         @click=${() => this._selectDay(day)}
                       >${day.getDate()}</button>`
                 : b `<span class="date-num ${isToday ? "circle" : ""}">${day.getDate()}</span>`}
@@ -2183,12 +2654,12 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
                   <button
                     class="weather-pill"
                     title="${weather.condition}"
-                    aria-label=${t(this.locale, "openWeatherForecast")}
+                    aria-label=${t$1(this.locale, "openWeatherForecast")}
                     @click=${this._openWeatherMoreInfo}
                   >
                     <span class="weather-temps">
-                      <span>${t(this.locale, "hi")}: ${temps?.high || "--"}</span>
-                      <span>${t(this.locale, "lo")}: ${temps?.low || "--"}</span>
+                      <span>${t$1(this.locale, "hi")}: ${temps?.high || "--"}</span>
+                      <span>${t$1(this.locale, "lo")}: ${temps?.low || "--"}</span>
                     </span>
                     <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
                   </button>
@@ -2216,11 +2687,11 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
         <button
           class="empty-action"
           type="button"
-          title=${t(this.locale, "nextWeek")}
-          aria-label=${t(this.locale, "nextWeek")}
+          title=${t$1(this.locale, "nextWeek")}
+          aria-label=${t$1(this.locale, "nextWeek")}
           @click=${this._handleEmptyClick}
         >
-          <span class="empty-title">${t(this.locale, "nextWeek")}</span>
+          <span class="empty-title">${t$1(this.locale, "nextWeek")}</span>
           <span class="empty-date">${nextWeekLabel}</span>
         </button>
       </div>
@@ -2244,6 +2715,8 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
     _eventsOn(day) {
         return this.events
             .filter((e) => {
+            if (this._eventAppearance.get(e)?.hide)
+                return false;
             if (e.all_day) {
                 const s = new Date(e.start + "T00:00:00");
                 const en = new Date(e.end + "T00:00:00");
@@ -2261,22 +2734,22 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
             .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
     }
     _renderEventChip(e, focusEventId, asAllDay) {
+        const appearance = this._eventAppearance.get(e);
         const concluded = eventHasConcluded(e);
         const dim = this.config.dim_past_events && concluded;
-        const time = this.config.show_event_time && !e.all_day && !asAllDay
+        const time = this.config.show_event_time && !appearance?.hide_time && !e.all_day && !asAllDay
             ? fmtTimeRange(e, this.config.time_format, this.locale)
             : "";
-        const textColor = contrastText(e.color);
         const avatar = this._personAvatar(e);
         return b `
       <div
-        class="chip aurora-event-chip ${e.all_day ? "all-day-chip" : ""} ${dim ? "dim" : ""}"
+        class="chip aurora-event-chip ${cornerIconClass(appearance)} ${e.all_day ? "all-day-chip" : ""} ${dim ? "dim" : ""}"
         data-focus-event=${e.id === focusEventId ? "true" : "false"}
         data-event-concluded=${concluded ? "true" : "false"}
         @click=${() => this._openEvent(e)}
-        style="--aurora-chip-bg:${e.color};--aurora-chip-border-color:${shadeColor(e.color, -32)};--aurora-chip-fg:${textColor};"
+        style="${o(eventChipStyle(e, appearance))}"
       >
-        <div class="chip-title">${e.title}</div>
+        <div class="chip-title" data-event-title=${e.title}>${eventTitle(e.title, appearance)}</div>
         ${time ? b `<div class="chip-time">${time}</div>` : ""}
         ${avatar}
       </div>
@@ -2457,7 +2930,8 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i {
         this.dispatchEvent(moreInfoEvent);
     }
 };
-AuroraCalendarWeekBox.styles = i$3 `
+AuroraCalendarWeekBox.styles = i$5 `
+    ${eventAppearanceCss}
     :host {
       display: block;
       height: 100%;
@@ -2676,14 +3150,14 @@ AuroraCalendarWeekBox.styles = i$3 `
       position: relative;
       min-height: 40px;
       padding: var(--aurora-event-padding, 5px 30px 5px 7px);
-      border-radius: var(--aurora-event-radius, 8px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 8px));
       margin-bottom: 5px;
       overflow: hidden;
       line-height: 1.18;
       box-shadow: var(--aurora-event-shadow, 0 1px 2px rgba(0, 0, 0, 0.16));
       cursor: pointer;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -2710,7 +3184,7 @@ AuroraCalendarWeekBox.styles = i$3 `
     }
 
     .chip.under-all-day {
-      opacity: var(--under-all-day-opacity, 0.18) !important;
+      opacity: calc(var(--under-all-day-opacity, 0.18) * var(--aurora-rule-opacity, 1)) !important;
       filter: saturate(0.55);
     }
 
@@ -2731,13 +3205,6 @@ AuroraCalendarWeekBox.styles = i$3 `
       text-overflow: ellipsis;
     }
 
-    .wrap-titles .chip-title {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: break-word;
-    }
-
     .chip-title {
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -2755,7 +3222,7 @@ AuroraCalendarWeekBox.styles = i$3 `
     }
 
     .chip.dim {
-      opacity: 0.38;
+      opacity: calc(0.38 * var(--aurora-rule-opacity, 1));
     }
 
     .event-avatar {
@@ -2874,31 +3341,31 @@ AuroraCalendarWeekBox.styles = i$3 `
     }
   `;
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "events", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "days", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "config", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "weatherByDate", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "weatherEntity", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "locale", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "persons", void 0);
 __decorate([
-    n({ type: Boolean })
+    n$1({ type: Boolean })
 ], AuroraCalendarWeekBox.prototype, "dayClickable", void 0);
 AuroraCalendarWeekBox = __decorate([
-    t$1("aurora-calendar-week-box")
+    t$2("aurora-calendar-week-box")
 ], AuroraCalendarWeekBox);
 
 const HOUR_H = 64; // px per hour
@@ -2927,9 +3394,9 @@ function fmtHour(h, format) {
         return "12pm";
     return hour > 12 ? `${hour - 12}pm` : `${hour}am`;
 }
-let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
+let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i$2 {
     constructor() {
-        super(...arguments);
+        super();
         this.events = [];
         this.days = [];
         this.weatherByDate = {};
@@ -2939,6 +3406,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
         this.autoScrollToNow = false;
         this._scrollbarGutter = -1;
         this._autoScrollKey = "";
+        this._eventAppearance = new Map();
         this._drag = null;
         this._pendingMove = null;
         this._suppressClickEventId = "";
@@ -3003,6 +3471,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
                 composed: true,
             }));
         };
+        new EventTitleFit(this, ".tg-cols", ".tg-inner, .tg-scroll, .tg-allday-cols");
     }
     connectedCallback() {
         super.connectedCallback();
@@ -3045,7 +3514,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     _autoScrollToCurrentTime() {
         if (!this.autoScrollToNow || this.days.length === 0)
             return;
-        const [startHour, endHour] = this._timeBounds(this.events.filter((event) => !event.all_day));
+        const [startHour, endHour] = this._timeBounds(this.events.filter((event) => !event.all_day && !this._eventAppearance.get(event)?.hide));
         const key = [
             this.viewMode,
             this.days.map((day) => dateKey(day)).join(","),
@@ -3074,8 +3543,10 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     }
     render() {
         const today = localToday();
-        const allDay = this.events.filter((e) => e.all_day);
-        const timed = this.events.filter((e) => !e.all_day);
+        this._eventAppearance = eventAppearanceMap(this.events, this.config.event_styles);
+        const visible = this.events.filter((event) => !this._eventAppearance.get(event)?.hide);
+        const allDay = visible.filter((e) => e.all_day);
+        const timed = visible.filter((e) => !e.all_day);
         const hasAllDay = this.days.some((d) => allDay.some((e) => this._onDay(e, d)));
         const [startHour, endHour] = this._timeBounds(timed);
         const pxPerMin = HOUR_H / 60;
@@ -3086,7 +3557,8 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
         const drag = this._drag;
         const pendingMove = this._pendingMove;
         return b `
-      <div class="tg-wrapper ${this.config.wrap_event_titles ? 'wrap-titles' : ''}" style="--tg-day-count: ${dayCount}">
+      <div class="tg-wrapper ${this.config.wrap_event_titles ? 'wrap-titles' : ''}"
+        ?data-auto-fit=${this.config.event_font_auto_fit} style="--tg-day-count: ${dayCount}">
 
         <!-- ── Day header ── -->
         <div class="tg-header">
@@ -3104,7 +3576,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
                     <button
                       class="weather-pill"
                       title="${weather.condition}"
-                      aria-label=${t(this.locale, "openWeatherForecast")}
+                      aria-label=${t$1(this.locale, "openWeatherForecast")}
                       @click=${this._openWeatherMoreInfo}
                     >
                       <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
@@ -3120,24 +3592,24 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
         <!-- ── All-day strip ── -->
         ${hasAllDay ? b `
           <div class="tg-allday">
-            <div class="tg-gutter tg-allday-lbl">${t(this.locale, "allDay")}</div>
+            <div class="tg-gutter tg-allday-lbl">${t$1(this.locale, "allDay")}</div>
             <div class="tg-allday-cols">
               ${this.days.map((day) => b `
                 <div class="tg-allday-col">
                   ${allDay
             .filter((e) => this._onDay(e, day))
             .map((e) => {
-            const textColor = contrastText(e.color);
+            const appearance = this._eventAppearance.get(e);
             const dim = this.config.dim_past_events && eventHasConcluded(e);
             const avatar = this._personAvatar(e);
             return b `
                         <div
-                          class="allday-chip aurora-event-chip ${dim ? "dim" : ""}"
+                          class="allday-chip aurora-event-chip ${cornerIconClass(appearance)} ${dim ? "dim" : ""}"
                           @click=${() => this._openEvent(e)}
-                          style="--aurora-chip-bg:${e.color};--aurora-chip-border-color:${shadeColor(e.color, -32)};--aurora-chip-fg:${textColor};"
+                          style="${o(eventChipStyle(e, appearance))}"
                           title="${e.title}"
                         >
-                          <span>${e.title}</span>
+                          <span data-event-title=${e.title}>${eventTitle(e.title, appearance)}</span>
                           ${avatar}
                         </div>
                       `;
@@ -3183,23 +3655,29 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
                     <!-- Events -->
                     ${placed.map((p) => {
                 const dim = this.config.dim_past_events && eventHasConcluded(p.event);
-                const showT = this.config.show_event_time;
+                const appearance = this._eventAppearance.get(p.event);
+                const showT = this.config.show_event_time && !appearance?.hide_time;
                 const s = new Date(p.event.start);
                 const en = new Date(p.event.end);
-                const textColor = contrastText(p.event.color);
                 const avatar = this._personAvatar(p.event);
                 const timeStr = showT
                     ? `${fmtTime(s, this.config.time_format)} – ${fmtTime(en, this.config.time_format)}`
                     : "";
                 const isDragging = drag?.event.id === p.event.id;
                 const showTimeRow = p.height > 38 && !!timeStr;
-                const titleLines = this._titleLines(p.height, showTimeRow);
+                const titleLines = this._titleLines(p.height, showTimeRow, appearance?.font_size);
                 return b `
                         <div
-                          class="ev-block aurora-event-chip ${dim ? "dim" : ""} ${p.event.canDragEdit ? "can-drag" : ""} ${isDragging ? "drag-source" : ""}"
+                          class="ev-block aurora-event-chip ${cornerIconClass(appearance)} ${dim ? "dim" : ""} ${p.event.canDragEdit ? "can-drag" : ""} ${isDragging ? "drag-source" : ""}"
                           @pointerdown=${(event) => this._handleEventPointerDown(event, p.event, startHour, endHour)}
                           @click=${() => this._handleEventClick(p.event)}
-                          style="top:${p.top}px;height:${p.height}px;left:calc(${p.col} / ${p.numCols} * (100% - 4px) + 2px);width:calc(1 / ${p.numCols} * (100% - 4px) - 2px);--aurora-chip-bg:${p.event.color};--aurora-chip-border-color:${shadeColor(p.event.color, -32)};--aurora-chip-fg:${textColor};--ev-title-lines:${titleLines};"
+                          style="${o({
+                    ...eventChipStyle(p.event, appearance),
+                    top: `${p.top}px`, height: `${p.height}px`,
+                    left: `calc(${p.col} / ${p.numCols} * (100% - 4px) + 2px)`,
+                    width: `calc(1 / ${p.numCols} * (100% - 4px) - 2px)`,
+                    "--ev-title-lines": titleLines,
+                })}"
                           title="${p.event.title}${timeStr ? "\n" + timeStr : ""}"
                         >
                           ${p.event.canDragEdit ? b `
@@ -3207,7 +3685,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
                               <ha-icon icon="mdi:drag"></ha-icon>
                             </button>
                           ` : A}
-                          <div class="ev-title">${p.event.title}</div>
+                          <div class="ev-title" data-event-title=${p.event.title}>${eventTitle(p.event.title, appearance)}</div>
                           ${showTimeRow
                     ? b `<div class="ev-time">${timeStr}</div>`
                     : A}
@@ -3253,8 +3731,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     }
     // Block height follows event duration, so wrapped titles are clamped to the
     // whole lines that fit rather than letting the block grow or the text spill.
-    _titleLines(blockHeight, showTimeRow) {
-        const fontSize = this.config.event_font_size;
+    _titleLines(blockHeight, showTimeRow, fontSize = this.config.event_font_size) {
         const titleLineH = fontSize * this.config.event_line_height;
         const timeRowH = showTimeRow ? this.config.event_time_font_size * 1.2 + 2 : 0;
         const paddingY = 12;
@@ -3367,17 +3844,22 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     }
     _renderDragPreview(drag, dayCount) {
         const event = drag.event;
-        const textColor = contrastText(event.color);
+        const appearance = this._eventAppearance.get(event);
         const start = this._dateTimeFromPreview(drag.previewDayIndex, drag.previewStartMin, drag.startHour);
         const end = new Date(start.getTime() + drag.durationMs);
         const timeStr = `${fmtTime(start, this.config.time_format)} – ${fmtTime(end, this.config.time_format)}`;
         return b `
       <div
-        class="drag-preview aurora-event-chip"
-        style="--preview-day-count:${dayCount};--preview-day-index:${drag.previewDayIndex};top:${drag.previewStartMin * (HOUR_H / 60)}px;height:${Math.max(24, drag.durationMin * (HOUR_H / 60))}px;--aurora-chip-bg:${event.color};--aurora-chip-border-color:${shadeColor(event.color, -32)};--aurora-chip-fg:${textColor};"
+        class="drag-preview aurora-event-chip ${cornerIconClass(appearance)}"
+        style="${o({
+            ...eventChipStyle(event, appearance),
+            "--preview-day-count": dayCount, "--preview-day-index": drag.previewDayIndex,
+            top: `${drag.previewStartMin * (HOUR_H / 60)}px`,
+            height: `${Math.max(24, drag.durationMin * (HOUR_H / 60))}px`,
+        })}"
       >
-        <div class="ev-title">${event.title}</div>
-        <div class="ev-time">${timeStr}</div>
+        <div class="ev-title" data-event-title=${event.title}>${eventTitle(event.title, appearance)}</div>
+        ${this.config.show_event_time && !appearance?.hide_time ? b `<div class="ev-time">${timeStr}</div>` : A}
       </div>
     `;
     }
@@ -3527,7 +4009,8 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i {
     }
 };
 // ── styles ───────────────────────────────────────────────────────────
-AuroraCalendarTimeGrid.styles = i$3 `
+AuroraCalendarTimeGrid.styles = i$5 `
+    ${eventAppearanceCss}
     :host {
       --tg-scrollbar-gutter: 0px;
       position: relative;
@@ -3672,7 +4155,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
     .allday-chip {
       position: relative;
       padding: var(--aurora-allday-padding, 1px 4px 1px 5px);
-      border-radius: var(--aurora-event-radius, 6px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 6px));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -3682,7 +4165,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
       letter-spacing: var(--aurora-event-letter-spacing);
       cursor: pointer;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -3692,26 +4175,25 @@ AuroraCalendarTimeGrid.styles = i$3 `
       white-space: normal;
       overflow: visible;
       text-overflow: clip;
-      overflow-wrap: break-word;
       height: auto;
       min-height: 28px;
     }
 
-    .allday-chip span:first-child {
+    .allday-chip [data-event-title] {
       display: block;
       padding-right: 22px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .wrap-titles .allday-chip span:first-child {
+    .wrap-titles:not([data-auto-fit]) .allday-chip [data-event-title] {
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
     }
 
     .allday-chip.dim {
-      opacity: 0.35;
+      opacity: calc(0.35 * var(--aurora-rule-opacity, 1));
     }
 
     /* ── Scrollable time body ── */
@@ -3803,7 +4285,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
     /* ── Event blocks ── */
     .ev-block {
       position: absolute;
-      border-radius: var(--aurora-event-radius, 8px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 8px));
       overflow: hidden;
       padding: var(--aurora-event-padding, 6px 30px 6px 8px);
       box-sizing: border-box;
@@ -3812,7 +4294,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
       box-shadow: var(--aurora-event-shadow, 0 1px 2px rgba(0, 0, 0, 0.16));
       touch-action: manipulation;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -3824,7 +4306,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
     }
 
     .ev-block.dim {
-      opacity: 0.35;
+      opacity: calc(0.35 * var(--aurora-rule-opacity, 1));
     }
 
     .ev-block.can-drag {
@@ -3836,7 +4318,7 @@ AuroraCalendarTimeGrid.styles = i$3 `
     }
 
     .ev-block.drag-source {
-      opacity: 0.28;
+      opacity: calc(0.28 * var(--aurora-rule-opacity, 1));
       filter: grayscale(0.2);
     }
 
@@ -3869,15 +4351,15 @@ AuroraCalendarTimeGrid.styles = i$3 `
       z-index: 40;
       left: calc(var(--preview-day-index) / var(--preview-day-count) * 100% + 2px);
       width: calc(1 / var(--preview-day-count) * 100% - 4px);
-      border-radius: var(--aurora-event-radius, 8px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 8px));
       overflow: hidden;
       padding: var(--aurora-event-padding, 6px 30px 6px 8px);
       box-sizing: border-box;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       pointer-events: none;
-      opacity: 0.92;
+      opacity: calc(0.92 * var(--aurora-rule-opacity, 1));
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -3985,8 +4467,6 @@ AuroraCalendarTimeGrid.styles = i$3 `
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: var(--ev-title-lines, 1);
-      white-space: normal;
-      overflow-wrap: break-word;
     }
 
     .ev-time {
@@ -4050,31 +4530,31 @@ AuroraCalendarTimeGrid.styles = i$3 `
     }
   `;
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "events", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "days", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "config", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "viewMode", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "weatherByDate", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "weatherEntity", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "locale", void 0);
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "persons", void 0);
 __decorate([
-    n({ type: Boolean })
+    n$1({ type: Boolean })
 ], AuroraCalendarTimeGrid.prototype, "autoScrollToNow", void 0);
 __decorate([
     r()
@@ -4083,7 +4563,7 @@ __decorate([
     r()
 ], AuroraCalendarTimeGrid.prototype, "_pendingMove", void 0);
 AuroraCalendarTimeGrid = __decorate([
-    t$1("aurora-calendar-time-grid")
+    t$2("aurora-calendar-time-grid")
 ], AuroraCalendarTimeGrid);
 
 const VIEW_ICONS = {
@@ -4096,7 +4576,7 @@ const VIEW_ICONS = {
 const CALENDAR_FEATURE_CREATE_EVENT = 1;
 const CALENDAR_FEATURE_DELETE_EVENT = 2;
 const CALENDAR_FEATURE_UPDATE_EVENT = 4;
-let AuroraCalendarCard = class AuroraCalendarCard extends i {
+let AuroraCalendarCard = class AuroraCalendarCard extends i$2 {
     constructor() {
         super(...arguments);
         this._viewMode = "Month";
@@ -4805,7 +5285,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
         if (!event)
             return;
         if (!this._canDeleteEvent(event)) {
-            this._eventActionError = t(locale, "deleteEventUnavailable");
+            this._eventActionError = t$1(locale, "deleteEventUnavailable");
             return;
         }
         this._eventActionError = "";
@@ -4821,7 +5301,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
         if (!event || this._deletingEvent)
             return;
         if (!this._canDeleteEvent(event) || !event.uid) {
-            this._eventActionError = t(locale, "deleteEventUnavailable");
+            this._eventActionError = t$1(locale, "deleteEventUnavailable");
             return;
         }
         const data = { uid: event.uid };
@@ -4974,7 +5454,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
     }
     _eventTimeLabel(event, locale) {
         if (event.all_day)
-            return t(locale, "allDayLabel");
+            return t$1(locale, "allDayLabel");
         const start = this._eventDate(event.start, false);
         const end = this._eventDate(event.end, false);
         const formatter = new Intl.DateTimeFormat(locale, {
@@ -5006,7 +5486,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
           <header class="create-dialog-header">
             <ha-icon icon="mdi:calendar-text"></ha-icon>
             <h2>${event.title}</h2>
-            <button class="create-dialog-close" @click=${this._closeEventDialog} aria-label=${t(locale, "close")}>x</button>
+            <button class="create-dialog-close" @click=${this._closeEventDialog} aria-label=${t$1(locale, "close")}>x</button>
           </header>
 
           <div class="create-form event-view-form">
@@ -5017,21 +5497,21 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             <div class="detail-row">
               <ha-icon icon="mdi:calendar"></ha-icon>
               <div>
-                <span class="detail-label">${t(locale, "date")}</span>
+                <span class="detail-label">${t$1(locale, "date")}</span>
                 <span class="detail-value">${this._eventDateLabel(event, locale)}</span>
               </div>
             </div>
             <div class="detail-row">
               <ha-icon icon="mdi:clock-outline"></ha-icon>
               <div>
-                <span class="detail-label">${t(locale, "time")}</span>
+                <span class="detail-label">${t$1(locale, "time")}</span>
                 <span class="detail-value">${this._eventTimeLabel(event, locale)}</span>
               </div>
             </div>
             <div class="detail-row">
               <ha-icon icon="mdi:calendar-account"></ha-icon>
               <div>
-                <span class="detail-label">${t(locale, "calendar")}</span>
+                <span class="detail-label">${t$1(locale, "calendar")}</span>
                 <span class="detail-value">${event.calendarName || event.calendarEntity}</span>
               </div>
             </div>
@@ -5039,14 +5519,14 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
               <div class="detail-row">
                 <ha-icon icon="mdi:map-marker-outline"></ha-icon>
                 <div>
-                  <span class="detail-label">${t(locale, "location")}</span>
+                  <span class="detail-label">${t$1(locale, "location")}</span>
                   <span class="detail-value">${event.location}</span>
                 </div>
               </div>
             ` : A}
             ${event.description ? b `
               <div class="detail-section">
-                <span class="detail-label">${t(locale, "description")}</span>
+                <span class="detail-label">${t$1(locale, "description")}</span>
                 <p>${event.description}</p>
               </div>
             ` : A}
@@ -5056,7 +5536,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             ${this._deleteConfirmOpen ? b `
               <div class="delete-confirm-panel">
                 <div>
-                  <strong>${t(locale, "deleteEventConfirm")}</strong>
+                  <strong>${t$1(locale, "deleteEventConfirm")}</strong>
                   <span>${event.title}</span>
                 </div>
                 <div class="event-dialog-actions">
@@ -5065,7 +5545,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                     @click=${this._cancelDeleteConfirm}
                     ?disabled=${this._deletingEvent}
                   >
-                    ${t(locale, "cancel")}
+                    ${t$1(locale, "cancel")}
                   </button>
                   <button
                     class="danger-action"
@@ -5073,7 +5553,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                     ?disabled=${this._deletingEvent}
                   >
                     <ha-icon icon="mdi:trash-can-outline"></ha-icon>
-                    <span>${this._deletingEvent ? t(locale, "loading") : t(locale, "deleteEvent")}</span>
+                    <span>${this._deletingEvent ? t$1(locale, "loading") : t$1(locale, "deleteEvent")}</span>
                   </button>
                 </div>
               </div>
@@ -5083,19 +5563,19 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   class="secondary-action"
                   @click=${this._openEditDialog}
                   ?disabled=${this._deletingEvent || !canUpdate}
-                  title=${t(locale, "editEvent")}
+                  title=${t$1(locale, "editEvent")}
                 >
                   <ha-icon icon="mdi:calendar-edit"></ha-icon>
-                  <span>${t(locale, "editEvent")}</span>
+                  <span>${t$1(locale, "editEvent")}</span>
                 </button>
                 <button
                   class="danger-action"
                   @click=${() => this._openDeleteConfirm(locale)}
                   ?disabled=${this._deletingEvent || !canDelete}
-                  title=${canDelete ? t(locale, "deleteEvent") : t(locale, "deleteEventUnavailable")}
+                  title=${canDelete ? t$1(locale, "deleteEvent") : t$1(locale, "deleteEventUnavailable")}
                 >
                   <ha-icon icon="mdi:trash-can-outline"></ha-icon>
-                  <span>${t(locale, "deleteEvent")}</span>
+                  <span>${t$1(locale, "deleteEvent")}</span>
                 </button>
               </div>
             `}
@@ -5117,13 +5597,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
           style="--event-color: ${selected.color}; --event-text-color: ${this._contrastText(selected.color)};"
           role="dialog"
           aria-modal="true"
-          aria-label=${t(locale, "editEvent")}
+          aria-label=${t$1(locale, "editEvent")}
           @click=${(e) => e.stopPropagation()}
         >
           <header class="create-dialog-header">
             <ha-icon icon="mdi:calendar-edit"></ha-icon>
-            <h2>${t(locale, "editEvent")}</h2>
-            <button class="create-dialog-close" @click=${this._closeEditDialog} aria-label=${t(locale, "close")}>x</button>
+            <h2>${t$1(locale, "editEvent")}</h2>
+            <button class="create-dialog-close" @click=${this._closeEditDialog} aria-label=${t$1(locale, "close")}>x</button>
           </header>
 
           <form class="create-form" @submit=${this._handleEditSubmit}>
@@ -5133,7 +5613,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             </div>
 
             <label>
-              <span>${t(locale, "title")}</span>
+              <span>${t$1(locale, "title")}</span>
               <input
                 type="text"
                 .value=${draft.title}
@@ -5148,13 +5628,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 .checked=${draft.allDay}
                 @change=${(event) => this._updateEditDraft("allDay", event.target.checked)}
               />
-              <span>${t(locale, "allDayLabel")}</span>
+              <span>${t$1(locale, "allDayLabel")}</span>
             </label>
 
             ${draft.allDay ? b `
               <div class="form-grid">
                 <label>
-                  <span>${t(locale, "start")}</span>
+                  <span>${t$1(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -5163,7 +5643,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "end")}</span>
+                  <span>${t$1(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -5175,7 +5655,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             ` : b `
               <div class="form-grid date-time-grid">
                 <label>
-                  <span>${t(locale, "start")}</span>
+                  <span>${t$1(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -5184,7 +5664,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "end")}</span>
+                  <span>${t$1(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -5193,7 +5673,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "start")}</span>
+                  <span>${t$1(locale, "start")}</span>
                   <input
                     type="time"
                     .value=${draft.startTime}
@@ -5202,7 +5682,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "end")}</span>
+                  <span>${t$1(locale, "end")}</span>
                   <input
                     type="time"
                     .value=${draft.endTime}
@@ -5214,7 +5694,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             `}
 
             <label>
-              <span>${t(locale, "location")}</span>
+              <span>${t$1(locale, "location")}</span>
               <input
                 type="text"
                 .value=${draft.location}
@@ -5223,7 +5703,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             </label>
 
             <label>
-              <span>${t(locale, "description")}</span>
+              <span>${t$1(locale, "description")}</span>
               <textarea
                 .value=${draft.description}
                 @input=${(event) => this._updateEditDraft("description", event.target.value)}
@@ -5238,11 +5718,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
 
             <div class="create-form-actions">
               <button type="button" class="secondary-action" @click=${this._closeEditDialog}>
-                ${t(locale, "cancel")}
+                ${t$1(locale, "cancel")}
               </button>
               <button type="submit" class="primary-action" ?disabled=${this._savingEvent || !!draftError}>
                 <ha-icon icon="mdi:content-save-outline"></ha-icon>
-                <span>${this._savingEvent ? t(locale, "loading") : t(locale, "updateEvent")}</span>
+                <span>${this._savingEvent ? t$1(locale, "loading") : t$1(locale, "updateEvent")}</span>
               </button>
             </div>
           </form>
@@ -5264,24 +5744,24 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
           style="--event-color: ${this._draftColor(draft)}; --event-text-color: ${this._contrastText(this._draftColor(draft))};"
           role="dialog"
           aria-modal="true"
-          aria-label=${t(locale, "createEvent")}
+          aria-label=${t$1(locale, "createEvent")}
           @click=${(e) => e.stopPropagation()}
         >
           <header class="create-dialog-header">
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
-            <h2>${t(locale, "createEvent")}</h2>
-            <button class="create-dialog-close" @click=${this._closeCreateDialog} aria-label=${t(locale, "close")}>x</button>
+            <h2>${t$1(locale, "createEvent")}</h2>
+            <button class="create-dialog-close" @click=${this._closeCreateDialog} aria-label=${t$1(locale, "close")}>x</button>
           </header>
 
           <form class="create-form" @submit=${this._handleCreateSubmit}>
             ${canCreate ? b `
               <div class="create-calendar-picker">
-                <span class="form-field-label">${t(locale, "calendar")}</span>
+                <span class="form-field-label">${t$1(locale, "calendar")}</span>
                 <button
                   type="button"
                   class="create-calendar-trigger ${this._createCalendarMenuOpen ? "open" : ""}"
                   @click=${this._toggleCreateCalendarMenu}
-                  aria-label=${t(locale, "calendar")}
+                  aria-label=${t$1(locale, "calendar")}
                   aria-expanded=${this._createCalendarMenuOpen}
                 >
                   ${(() => {
@@ -5292,7 +5772,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 ? b `<img src="${selected.avatar}" alt="${selected.person}" />`
                 : b `${(selected?.person || "?").charAt(0).toUpperCase()}`}
                       </span>
-                      <span class="option-name">${selected?.person || selected?.entity_id || t(locale, "calendar")}</span>
+                      <span class="option-name">${selected?.person || selected?.entity_id || t$1(locale, "calendar")}</span>
                       <span class="chevron">⌄</span>
                     `;
         })()}
@@ -5321,11 +5801,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 ` : A}
               </div>
             ` : b `
-              <div class="form-notice">${t(locale, "noWritableCalendars")}</div>
+              <div class="form-notice">${t$1(locale, "noWritableCalendars")}</div>
             `}
 
             <label>
-              <span>${t(locale, "title")}</span>
+              <span>${t$1(locale, "title")}</span>
               <input
                 type="text"
                 .value=${draft.title}
@@ -5342,13 +5822,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 ?disabled=${!canCreate}
                 @change=${(event) => this._updateCreateDraft("allDay", event.target.checked)}
               />
-              <span>${t(locale, "allDayLabel")}</span>
+              <span>${t$1(locale, "allDayLabel")}</span>
             </label>
 
             ${draft.allDay ? b `
               <div class="form-grid">
                 <label>
-                  <span>${t(locale, "start")}</span>
+                  <span>${t$1(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -5358,7 +5838,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "end")}</span>
+                  <span>${t$1(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -5371,7 +5851,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             ` : b `
               <div class="form-grid date-time-grid">
                 <label>
-                  <span>${t(locale, "start")}</span>
+                  <span>${t$1(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -5381,7 +5861,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "end")}</span>
+                  <span>${t$1(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -5391,7 +5871,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "start")}</span>
+                  <span>${t$1(locale, "start")}</span>
                   <input
                     type="time"
                     .value=${draft.startTime}
@@ -5401,7 +5881,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   />
                 </label>
                 <label>
-                  <span>${t(locale, "end")}</span>
+                  <span>${t$1(locale, "end")}</span>
                   <input
                     type="time"
                     .value=${draft.endTime}
@@ -5414,7 +5894,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             `}
 
             <label>
-              <span>${t(locale, "location")}</span>
+              <span>${t$1(locale, "location")}</span>
               <input
                 type="text"
                 .value=${draft.location}
@@ -5424,7 +5904,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
             </label>
 
             <label>
-              <span>${t(locale, "description")}</span>
+              <span>${t$1(locale, "description")}</span>
               <textarea
                 .value=${draft.description}
                 ?disabled=${!canCreate}
@@ -5440,11 +5920,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
 
             <div class="create-form-actions">
               <button type="button" class="secondary-action" @click=${this._closeCreateDialog}>
-                ${t(locale, "cancel")}
+                ${t$1(locale, "cancel")}
               </button>
               <button type="submit" class="primary-action" ?disabled=${!canCreate || this._savingEvent || !!draftError}>
                 <ha-icon icon="mdi:content-save-outline"></ha-icon>
-                <span>${this._savingEvent ? t(locale, "loading") : t(locale, "save")}</span>
+                <span>${this._savingEvent ? t$1(locale, "loading") : t$1(locale, "save")}</span>
               </button>
             </div>
           </form>
@@ -5501,7 +5981,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
               <button
                 class="filter-trigger ${this._filterMenuOpen ? "open" : ""}"
                 @click=${this._toggleFilterMenu}
-                aria-label=${t(locale, "calendarFilters")}
+                aria-label=${t$1(locale, "calendarFilters")}
                 aria-expanded=${this._filterMenuOpen}
               >
                 <span class="avatar-stack">
@@ -5516,13 +5996,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                     <span class="stack-avatar stack-more">${activePersons.length === 0 ? "0" : `+${hiddenFilterCount}`}</span>
                   ` : A}
                 </span>
-                <span class="filter-label">${t(locale, "filters")}</span>
+                <span class="filter-label">${t$1(locale, "filters")}</span>
                 <span class="chevron">⌄</span>
               </button>
 
               ${this._filterMenuOpen ? b `
                 <div class="filter-menu" role="menu">
-                  <div class="menu-heading">${t(locale, "showCalendars")}</div>
+                  <div class="menu-heading">${t$1(locale, "showCalendars")}</div>
                   ${persons.map((p) => {
             const active = filters[p.person] !== false;
             return b `
@@ -5555,7 +6035,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 <button
                   class="view-trigger ${this._viewMenuOpen ? "open" : ""}"
                   @click=${this._toggleViewMenu}
-                  aria-label=${t(locale, "calendarView")}
+                  aria-label=${t$1(locale, "calendarView")}
                   aria-expanded=${this._viewMenuOpen}
                 >
                   <span>${viewModeLabel(locale, this._viewMode)}</span>
@@ -5582,16 +6062,16 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 <button
                   class="jump-trigger ${this._jumpMenuOpen ? "open" : ""}"
                   @click=${this._toggleJumpMenu}
-                  aria-label=${t(locale, "jumpTo")}
+                  aria-label=${t$1(locale, "jumpTo")}
                   aria-expanded=${this._jumpMenuOpen}
                 >
                   <ha-icon icon="mdi:calendar-search"></ha-icon>
-                  <span>${t(locale, "jumpTo")}</span>
+                  <span>${t$1(locale, "jumpTo")}</span>
                 </button>
                 ${this._jumpMenuOpen ? b `
                   <div class="jump-menu">
                     <label class="jump-field">
-                      <span>${this._viewMode === "Month" ? viewModeLabel(locale, "Month") : t(locale, "jumpTo")}</span>
+                      <span>${this._viewMode === "Month" ? viewModeLabel(locale, "Month") : t$1(locale, "jumpTo")}</span>
                       ${this._viewMode === "Month" ? b `
                         <input
                           type="month"
@@ -5612,12 +6092,12 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                 ` : A}
               </div>
 
-              <div class="nav-controls" aria-label=${t(locale, "calendarNavigation")}>
-                <button class="nav-btn" @click=${() => this._navigate(-1)} aria-label=${t(locale, "previous")}>
+              <div class="nav-controls" aria-label=${t$1(locale, "calendarNavigation")}>
+                <button class="nav-btn" @click=${() => this._navigate(-1)} aria-label=${t$1(locale, "previous")}>
                   &#8249;
                 </button>
-                <button class="today-btn" @click=${this._resetToToday}>${t(locale, "today")}</button>
-                <button class="nav-btn" @click=${() => this._navigate(1)} aria-label=${t(locale, "next")}>
+                <button class="today-btn" @click=${this._resetToToday}>${t$1(locale, "today")}</button>
+                <button class="nav-btn" @click=${() => this._navigate(1)} aria-label=${t$1(locale, "next")}>
                   &#8250;
                 </button>
               </div>
@@ -5625,7 +6105,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
           </div>
           <!-- Calendar grid -->
           <div class="calendar-area">
-            ${this._loading ? b `<div class="loading-badge">${t(locale, "loading")}</div>` : A}
+            ${this._loading ? b `<div class="loading-badge">${t$1(locale, "loading")}</div>` : A}
             ${configured
             ? this._viewMode === "Month"
                 ? b `
@@ -5700,15 +6180,15 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
                   `
             : b `
                   <div class="unconfigured">
-                    <p>${t(locale, "unconfigured")}</p>
+                    <p>${t$1(locale, "unconfigured")}</p>
                   </div>
                 `}
           </div>
           <button
             class="create-trigger floating-create-trigger"
             @click=${this._openCreateDialog}
-            aria-label=${t(locale, "addEvent")}
-            title=${t(locale, "addEvent")}
+            aria-label=${t$1(locale, "addEvent")}
+            title=${t$1(locale, "addEvent")}
             ?disabled=${!configured}
           >
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
@@ -5780,7 +6260,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i {
 // ------------------------------------------------------------------
 // Styles
 // ------------------------------------------------------------------
-AuroraCalendarCard.styles = i$3 `
+AuroraCalendarCard.styles = i$5 `
     :host {
       --aurora-radius: 10px;
       --aurora-gap: 8px;
@@ -6959,7 +7439,7 @@ AuroraCalendarCard.styles = i$3 `
     }
   `;
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarCard.prototype, "hass", void 0);
 __decorate([
     r()
@@ -7025,7 +7505,7 @@ __decorate([
     r()
 ], AuroraCalendarCard.prototype, "_resolvedBackgroundImage", void 0);
 AuroraCalendarCard = __decorate([
-    t$1("aurora-calendar-card")
+    t$2("aurora-calendar-card")
 ], AuroraCalendarCard);
 // ------------------------------------------------------------------
 // Visual card editor — uses native HA elements so themes and upgrades
@@ -7036,7 +7516,7 @@ const FONT_PRESETS = [
     '"Nunito", sans-serif', '"Inter", sans-serif', '"Roboto", sans-serif',
     '"Open Sans", sans-serif', '"Montserrat", sans-serif', '"Atkinson Hyperlegible Next", sans-serif',
 ];
-let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
+let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$2 {
     constructor() {
         super(...arguments);
         this._customFonts = new Set();
@@ -7108,7 +7588,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             this._set(field, value);
     }
     _renderTypographyNumber(label, field, suffix = "") {
-        const [min, max, step] = TYPOGRAPHY_RANGES[field];
+        const [min, limit, step] = TYPOGRAPHY_RANGES[field];
+        const max = field === "event_font_min_size" ? Math.min(limit, this._config.event_font_size) : limit;
         const value = String(this._config[field]);
         if (step === 100) {
             const weights = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
@@ -7152,15 +7633,15 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
         }}>
             ${FONT_PRESETS.map((preset) => b `
               <option value=${preset} ?selected=${preset === selected}>
-                ${preset === "inherit" ? t(locale, "default") : preset}
+                ${preset === "inherit" ? t$1(locale, "default") : preset}
               </option>
             `)}
-            <option value="custom" ?selected=${custom}>${t(locale, "customFont")}</option>
+            <option value="custom" ?selected=${custom}>${t$1(locale, "customFont")}</option>
           </select>
         </label>
         ${custom ? b `
           <label class="selector-control">
-            <span>${t(locale, "customFontStack")}</span>
+            <span>${t$1(locale, "customFontStack")}</span>
             <input type="text" name=${field + "_custom"} .value=${family}
               @change=${(e) => this._set(field, e.target.value)} />
           </label>
@@ -7177,20 +7658,20 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
       <ha-expansion-panel outlined .expanded=${true}>
         <div slot="header" class="panel-header">
           <ha-icon icon="mdi:cog"></ha-icon>
-          ${t(locale, "general")}
+          ${t$1(locale, "general")}
         </div>
 
         <div class="panel-content">
           <label class="selector-control">
-            <span>${t(locale, "weekStartsOn")}</span>
+            <span>${t$1(locale, "weekStartsOn")}</span>
             <ha-selector
               .hass=${this.hass}
               .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "sunday", label: t(locale, "sunday") },
-                    { value: "monday", label: t(locale, "monday") },
+                    { value: "sunday", label: t$1(locale, "sunday") },
+                    { value: "monday", label: t$1(locale, "monday") },
                 ],
             },
         }}
@@ -7210,25 +7691,25 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
       <ha-expansion-panel outlined .expanded=${true}>
         <div slot="header" class="panel-header">
           <ha-icon icon="mdi:palette-outline"></ha-icon>
-          ${t(locale, "appearance")}
+          ${t$1(locale, "appearance")}
         </div>
 
         <div class="panel-content">
           <section class="editor-section">
-            <h3>${t(locale, "heightMode")}</h3>
+            <h3>${t$1(locale, "heightMode")}</h3>
 
             <label class="selector-control">
-              <span>${t(locale, "heightMode")}</span>
+              <span>${t$1(locale, "heightMode")}</span>
               <ha-selector
                 .hass=${this.hass}
                 .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "auto", label: t(locale, "heightAuto") },
-                    { value: "ha", label: t(locale, "heightHomeAssistant") },
-                    { value: "fixed", label: t(locale, "heightFixed") },
-                    { value: "natural", label: t(locale, "heightNatural") },
+                    { value: "auto", label: t$1(locale, "heightAuto") },
+                    { value: "ha", label: t$1(locale, "heightHomeAssistant") },
+                    { value: "fixed", label: t$1(locale, "heightFixed") },
+                    { value: "natural", label: t$1(locale, "heightNatural") },
                 ],
             },
         }}
@@ -7245,9 +7726,9 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             ${this._config.height_mode === "fixed"
             ? b `
                   <ha-textfield
-                    label=${t(locale, "fixedHeight")}
+                    label=${t$1(locale, "fixedHeight")}
                     .value=${this._config.fixed_height}
-                    helper=${t(locale, "fixedHeightHelper")}
+                    helper=${t$1(locale, "fixedHeightHelper")}
                     @change=${(e) => this._set("fixed_height", e.target.value.trim())}
                   ></ha-textfield>
                 `
@@ -7255,11 +7736,11 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "visualBehavior")}</h3>
+            <h3>${t$1(locale, "visualBehavior")}</h3>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "dimPastEvents")}</span>
-              <span slot="description">${t(locale, "dimPastEventsDesc")}</span>
+              <span slot="heading">${t$1(locale, "dimPastEvents")}</span>
+              <span slot="description">${t$1(locale, "dimPastEventsDesc")}</span>
               <ha-switch
                 .checked=${this._config.dim_past_events}
                 @change=${(e) => this._set("dim_past_events", e.target.checked)}
@@ -7267,8 +7748,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "calendarGridLines")}</span>
-              <span slot="description">${t(locale, "calendarGridLinesDesc")}</span>
+              <span slot="heading">${t$1(locale, "calendarGridLines")}</span>
+              <span slot="description">${t$1(locale, "calendarGridLinesDesc")}</span>
               <ha-switch
                 .checked=${this._config.show_calendar_grid_lines}
                 @change=${(e) => this._set("show_calendar_grid_lines", e.target.checked)}
@@ -7276,8 +7757,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "keepAllDayEventsVisible")}</span>
-              <span slot="description">${t(locale, "keepAllDayEventsVisibleDesc")}</span>
+              <span slot="heading">${t$1(locale, "keepAllDayEventsVisible")}</span>
+              <span slot="description">${t$1(locale, "keepAllDayEventsVisibleDesc")}</span>
               <ha-switch
                 .checked=${this._config.keep_all_day_events_visible}
                 @change=${(e) => this._set("keep_all_day_events_visible", e.target.checked)}
@@ -7285,8 +7766,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "tapDayOpensDayView")}</span>
-              <span slot="description">${t(locale, "tapDayOpensDayViewDesc")}</span>
+              <span slot="heading">${t$1(locale, "tapDayOpensDayView")}</span>
+              <span slot="description">${t$1(locale, "tapDayOpensDayViewDesc")}</span>
               <ha-switch
                 .checked=${this._config.tap_day_opens_day_view}
                 @change=${(e) => this._set("tap_day_opens_day_view", e.target.checked)}
@@ -7295,11 +7776,11 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "eventDisplay")}</h3>
+            <h3>${t$1(locale, "eventDisplay")}</h3>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "showEventTimes")}</span>
-              <span slot="description">${t(locale, "showEventTimesDesc")}</span>
+              <span slot="heading">${t$1(locale, "showEventTimes")}</span>
+              <span slot="description">${t$1(locale, "showEventTimesDesc")}</span>
               <ha-switch
                 .checked=${this._config.show_event_time}
                 @change=${(e) => this._set("show_event_time", e.target.checked)}
@@ -7307,8 +7788,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "wrapEventTitles")}</span>
-              <span slot="description">${t(locale, "wrapEventTitlesDesc")}</span>
+              <span slot="heading">${t$1(locale, "wrapEventTitles")}</span>
+              <span slot="description">${t$1(locale, "wrapEventTitlesDesc")}</span>
               <ha-switch
                 .checked=${this._config.wrap_event_titles}
                 @change=${(e) => this._set("wrap_event_titles", e.target.checked)}
@@ -7316,15 +7797,15 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </ha-settings-row>
 
             <label class="selector-control">
-              <span>${t(locale, "timeFormat")}</span>
+              <span>${t$1(locale, "timeFormat")}</span>
               <ha-selector
                 .hass=${this.hass}
                 .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "12h", label: t(locale, "twelveHour") },
-                    { value: "24h", label: t(locale, "twentyFourHour") },
+                    { value: "12h", label: t$1(locale, "twelveHour") },
+                    { value: "24h", label: t$1(locale, "twentyFourHour") },
                 ],
             },
         }}
@@ -7339,58 +7820,76 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </label>
 
             <div class="event-typography">
-              ${this._renderTypographyNumber(t(locale, "eventFontSize"), "event_font_size", " px")}
-              ${this._renderTypographyNumber(t(locale, "eventFontWeight"), "event_font_weight")}
-              ${this._renderFontFamily(locale, t(locale, "eventFont"), "event_font_family")}
-              ${this._renderTypographyNumber(t(locale, "eventLineHeight"), "event_line_height")}
-              ${this._renderTypographyNumber(t(locale, "eventLetterSpacing"), "event_letter_spacing", " px")}
-              ${this._renderTypographyNumber(t(locale, "eventTimeFontSize"), "event_time_font_size", " px")}
-              ${this._renderTypographyNumber(t(locale, "eventTimeFontWeight"), "event_time_font_weight")}
+              ${this._renderTypographyNumber(t$1(locale, "eventFontSize"), "event_font_size", " px")}
+              <ha-settings-row>
+                <span slot="heading">${t$1(locale, "eventFontAutoFit")}</span>
+                <span slot="description">${t$1(locale, "eventFontAutoFitDesc")}</span>
+                <ha-switch name="event_font_auto_fit"
+                  .checked=${this._config.event_font_auto_fit}
+                  @change=${(e) => this._set("event_font_auto_fit", e.target.checked)}
+                ></ha-switch>
+              </ha-settings-row>
+              ${this._renderTypographyNumber(t$1(locale, "eventFontMinSize"), "event_font_min_size", " px")}
+              <ha-settings-row>
+                <span slot="heading" id="event-fit-width-label">${t$1(locale, "eventFontUnboundedWidth")} (px)</span>
+                <span slot="description" id="event-fit-width-help">${t$1(locale, "eventFontUnboundedWidthDesc")}</span>
+                <input type="number" name="event_font_unbounded_below_width" min="0" max="2000" step="1"
+                  aria-labelledby="event-fit-width-label" aria-describedby="event-fit-width-help"
+                  .value=${String(this._config.event_font_unbounded_below_width)}
+                  @change=${(e) => this._setBoundedNumber("event_font_unbounded_below_width", e, 0, 2000)}
+                />
+              </ha-settings-row>
+              ${this._renderTypographyNumber(t$1(locale, "eventFontWeight"), "event_font_weight")}
+              ${this._renderFontFamily(locale, t$1(locale, "eventFont"), "event_font_family")}
+              ${this._renderTypographyNumber(t$1(locale, "eventLineHeight"), "event_line_height")}
+              ${this._renderTypographyNumber(t$1(locale, "eventLetterSpacing"), "event_letter_spacing", " px")}
+              ${this._renderTypographyNumber(t$1(locale, "eventTimeFontSize"), "event_time_font_size", " px")}
+              ${this._renderTypographyNumber(t$1(locale, "eventTimeFontWeight"), "event_time_font_weight")}
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "monthTypography")}</h3>
+            <h3>${t$1(locale, "monthTypography")}</h3>
             <div class="event-typography">
-              ${this._renderTypographyNumber(t(locale, "monthDayFontSize"), "month_day_font_size", " px")}
-              ${this._renderTypographyNumber(t(locale, "monthDayFontWeight"), "month_day_font_weight")}
-              ${this._renderFontFamily(locale, t(locale, "monthDayFontFamily"), "month_day_font_family")}
-              ${this._renderTypographyNumber(t(locale, "monthWeekdayFontSize"), "month_weekday_font_size", " px")}
-              ${this._renderTypographyNumber(t(locale, "monthWeekdayFontWeight"), "month_weekday_font_weight")}
-              ${this._renderFontFamily(locale, t(locale, "monthWeekdayFontFamily"), "month_weekday_font_family")}
+              ${this._renderTypographyNumber(t$1(locale, "monthDayFontSize"), "month_day_font_size", " px")}
+              ${this._renderTypographyNumber(t$1(locale, "monthDayFontWeight"), "month_day_font_weight")}
+              ${this._renderFontFamily(locale, t$1(locale, "monthDayFontFamily"), "month_day_font_family")}
+              ${this._renderTypographyNumber(t$1(locale, "monthWeekdayFontSize"), "month_weekday_font_size", " px")}
+              ${this._renderTypographyNumber(t$1(locale, "monthWeekdayFontWeight"), "month_weekday_font_weight")}
+              ${this._renderFontFamily(locale, t$1(locale, "monthWeekdayFontFamily"), "month_weekday_font_family")}
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "viewTitleTypography")}</h3>
+            <h3>${t$1(locale, "viewTitleTypography")}</h3>
             <div class="event-typography">
-              ${this._renderTypographyNumber(t(locale, "viewTitleFontSize"), "view_title_font_size", " px")}
-              ${this._renderTypographyNumber(t(locale, "viewTitleFontWeight"), "view_title_font_weight")}
-              ${this._renderFontFamily(locale, t(locale, "viewTitleFontFamily"), "view_title_font_family")}
+              ${this._renderTypographyNumber(t$1(locale, "viewTitleFontSize"), "view_title_font_size", " px")}
+              ${this._renderTypographyNumber(t$1(locale, "viewTitleFontWeight"), "view_title_font_weight")}
+              ${this._renderFontFamily(locale, t$1(locale, "viewTitleFontFamily"), "view_title_font_family")}
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "fontSource")}</h3>
+            <h3>${t$1(locale, "fontSource")}</h3>
             <label class="selector-control">
-              <span>${t(locale, "fontStylesheetUrl")}</span>
+              <span>${t$1(locale, "fontStylesheetUrl")}</span>
               <input type="text" name="font_stylesheet_url" inputmode="url" .value=${this._config.font_stylesheet_url}
                 @change=${(e) => {
             const input = e.target;
             this._set("font_stylesheet_url", input.value);
             input.value = this._config.font_stylesheet_url;
         }} />
-              <small>${t(locale, "fontStylesheetHelp")}</small>
+              <small>${t$1(locale, "fontStylesheetHelp")}</small>
             </label>
-            <small>${t(locale, "fontFamilyHelp")}</small>
+            <small>${t$1(locale, "fontFamilyHelp")}</small>
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "scheduleWindow")}</h3>
+            <h3>${t$1(locale, "scheduleWindow")}</h3>
 
             <div class="time-window">
               <label class="selector-control">
-                <span>${t(locale, "visibleStartHour")}</span>
+                <span>${t$1(locale, "visibleStartHour")}</span>
                 <ha-selector
                   .hass=${this.hass}
                   .selector=${{
@@ -7413,7 +7912,7 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
               </label>
 
               <label class="selector-control">
-                <span>${t(locale, "visibleEndHour")}</span>
+                <span>${t$1(locale, "visibleEndHour")}</span>
                 <ha-selector
                   .hass=${this.hass}
                   .selector=${{
@@ -7433,17 +7932,17 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             }
         }}
                 ></ha-selector>
-                <small class="helper-text">${t(locale, "visibleEndHourHelper")}</small>
+                <small class="helper-text">${t$1(locale, "visibleEndHourHelper")}</small>
               </label>
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t(locale, "background")}</h3>
+            <h3>${t$1(locale, "background")}</h3>
 
             <ha-settings-row>
-              <span slot="heading">${t(locale, "glassBackground")}</span>
-              <span slot="description">${t(locale, "glassBackgroundDesc")}</span>
+              <span slot="heading">${t$1(locale, "glassBackground")}</span>
+              <span slot="description">${t$1(locale, "glassBackgroundDesc")}</span>
               <ha-switch
                 .checked=${this._config.glass_background}
                 @change=${(e) => this._set("glass_background", e.target.checked)}
@@ -7453,13 +7952,13 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             <div class="media-picker">
               <div class="media-picker-heading">
                 <div>
-                  <span>${t(locale, "backgroundMedia")}</span>
-                  <small>${t(locale, "backgroundMediaHelper")}</small>
+                  <span>${t$1(locale, "backgroundMedia")}</span>
+                  <small>${t$1(locale, "backgroundMediaHelper")}</small>
                 </div>
                 ${this._config.background_media
             ? b `
                       <button type="button" class="text-button" @click=${() => this._set("background_media", null)}>
-                        ${t(locale, "removeBackgroundImage")}
+                        ${t$1(locale, "removeBackgroundImage")}
                       </button>
                     `
             : A}
@@ -7473,16 +7972,16 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
             </div>
 
             <ha-textfield
-              label=${t(locale, "backgroundImage")}
+              label=${t$1(locale, "backgroundImage")}
               .value=${this._config.background_image}
-              helper=${t(locale, "backgroundImageHelper")}
+              helper=${t$1(locale, "backgroundImageHelper")}
               @change=${(e) => this._set("background_image", e.target.value.trim())}
             ></ha-textfield>
 
             <div class="background-controls">
-              ${this._renderNumberSlider(t(locale, "cardOpacity"), "card_opacity", 0, 100, "%")}
-              ${this._renderNumberSlider(t(locale, "backgroundImageOpacity"), "background_image_opacity", 0, 100, "%")}
-              ${this._renderNumberSlider(t(locale, "backgroundBlur"), "background_blur", 0, 20, "px")}
+              ${this._renderNumberSlider(t$1(locale, "cardOpacity"), "card_opacity", 0, 100, "%")}
+              ${this._renderNumberSlider(t$1(locale, "backgroundImageOpacity"), "background_image_opacity", 0, 100, "%")}
+              ${this._renderNumberSlider(t$1(locale, "backgroundBlur"), "background_blur", 0, 20, "px")}
             </div>
           </section>
         </div>
@@ -7492,13 +7991,13 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
       <ha-expansion-panel outlined .expanded=${true}>
         <div slot="header" class="panel-header">
           <ha-icon icon="mdi:lightning-bolt"></ha-icon>
-          ${t(locale, "features")}
+          ${t$1(locale, "features")}
         </div>
 
         <div class="panel-content">
           <ha-settings-row>
-            <span slot="heading">${t(locale, "weatherForecast")}</span>
-            <span slot="description">${t(locale, "weatherForecastDesc")}</span>
+            <span slot="heading">${t$1(locale, "weatherForecast")}</span>
+            <span slot="description">${t$1(locale, "weatherForecastDesc")}</span>
             <ha-switch
               .checked=${this._config.show_weather}
               @change=${(e) => this._set("show_weather", e.target.checked)}
@@ -7506,15 +8005,15 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
           </ha-settings-row>
 
           <label class="selector-control">
-            <span>${t(locale, "weatherIconStyle")}</span>
+            <span>${t$1(locale, "weatherIconStyle")}</span>
             <ha-selector
               .hass=${this.hass}
               .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "static", label: t(locale, "static") },
-                    { value: "animated", label: t(locale, "animated") },
+                    { value: "static", label: t$1(locale, "static") },
+                    { value: "animated", label: t$1(locale, "animated") },
                 ],
             },
         }}
@@ -7532,7 +8031,7 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i {
     `;
     }
 };
-AuroraCalendarCardEditor.styles = i$3 `
+AuroraCalendarCardEditor.styles = i$5 `
     :host {
       display: flex;
       flex-direction: column;
@@ -7711,7 +8210,7 @@ AuroraCalendarCardEditor.styles = i$3 `
     }
   `;
 __decorate([
-    n({ attribute: false })
+    n$1({ attribute: false })
 ], AuroraCalendarCardEditor.prototype, "hass", void 0);
 __decorate([
     r()
@@ -7720,7 +8219,7 @@ __decorate([
     r()
 ], AuroraCalendarCardEditor.prototype, "_customFonts", void 0);
 AuroraCalendarCardEditor = __decorate([
-    t$1("aurora-calendar-card-editor")
+    t$2("aurora-calendar-card-editor")
 ], AuroraCalendarCardEditor);
 window.customCards = window.customCards || [];
 window.customCards.push({

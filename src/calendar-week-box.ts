@@ -1,7 +1,10 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, WeatherByDate } from "./types.js";
-import { contrastText, shadeColor } from "./color-utils.js";
+import { styleMap } from "lit/directives/style-map.js";
+import { EventTitleFit } from "./event-title-fit.js";
+import { cornerIconClass, eventAppearanceCss, eventAppearanceMap, eventChipStyle, eventTitle } from "./style-rendering.js";
+import type { EventAppearance } from "./style-rules.js";
 import { applyTypography } from "./typography.js";
 import { eventHasConcluded } from "./event-utils.js";
 import { dateKey, localToday } from "./utils.js";
@@ -55,6 +58,11 @@ function fmtTimeRange(
 
 @customElement("aurora-calendar-week-box")
 export class AuroraCalendarWeekBox extends LitElement {
+  constructor() {
+    super();
+    new EventTitleFit(this, ".week-box-grid", ".day-cell:first-child");
+  }
+
   @property({ attribute: false }) events: CalendarEvent[] = [];
   @property({ attribute: false }) days: Date[] = [];
   @property({ attribute: false }) config!: AuroraCalendarConfig;
@@ -64,6 +72,7 @@ export class AuroraCalendarWeekBox extends LitElement {
   @property({ attribute: false }) persons: PersonInfo[] = [];
   @property({ type: Boolean }) dayClickable = false;
   private _autoScrollKey = "";
+  private _eventAppearance = new Map<CalendarEvent, EventAppearance>();
 
   updated(): void {
     this._applyAppearanceVars();
@@ -77,6 +86,8 @@ export class AuroraCalendarWeekBox extends LitElement {
   }
 
   render() {
+    const now = new Date();
+    this._eventAppearance = eventAppearanceMap(this.events, this.config.event_styles, now);
     const today = localToday();
     const days = this.days.slice(0, 7);
     const nextWeekLabel = this._nextWeekLabel(days);
@@ -175,6 +186,7 @@ export class AuroraCalendarWeekBox extends LitElement {
   private _eventsOn(day: Date): CalendarEvent[] {
     return this.events
       .filter((e) => {
+        if (this._eventAppearance.get(e)?.hide) return false;
         if (e.all_day) {
           const s = new Date(e.start + "T00:00:00");
           const en = new Date(e.end + "T00:00:00");
@@ -191,23 +203,23 @@ export class AuroraCalendarWeekBox extends LitElement {
   }
 
   private _renderEventChip(e: CalendarEvent, focusEventId: string, asAllDay: boolean) {
+    const appearance = this._eventAppearance.get(e);
     const concluded = eventHasConcluded(e);
     const dim = this.config.dim_past_events && concluded;
     const time =
-      this.config.show_event_time && !e.all_day && !asAllDay
+      this.config.show_event_time && !appearance?.hide_time && !e.all_day && !asAllDay
         ? fmtTimeRange(e, this.config.time_format, this.locale)
         : "";
-    const textColor = contrastText(e.color);
     const avatar = this._personAvatar(e);
     return html`
       <div
-        class="chip aurora-event-chip ${e.all_day ? "all-day-chip" : ""} ${dim ? "dim" : ""}"
+        class="chip aurora-event-chip ${cornerIconClass(appearance)} ${e.all_day ? "all-day-chip" : ""} ${dim ? "dim" : ""}"
         data-focus-event=${e.id === focusEventId ? "true" : "false"}
         data-event-concluded=${concluded ? "true" : "false"}
         @click=${() => this._openEvent(e)}
-        style="--aurora-chip-bg:${e.color};--aurora-chip-border-color:${shadeColor(e.color, -32)};--aurora-chip-fg:${textColor};"
+        style="${styleMap(eventChipStyle(e, appearance))}"
       >
-        <div class="chip-title">${e.title}</div>
+        <div class="chip-title" data-event-title=${e.title}>${eventTitle(e.title, appearance)}</div>
         ${time ? html`<div class="chip-time">${time}</div>` : ""}
         ${avatar}
       </div>
@@ -408,6 +420,7 @@ export class AuroraCalendarWeekBox extends LitElement {
   }
 
   static styles = css`
+    ${eventAppearanceCss}
     :host {
       display: block;
       height: 100%;
@@ -626,14 +639,14 @@ export class AuroraCalendarWeekBox extends LitElement {
       position: relative;
       min-height: 40px;
       padding: var(--aurora-event-padding, 5px 30px 5px 7px);
-      border-radius: var(--aurora-event-radius, 8px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 8px));
       margin-bottom: 5px;
       overflow: hidden;
       line-height: 1.18;
       box-shadow: var(--aurora-event-shadow, 0 1px 2px rgba(0, 0, 0, 0.16));
       cursor: pointer;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -660,7 +673,7 @@ export class AuroraCalendarWeekBox extends LitElement {
     }
 
     .chip.under-all-day {
-      opacity: var(--under-all-day-opacity, 0.18) !important;
+      opacity: calc(var(--under-all-day-opacity, 0.18) * var(--aurora-rule-opacity, 1)) !important;
       filter: saturate(0.55);
     }
 
@@ -681,13 +694,6 @@ export class AuroraCalendarWeekBox extends LitElement {
       text-overflow: ellipsis;
     }
 
-    .wrap-titles .chip-title {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: break-word;
-    }
-
     .chip-title {
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -705,7 +711,7 @@ export class AuroraCalendarWeekBox extends LitElement {
     }
 
     .chip.dim {
-      opacity: 0.38;
+      opacity: calc(0.38 * var(--aurora-rule-opacity, 1));
     }
 
     .event-avatar {

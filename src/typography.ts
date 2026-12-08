@@ -2,6 +2,7 @@ import { CONFIG_DEFAULTS, type AuroraCalendarConfig } from "./types.js";
 
 export const TYPOGRAPHY_RANGES = {
   event_font_size: [11, 24, 1],
+  event_font_min_size: [10, 24, 1],
   event_font_weight: [400, 900, 100],
   event_line_height: [1, 1.5, 0.05],
   event_letter_spacing: [-1, 2, 0.1],
@@ -39,6 +40,13 @@ export function normalizeTypography(config: AuroraCalendarConfig): AuroraCalenda
     result[field] = typeof config[field] === "string" && config[field].trim()
       ? config[field] : CONFIG_DEFAULTS[field];
   }
+  result.event_font_auto_fit = config.event_font_auto_fit === true;
+  const rawBreakpoint: unknown = config.event_font_unbounded_below_width;
+  const breakpoint = typeof rawBreakpoint === "number" || typeof rawBreakpoint === "string"
+    ? Number(rawBreakpoint) : NaN;
+  result.event_font_unbounded_below_width = Number.isFinite(breakpoint)
+    ? Math.min(4000, Math.max(0, breakpoint)) : 0;
+  result.event_font_min_size = Math.min(result.event_font_min_size, result.event_font_size);
   result.font_stylesheet_url = typeof config.font_stylesheet_url === "string" &&
     resolveFontStylesheet(config.font_stylesheet_url) ? config.font_stylesheet_url.trim() : "";
   return result;
@@ -46,7 +54,7 @@ export function normalizeTypography(config: AuroraCalendarConfig): AuroraCalenda
 
 export function applyTypography(element: HTMLElement, config: AuroraCalendarConfig, prefix: "event_" | "month_" | "view_title_"): void {
   for (const field of STYLE_FIELDS) {
-    if (!field.startsWith(prefix)) continue;
+    if (!field.startsWith(prefix) || field === "event_font_min_size") continue;
     const unit = field.endsWith("_size") || field === "event_letter_spacing" ? "px" : "";
     element.style.setProperty(`--aurora-${field.replace(/_/g, "-")}`, `${config[field]}${unit}`);
   }

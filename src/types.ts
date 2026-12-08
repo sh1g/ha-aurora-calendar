@@ -1,3 +1,5 @@
+import type { AuroraDayStyleRule, AuroraEventStyleRule } from "./style-rules.js";
+
 export type ViewMode = "Month" | "Week" | "Biweek" | "Today" | "Next 7 Days";
 
 export type WeekStart = "sunday" | "monday";
@@ -26,7 +28,12 @@ export interface AuroraCalendarConfig {
   visible_start_hour: number;
   visible_end_hour: number;
   event_font_size: number;
+  event_font_auto_fit: boolean;
+  event_font_unbounded_below_width: number;
+  event_font_min_size: number;
   event_font_family: string;
+  event_styles: AuroraEventStyleRule[];
+  day_styles: AuroraDayStyleRule[];
   event_font_weight: number;
   event_line_height: number;
   event_letter_spacing: number;
@@ -70,7 +77,12 @@ export const CONFIG_DEFAULTS: Omit<AuroraCalendarConfig, "type" | "integration">
   visible_start_hour: 6,
   visible_end_hour: 22,
   event_font_size: 14,
+  event_font_auto_fit: false,
+  event_font_unbounded_below_width: 0,
+  event_font_min_size: 14,
   event_font_family: "inherit",
+  event_styles: [],
+  day_styles: [],
   event_font_weight: 800,
   event_line_height: 1.18,
   event_letter_spacing: 0,

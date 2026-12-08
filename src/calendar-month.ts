@@ -1,7 +1,10 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, WeatherByDate, WeekStart } from "./types.js";
-import { contrastText, shadeColor } from "./color-utils.js";
+import { styleMap } from "lit/directives/style-map.js";
+import { EventTitleFit } from "./event-title-fit.js";
+import { cornerIconClass, dayCellStyle, eventAppearanceCss, eventAppearanceMap, eventChipStyle, eventTitle } from "./style-rendering.js";
+import { resolveDayStyle, type EventAppearance } from "./style-rules.js";
 import { applyTypography } from "./typography.js";
 import { eventHasConcluded } from "./event-utils.js";
 import { dateKey, localToday } from "./utils.js";
@@ -55,6 +58,11 @@ function fmtTimeRange(
 
 @customElement("aurora-calendar-month")
 export class AuroraCalendarMonth extends LitElement {
+  constructor() {
+    super();
+    new EventTitleFit(this, ".cells", ".cell:first-child");
+  }
+
   @property({ attribute: false }) events: CalendarEvent[] = [];
   @property({ attribute: false }) start!: Date;
   @property({ attribute: false }) end!: Date;
@@ -69,6 +77,7 @@ export class AuroraCalendarMonth extends LitElement {
   @property({ attribute: false }) persons: PersonInfo[] = [];
   @property({ type: Boolean }) dayClickable = false;
   private _autoScrollKey = "";
+  private _eventAppearance = new Map<CalendarEvent, EventAppearance>();
 
   updated(): void {
     this._applyAppearanceVars();
@@ -83,6 +92,8 @@ export class AuroraCalendarMonth extends LitElement {
   }
 
   render() {
+    const now = new Date();
+    this._eventAppearance = eventAppearanceMap(this.events, this.config.event_styles, now);
     const today = localToday();
     const days = this._days();
     const firstHeader = this.weekStart === "monday" ? 1 : 0;
@@ -105,6 +116,9 @@ export class AuroraCalendarMonth extends LitElement {
                 day.getFullYear() === this.currentYear);
             const isPast = day < today && !isToday;
             const events = this._eventsOn(day);
+            const dayStyle = resolveDayStyle(this.config.day_styles, day, events, now);
+            const first = events[0];
+            const tint = first ? this._eventAppearance.get(first)?.background_color ?? first.color : undefined;
             const grouped = this._groupEvents(events, day);
             const focusEventId = isToday ? this._focusEventId(events, day) : "";
             const weather = this.weatherByDate[dateKey(day)];
@@ -113,10 +127,8 @@ export class AuroraCalendarMonth extends LitElement {
 
             return html`
               <div
-                class="cell
-                  ${isToday ? "today" : ""}
-                  ${!isCurrent ? "other-month" : ""}
-                  ${isPast ? "past" : ""}"
+                style=${styleMap(dayCellStyle(dayStyle, tint))}
+                class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""}"
               >
                 <div class="day-meta">
                   ${this.dayClickable
@@ -168,23 +180,23 @@ export class AuroraCalendarMonth extends LitElement {
   }
 
   private _renderEventChip(e: CalendarEvent, focusEventId: string, shouldDimOtherMonth: boolean, asAllDay: boolean) {
+    const appearance = this._eventAppearance.get(e);
     const concluded = eventHasConcluded(e);
     const dim = this.config.dim_past_events && concluded;
     const time =
-      this.config.show_event_time && !e.all_day && !asAllDay
+      this.config.show_event_time && !appearance?.hide_time && !e.all_day && !asAllDay
         ? fmtTimeRange(e, this.config.time_format, this.locale)
         : "";
-    const textColor = contrastText(e.color);
     const avatar = this._personAvatar(e);
     return html`
       <div
-        class="chip aurora-event-chip ${e.all_day ? "all-day-chip" : ""} ${dim || shouldDimOtherMonth ? "dim" : ""}"
+        class="chip aurora-event-chip ${cornerIconClass(appearance)} ${e.all_day ? "all-day-chip" : ""} ${dim || shouldDimOtherMonth ? "dim" : ""}"
         data-focus-event=${e.id === focusEventId ? "true" : "false"}
         data-event-concluded=${concluded ? "true" : "false"}
         @click=${() => this._openEvent(e)}
-        style="--aurora-chip-bg:${e.color};--aurora-chip-border-color:${shadeColor(e.color, -32)};--aurora-chip-fg:${textColor};"
+        style="${styleMap(eventChipStyle(e, appearance))}"
       >
-        <div class="chip-title">${e.title}</div>
+        <div class="chip-title" data-event-title=${e.title}>${eventTitle(e.title, appearance)}</div>
         ${time ? html`<div class="chip-time">${time}</div>` : ""}
         ${avatar}
       </div>
@@ -204,6 +216,7 @@ export class AuroraCalendarMonth extends LitElement {
   private _eventsOn(day: Date): CalendarEvent[] {
     return this.events
       .filter((e) => {
+        if (this._eventAppearance.get(e)?.hide) return false;
         if (e.all_day) {
           // HA all-day end is exclusive (next day midnight)
           const s = new Date(e.start + "T00:00:00");
@@ -414,6 +427,7 @@ export class AuroraCalendarMonth extends LitElement {
   }
 
   static styles = css`
+    ${eventAppearanceCss}
     :host {
       display: block;
       height: 100%;
@@ -601,6 +615,15 @@ export class AuroraCalendarMonth extends LitElement {
       line-height: 1;
     }
 
+    .cell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--aurora-day-tint, transparent);
+      box-shadow: inset 0 0 0 var(--aurora-day-border-width, 0px) var(--aurora-day-border, transparent);
+    }
+
     .day-meta {
       position: relative;
       min-height: 42px;
@@ -634,14 +657,14 @@ export class AuroraCalendarMonth extends LitElement {
       position: relative;
       min-height: 34px;
       padding: var(--aurora-event-padding, 4px 26px 4px 6px);
-      border-radius: var(--aurora-event-radius, 7px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 7px));
       margin-bottom: 4px;
       overflow: hidden;
       line-height: 1.18;
       box-shadow: var(--aurora-event-shadow, 0 1px 2px rgba(0, 0, 0, 0.16));
       cursor: pointer;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -668,7 +691,7 @@ export class AuroraCalendarMonth extends LitElement {
     }
 
     .chip.under-all-day {
-      opacity: var(--under-all-day-opacity, 0.18) !important;
+      opacity: calc(var(--under-all-day-opacity, 0.18) * var(--aurora-rule-opacity, 1)) !important;
       filter: saturate(0.55);
     }
 
@@ -689,13 +712,6 @@ export class AuroraCalendarMonth extends LitElement {
       text-overflow: ellipsis;
     }
 
-    .wrap-titles .chip-title {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: break-word;
-    }
-
     .chip-title {
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -713,7 +729,7 @@ export class AuroraCalendarMonth extends LitElement {
     }
 
     .chip.dim {
-      opacity: 0.38;
+      opacity: calc(0.38 * var(--aurora-rule-opacity, 1));
     }
 
     .event-avatar {

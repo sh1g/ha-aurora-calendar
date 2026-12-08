@@ -98,7 +98,7 @@ describe("rendered typography", () => {
     expect(rule(css, time)).toContain("font-size: var(--aurora-event-time-font-size)");
     expect(rule(css, time)).toContain("font-weight: var(--aurora-event-time-font-weight)");
     expect(rule(css, time)).toContain("font-family: var(--aurora-event-font-family");
-    expect(rule(css, ".wrap-titles " + title)).toContain("white-space: normal");
+    expect(rule(css, ".wrap-titles .aurora-event-chip [data-event-title]")).toContain("white-space: normal");
     if (element instanceof AuroraCalendarTimeGrid) {
       expect(rule(css, ".allday-chip")).toContain("font-weight: var(--aurora-event-font-weight)");
     } else {

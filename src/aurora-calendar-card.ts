@@ -3132,7 +3132,8 @@ export class AuroraCalendarCardEditor extends LitElement {
   }
 
   private _renderTypographyNumber(label: string, field: TypographyNumber, suffix = "") {
-    const [min, max, step] = TYPOGRAPHY_RANGES[field];
+    const [min, limit, step] = TYPOGRAPHY_RANGES[field];
+    const max = field === "event_font_min_size" ? Math.min(limit, this._config.event_font_size) : limit;
     const value = String(this._config[field]);
     if (step === 100) {
       const weights = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + i * step);
@@ -3365,6 +3366,24 @@ export class AuroraCalendarCardEditor extends LitElement {
 
             <div class="event-typography">
               ${this._renderTypographyNumber(t(locale, "eventFontSize"), "event_font_size", " px")}
+              <ha-settings-row>
+                <span slot="heading">${t(locale, "eventFontAutoFit")}</span>
+                <span slot="description">${t(locale, "eventFontAutoFitDesc")}</span>
+                <ha-switch name="event_font_auto_fit"
+                  .checked=${this._config.event_font_auto_fit}
+                  @change=${(e: Event) => this._set("event_font_auto_fit", (e.target as HTMLInputElement).checked)}
+                ></ha-switch>
+              </ha-settings-row>
+              ${this._renderTypographyNumber(t(locale, "eventFontMinSize"), "event_font_min_size", " px")}
+              <ha-settings-row>
+                <span slot="heading" id="event-fit-width-label">${t(locale, "eventFontUnboundedWidth")} (px)</span>
+                <span slot="description" id="event-fit-width-help">${t(locale, "eventFontUnboundedWidthDesc")}</span>
+                <input type="number" name="event_font_unbounded_below_width" min="0" max="2000" step="1"
+                  aria-labelledby="event-fit-width-label" aria-describedby="event-fit-width-help"
+                  .value=${String(this._config.event_font_unbounded_below_width)}
+                  @change=${(e: Event) => this._setBoundedNumber("event_font_unbounded_below_width", e, 0, 2000)}
+                />
+              </ha-settings-row>
               ${this._renderTypographyNumber(t(locale, "eventFontWeight"), "event_font_weight")}
               ${this._renderFontFamily(locale, t(locale, "eventFont"), "event_font_family")}
               ${this._renderTypographyNumber(t(locale, "eventLineHeight"), "event_line_height")}

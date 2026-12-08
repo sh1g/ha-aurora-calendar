@@ -1,7 +1,10 @@
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, ViewMode, WeatherByDate } from "./types.js";
-import { contrastText, shadeColor } from "./color-utils.js";
+import { styleMap } from "lit/directives/style-map.js";
+import { EventTitleFit } from "./event-title-fit.js";
+import { cornerIconClass, eventAppearanceCss, eventAppearanceMap, eventChipStyle, eventTitle } from "./style-rendering.js";
+import type { EventAppearance } from "./style-rules.js";
 import { applyTypography } from "./typography.js";
 import { eventHasConcluded } from "./event-utils.js";
 import { dateKey, localToday } from "./utils.js";
@@ -78,6 +81,11 @@ function fmtHour(h: number, format: AuroraCalendarConfig["time_format"]): string
 
 @customElement("aurora-calendar-time-grid")
 export class AuroraCalendarTimeGrid extends LitElement {
+  constructor() {
+    super();
+    new EventTitleFit(this, ".tg-cols", ".tg-inner, .tg-scroll, .tg-allday-cols");
+  }
+
   @property({ attribute: false }) events: CalendarEvent[]       = [];
   @property({ attribute: false }) days:   Date[]                = [];
   @property({ attribute: false }) config!: AuroraCalendarConfig;
@@ -92,6 +100,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
   private _scrollbarRo?: ResizeObserver;
   private _scrollbarGutter = -1;
   private _autoScrollKey = "";
+  private _eventAppearance = new Map<CalendarEvent, EventAppearance>();
   @state() private _drag: DragState | null = null;
   @state() private _pendingMove: PendingMove | null = null;
   private _suppressClickEventId = "";
@@ -138,7 +147,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
   private _autoScrollToCurrentTime(): void {
     if (!this.autoScrollToNow || this.days.length === 0) return;
-    const [startHour, endHour] = this._timeBounds(this.events.filter((event) => !event.all_day));
+    const [startHour, endHour] = this._timeBounds(this.events.filter((event) => !event.all_day && !this._eventAppearance.get(event)?.hide));
     const key = [
       this.viewMode,
       this.days.map((day) => dateKey(day)).join(","),
@@ -169,8 +178,10 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
   render() {
     const today  = localToday();
-    const allDay = this.events.filter((e) => e.all_day);
-    const timed  = this.events.filter((e) => !e.all_day);
+    this._eventAppearance = eventAppearanceMap(this.events, this.config.event_styles);
+    const visible = this.events.filter((event) => !this._eventAppearance.get(event)?.hide);
+    const allDay = visible.filter((e) => e.all_day);
+    const timed = visible.filter((e) => !e.all_day);
     const hasAllDay = this.days.some((d) => allDay.some((e) => this._onDay(e, d)));
     const [startHour, endHour] = this._timeBounds(timed);
     const pxPerMin = HOUR_H / 60;
@@ -182,7 +193,8 @@ export class AuroraCalendarTimeGrid extends LitElement {
     const pendingMove = this._pendingMove;
 
     return html`
-      <div class="tg-wrapper ${this.config.wrap_event_titles ? 'wrap-titles' : ''}" style="--tg-day-count: ${dayCount}">
+      <div class="tg-wrapper ${this.config.wrap_event_titles ? 'wrap-titles' : ''}"
+        ?data-auto-fit=${this.config.event_font_auto_fit} style="--tg-day-count: ${dayCount}">
 
         <!-- ── Day header ── -->
         <div class="tg-header">
@@ -223,17 +235,17 @@ export class AuroraCalendarTimeGrid extends LitElement {
                   ${allDay
                     .filter((e) => this._onDay(e, day))
                     .map((e) => {
-                      const textColor = contrastText(e.color);
+                      const appearance = this._eventAppearance.get(e);
                       const dim = this.config.dim_past_events && eventHasConcluded(e);
                       const avatar = this._personAvatar(e);
                       return html`
                         <div
-                          class="allday-chip aurora-event-chip ${dim ? "dim" : ""}"
+                          class="allday-chip aurora-event-chip ${cornerIconClass(appearance)} ${dim ? "dim" : ""}"
                           @click=${() => this._openEvent(e)}
-                          style="--aurora-chip-bg:${e.color};--aurora-chip-border-color:${shadeColor(e.color, -32)};--aurora-chip-fg:${textColor};"
+                          style="${styleMap(eventChipStyle(e, appearance))}"
                           title="${e.title}"
                         >
-                          <span>${e.title}</span>
+                          <span data-event-title=${e.title}>${eventTitle(e.title, appearance)}</span>
                           ${avatar}
                         </div>
                       `;
@@ -280,10 +292,10 @@ export class AuroraCalendarTimeGrid extends LitElement {
                     <!-- Events -->
                     ${placed.map((p) => {
                       const dim  = this.config.dim_past_events && eventHasConcluded(p.event);
-                      const showT = this.config.show_event_time;
+                      const appearance = this._eventAppearance.get(p.event);
+                      const showT = this.config.show_event_time && !appearance?.hide_time;
                       const s  = new Date(p.event.start);
                       const en = new Date(p.event.end);
-                      const textColor = contrastText(p.event.color);
                       const avatar = this._personAvatar(p.event);
                       const timeStr = showT
                         ? `${fmtTime(s, this.config.time_format)} – ${fmtTime(en, this.config.time_format)}`
@@ -291,13 +303,19 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
                       const isDragging = drag?.event.id === p.event.id;
                       const showTimeRow = p.height > 38 && !!timeStr;
-                      const titleLines = this._titleLines(p.height, showTimeRow);
+                      const titleLines = this._titleLines(p.height, showTimeRow, appearance?.font_size);
                       return html`
                         <div
-                          class="ev-block aurora-event-chip ${dim ? "dim" : ""} ${p.event.canDragEdit ? "can-drag" : ""} ${isDragging ? "drag-source" : ""}"
+                          class="ev-block aurora-event-chip ${cornerIconClass(appearance)} ${dim ? "dim" : ""} ${p.event.canDragEdit ? "can-drag" : ""} ${isDragging ? "drag-source" : ""}"
                           @pointerdown=${(event: PointerEvent) => this._handleEventPointerDown(event, p.event, startHour, endHour)}
                           @click=${() => this._handleEventClick(p.event)}
-                          style="top:${p.top}px;height:${p.height}px;left:calc(${p.col} / ${p.numCols} * (100% - 4px) + 2px);width:calc(1 / ${p.numCols} * (100% - 4px) - 2px);--aurora-chip-bg:${p.event.color};--aurora-chip-border-color:${shadeColor(p.event.color, -32)};--aurora-chip-fg:${textColor};--ev-title-lines:${titleLines};"
+                          style="${styleMap({
+                            ...eventChipStyle(p.event, appearance),
+                            top: `${p.top}px`, height: `${p.height}px`,
+                            left: `calc(${p.col} / ${p.numCols} * (100% - 4px) + 2px)`,
+                            width: `calc(1 / ${p.numCols} * (100% - 4px) - 2px)`,
+                            "--ev-title-lines": titleLines,
+                          })}"
                           title="${p.event.title}${timeStr ? "\n" + timeStr : ""}"
                         >
                           ${p.event.canDragEdit ? html`
@@ -305,7 +323,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
                               <ha-icon icon="mdi:drag"></ha-icon>
                             </button>
                           ` : nothing}
-                          <div class="ev-title">${p.event.title}</div>
+                          <div class="ev-title" data-event-title=${p.event.title}>${eventTitle(p.event.title, appearance)}</div>
                           ${showTimeRow
                             ? html`<div class="ev-time">${timeStr}</div>`
                             : nothing}
@@ -352,8 +370,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
   // Block height follows event duration, so wrapped titles are clamped to the
   // whole lines that fit rather than letting the block grow or the text spill.
-  private _titleLines(blockHeight: number, showTimeRow: boolean): number {
-    const fontSize = this.config.event_font_size;
+  private _titleLines(blockHeight: number, showTimeRow: boolean, fontSize = this.config.event_font_size): number {
     const titleLineH = fontSize * this.config.event_line_height;
     const timeRowH = showTimeRow ? this.config.event_time_font_size * 1.2 + 2 : 0;
     const paddingY = 12;
@@ -527,17 +544,22 @@ export class AuroraCalendarTimeGrid extends LitElement {
 
   private _renderDragPreview(drag: DragState, dayCount: number) {
     const event = drag.event;
-    const textColor = contrastText(event.color);
+    const appearance = this._eventAppearance.get(event);
     const start = this._dateTimeFromPreview(drag.previewDayIndex, drag.previewStartMin, drag.startHour);
     const end = new Date(start.getTime() + drag.durationMs);
     const timeStr = `${fmtTime(start, this.config.time_format)} – ${fmtTime(end, this.config.time_format)}`;
     return html`
       <div
-        class="drag-preview aurora-event-chip"
-        style="--preview-day-count:${dayCount};--preview-day-index:${drag.previewDayIndex};top:${drag.previewStartMin * (HOUR_H / 60)}px;height:${Math.max(24, drag.durationMin * (HOUR_H / 60))}px;--aurora-chip-bg:${event.color};--aurora-chip-border-color:${shadeColor(event.color, -32)};--aurora-chip-fg:${textColor};"
+        class="drag-preview aurora-event-chip ${cornerIconClass(appearance)}"
+        style="${styleMap({
+          ...eventChipStyle(event, appearance),
+          "--preview-day-count": dayCount, "--preview-day-index": drag.previewDayIndex,
+          top: `${drag.previewStartMin * (HOUR_H / 60)}px`,
+          height: `${Math.max(24, drag.durationMin * (HOUR_H / 60))}px`,
+        })}"
       >
-        <div class="ev-title">${event.title}</div>
-        <div class="ev-time">${timeStr}</div>
+        <div class="ev-title" data-event-title=${event.title}>${eventTitle(event.title, appearance)}</div>
+        ${this.config.show_event_time && !appearance?.hide_time ? html`<div class="ev-time">${timeStr}</div>` : nothing}
       </div>
     `;
   }
@@ -726,6 +748,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
   // ── styles ───────────────────────────────────────────────────────────
 
   static styles = css`
+    ${eventAppearanceCss}
     :host {
       --tg-scrollbar-gutter: 0px;
       position: relative;
@@ -870,7 +893,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
     .allday-chip {
       position: relative;
       padding: var(--aurora-allday-padding, 1px 4px 1px 5px);
-      border-radius: var(--aurora-event-radius, 6px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 6px));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -880,7 +903,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
       letter-spacing: var(--aurora-event-letter-spacing);
       cursor: pointer;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -890,26 +913,25 @@ export class AuroraCalendarTimeGrid extends LitElement {
       white-space: normal;
       overflow: visible;
       text-overflow: clip;
-      overflow-wrap: break-word;
       height: auto;
       min-height: 28px;
     }
 
-    .allday-chip span:first-child {
+    .allday-chip [data-event-title] {
       display: block;
       padding-right: 22px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .wrap-titles .allday-chip span:first-child {
+    .wrap-titles:not([data-auto-fit]) .allday-chip [data-event-title] {
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
     }
 
     .allday-chip.dim {
-      opacity: 0.35;
+      opacity: calc(0.35 * var(--aurora-rule-opacity, 1));
     }
 
     /* ── Scrollable time body ── */
@@ -1001,7 +1023,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
     /* ── Event blocks ── */
     .ev-block {
       position: absolute;
-      border-radius: var(--aurora-event-radius, 8px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 8px));
       overflow: hidden;
       padding: var(--aurora-event-padding, 6px 30px 6px 8px);
       box-sizing: border-box;
@@ -1010,7 +1032,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
       box-shadow: var(--aurora-event-shadow, 0 1px 2px rgba(0, 0, 0, 0.16));
       touch-action: manipulation;
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -1022,7 +1044,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
     }
 
     .ev-block.dim {
-      opacity: 0.35;
+      opacity: calc(0.35 * var(--aurora-rule-opacity, 1));
     }
 
     .ev-block.can-drag {
@@ -1034,7 +1056,7 @@ export class AuroraCalendarTimeGrid extends LitElement {
     }
 
     .ev-block.drag-source {
-      opacity: 0.28;
+      opacity: calc(0.28 * var(--aurora-rule-opacity, 1));
       filter: grayscale(0.2);
     }
 
@@ -1067,15 +1089,15 @@ export class AuroraCalendarTimeGrid extends LitElement {
       z-index: 40;
       left: calc(var(--preview-day-index) / var(--preview-day-count) * 100% + 2px);
       width: calc(1 / var(--preview-day-count) * 100% - 4px);
-      border-radius: var(--aurora-event-radius, 8px);
+      border-radius: var(--aurora-rule-radius, var(--aurora-event-radius, 8px));
       overflow: hidden;
       padding: var(--aurora-event-padding, 6px 30px 6px 8px);
       box-sizing: border-box;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       pointer-events: none;
-      opacity: 0.92;
+      opacity: calc(0.92 * var(--aurora-rule-opacity, 1));
       background: var(--aurora-chip-bg);
-      border-left: var(--aurora-event-border-width, 4px) solid var(--aurora-chip-border-color);
+      border-left: var(--aurora-rule-border-width, var(--aurora-event-border-width, 4px)) solid var(--aurora-chip-border-color);
       color: var(--aurora-chip-fg);
       font-size: var(--aurora-event-font-size);
       font-family: var(--aurora-event-font-family, inherit);
@@ -1183,8 +1205,6 @@ export class AuroraCalendarTimeGrid extends LitElement {
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: var(--ev-title-lines, 1);
-      white-space: normal;
-      overflow-wrap: break-word;
     }
 
     .ev-time {

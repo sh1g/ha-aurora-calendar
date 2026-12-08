@@ -24,6 +24,11 @@ type TranslationKey =
   | "dimPastEventsDesc"
   | "eventFont"
   | "eventFontSize"
+  | "eventFontAutoFit"
+  | "eventFontAutoFitDesc"
+  | "eventFontUnboundedWidth"
+  | "eventFontUnboundedWidthDesc"
+  | "eventFontMinSize"
   | "eventFontWeight"
   | "eventLineHeight"
   | "eventLetterSpacing"
@@ -156,6 +161,11 @@ const TRANSLATIONS: Record<string, TranslationMap> = {
     dimPastEventsDesc: "Reduces opacity once an event has ended.",
     eventFont: "Event font",
     eventFontSize: "Event font size",
+    eventFontAutoFit: "Auto-fit event title size",
+    eventFontAutoFitDesc: "When auto-fit is enabled, Aurora keeps words intact and reduces the whole event title only when needed, between the configured maximum and minimum sizes.",
+    eventFontUnboundedWidth: "Remove min below width",
+    eventFontUnboundedWidthDesc: "Auto-fit normally respects the configured minimum title size. Below this calendar width, Aurora may shrink the whole event title below that minimum as needed to keep words intact. Use 0 to always keep the minimum.",
+    eventFontMinSize: "Minimum event title size",
     eventFontWeight: "Event title weight",
     eventLineHeight: "Event line height",
     eventLetterSpacing: "Event letter spacing",
