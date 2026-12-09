@@ -23,13 +23,14 @@ export async function fetchEventsForRange(
   hass: HomeAssistant,
   calendars: CalendarInfo[],
   start: Date,
-  end: Date
+  end: Date,
+  endIsExclusive = false,
 ): Promise<CalendarEvent[]> {
   if (calendars.length === 0) return [];
 
   const s = encodeURIComponent(start.toISOString());
   const fetchEnd = new Date(end);
-  fetchEnd.setDate(fetchEnd.getDate() + 1);
+  if (!endIsExclusive) fetchEnd.setDate(fetchEnd.getDate() + 1);
   const e = encodeURIComponent(fetchEnd.toISOString());
 
   const results = await Promise.all(

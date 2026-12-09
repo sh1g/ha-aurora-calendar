@@ -32,45 +32,45 @@ typeof SuppressedError === "function" ? SuppressedError : function (error, suppr
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$4=globalThis,e$3=t$4.ShadowRoot&&(void 0===t$4.ShadyCSS||t$4.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$3=Symbol(),o$7=new WeakMap;let n$6 = class n{constructor(t,e,o){if(this._$cssResult$=true,o!==s$3)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$3&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$7.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$7.set(s,t));}return t}toString(){return this.cssText}};const r$6=t=>new n$6("string"==typeof t?t:t+"",void 0,s$3),i$6=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(true===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$6(o,t,s$3)},S$1=(s,o)=>{if(e$3)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$4.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$3=e$3?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$6(e)})(t):t;
+const t$5=globalThis,e$3=t$5.ShadowRoot&&(void 0===t$5.ShadyCSS||t$5.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$5=Symbol(),o$7=new WeakMap;let n$8 = class n{constructor(t,e,o){if(this._$cssResult$=true,o!==s$5)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$3&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$7.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$7.set(s,t));}return t}toString(){return this.cssText}};const r$6=t=>new n$8("string"==typeof t?t:t+"",void 0,s$5),i$8=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(true===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$8(o,t,s$5)},S$1=(s,o)=>{if(e$3)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$5.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$5=e$3?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$6(e)})(t):t;
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{is:i$5,defineProperty:e$2,getOwnPropertyDescriptor:h$2,getOwnPropertyNames:r$5,getOwnPropertySymbols:o$6,getPrototypeOf:n$5}=Object,a$1=globalThis,c$2=a$1.trustedTypes,l$1=c$2?c$2.emptyScript:"",p$2=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$2=(t,s)=>!i$5(t,s),b$1={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$2};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$2(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$2(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$5(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$5(t),...o$6(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$3(s));}else void 0!==s&&i.push(c$3(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=false,h){if(void 0!==t){const r=this.constructor;if(false===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$2)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$2?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
-
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */
-const t$3=globalThis,i$4=t=>t,s$2=t$3.trustedTypes,e$1=s$2?s$2.createPolicy("lit-html",{createHTML:t=>t}):void 0,h$1="$lit$",o$5=`lit$${Math.random().toFixed(9).slice(2)}$`,n$4="?"+o$5,r$4=`<${n$4}>`,l=document,c$1=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u=Array.isArray,d=t=>u(t)||"function"==typeof t?.[Symbol.iterator],f$1="[ \t\n\f\r]",v=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m$1=/>/g,p$1=RegExp(`>|${f$1}(?:([^\\s"'>=/]+)(${f$1}*=${f$1}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$1?e$1.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v?"!--"===u[1]?c=_:void 0!==u[1]?c=m$1:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p$1):void 0!==u[3]&&(c=p$1):c===p$1?">"===u[0]?(c=n??v,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p$1:'"'===u[3]?$:g):c===$||c===g?c=p$1:c===_||c===m$1?c=v:(c=p$1,n=void 0);const x=c===p$1&&t[i+1].startsWith("/>")?" ":"";l+=c===v?s+r$4:d>=0?(e.push(a),s.slice(0,d)+h$1+s.slice(d)+o$5+x):s+o$5+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h$1)){const i=v[a++],s=r.getAttribute(t).split(o$5),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$5)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$5),i=t.length-1;if(i>0){r.textContent=s$2?s$2.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c$1()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c$1());}}}else if(8===r.nodeType)if(r.data===n$4)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$5,t+1));)d.push({type:7,index:l}),t+=o$5.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,true);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c$1()),this.O(c$1()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(false,true,s);t!==this._$AB;){const s=i$4(t).nextSibling;i$4(t).remove(),t=s;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=M(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t);}}const B=t$3.litHtmlPolyfillSupport;B?.(S,k),(t$3.litHtmlVersions??=[]).push("3.3.2");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c$1(),t),t,void 0,s??{});}return h._$AI(t),h};
-
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */const s$1=globalThis;let i$3 = class i extends y$1{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0;}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const r=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=D(r,this.renderRoot,this.renderOptions);}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(true);}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(false);}render(){return E}};i$3._$litElement$=true,i$3["finalized"]=true,s$1.litElementHydrateSupport?.({LitElement:i$3});const o$4=s$1.litElementPolyfillSupport;o$4?.({LitElement:i$3});(s$1.litElementVersions??=[]).push("4.2.2");
+ */const{is:i$7,defineProperty:e$2,getOwnPropertyDescriptor:h$4,getOwnPropertyNames:r$5,getOwnPropertySymbols:o$6,getPrototypeOf:n$7}=Object,a$1=globalThis,c$4=a$1.trustedTypes,l$1=c$4?c$4.emptyScript:"",p$2=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$3={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$2=(t,s)=>!i$7(t,s),b$1={attribute:true,type:String,converter:u$3,reflect:false,useDefault:false,hasChanged:f$2};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$2(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$4(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$7(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$5(t),...o$6(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$5(s));}else void 0!==s&&i.push(c$5(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$3).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$3;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=false,h){if(void 0!==t){const r=this.constructor;if(false===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$2)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$2?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$2=t=>(e,o)=>{ void 0!==o?o.addInitializer(()=>{customElements.define(t,e);}):customElements.define(t,e);};
+const t$4=globalThis,i$6=t=>t,s$4=t$4.trustedTypes,e$1=s$4?s$4.createPolicy("lit-html",{createHTML:t=>t}):void 0,h$3="$lit$",o$5=`lit$${Math.random().toFixed(9).slice(2)}$`,n$6="?"+o$5,r$4=`<${n$6}>`,l=document,c$3=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u$2=Array.isArray,d=t=>u$2(t)||"function"==typeof t?.[Symbol.iterator],f$1="[ \t\n\f\r]",v$1=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m$2=/>/g,p$1=RegExp(`>|${f$1}(?:([^\\s"'>=/]+)(${f$1}*=${f$1}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u$2(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$1?e$1.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v$1;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v$1?"!--"===u[1]?c=_:void 0!==u[1]?c=m$2:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p$1):void 0!==u[3]&&(c=p$1):c===p$1?">"===u[0]?(c=n??v$1,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p$1:'"'===u[3]?$:g):c===$||c===g?c=p$1:c===_||c===m$2?c=v$1:(c=p$1,n=void 0);const x=c===p$1&&t[i+1].startsWith("/>")?" ":"";l+=c===v$1?s+r$4:d>=0?(e.push(a),s.slice(0,d)+h$3+s.slice(d)+o$5+x):s+o$5+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h$3)){const i=v[a++],s=r.getAttribute(t).split(o$5),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$5)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$5),i=t.length-1;if(i>0){r.textContent=s$4?s$4.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c$3()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c$3());}}}else if(8===r.nodeType)if(r.data===n$6)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$5,t+1));)d.push({type:7,index:l}),t+=o$5.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M$1(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M$1(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,true);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M$1(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u$2(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c$3()),this.O(c$3()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(false,true,s);t!==this._$AB;){const s=i$6(t).nextSibling;i$6(t).remove(),t=s;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=M$1(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M$1(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M$1(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M$1(this,t);}}const j={I:k},B=t$4.litHtmlPolyfillSupport;B?.(S,k),(t$4.litHtmlVersions??=[]).push("3.3.2");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c$3(),t),t,void 0,s??{});}return h._$AI(t),h};
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const o$3={attribute:true,type:String,converter:u$1,reflect:false,hasChanged:f$2},r$3=(t=o$3,e,r)=>{const{kind:n,metadata:i}=r;let s=globalThis.litPropertyMetadata.get(i);if(void 0===s&&globalThis.litPropertyMetadata.set(i,s=new Map),"setter"===n&&((t=Object.create(t)).wrapped=true),s.set(r.name,t),"accessor"===n){const{name:o}=r;return {set(r){const n=e.get.call(this);e.set.call(this,r),this.requestUpdate(o,n,t,true,r);},init(e){return void 0!==e&&this.C(o,void 0,t,e),e}}}if("setter"===n){const{name:o}=r;return function(r){const n=this[o];e.call(this,r),this.requestUpdate(o,n,t,true,r);}}throw Error("Unsupported decorator location: "+n)};function n$3(t){return (e,o)=>"object"==typeof o?r$3(t,e,o):((t,e,o)=>{const r=e.hasOwnProperty(o);return e.constructor.createProperty(o,t),r?Object.getOwnPropertyDescriptor(e,o):void 0})(t,e,o)}
+ */const s$3=globalThis;let i$5 = class i extends y$1{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0;}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const r=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=D(r,this.renderRoot,this.renderOptions);}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(true);}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(false);}render(){return E}};i$5._$litElement$=true,i$5["finalized"]=true,s$3.litElementHydrateSupport?.({LitElement:i$5});const o$4=s$3.litElementPolyfillSupport;o$4?.({LitElement:i$5});(s$3.litElementVersions??=[]).push("4.2.2");
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function r$2(r){return n$3({...r,state:true,attribute:false})}
+ */
+const t$3=t=>(e,o)=>{ void 0!==o?o.addInitializer(()=>{customElements.define(t,e);}):customElements.define(t,e);};
+
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const o$3={attribute:true,type:String,converter:u$3,reflect:false,hasChanged:f$2},r$3=(t=o$3,e,r)=>{const{kind:n,metadata:i}=r;let s=globalThis.litPropertyMetadata.get(i);if(void 0===s&&globalThis.litPropertyMetadata.set(i,s=new Map),"setter"===n&&((t=Object.create(t)).wrapped=true),s.set(r.name,t),"accessor"===n){const{name:o}=r;return {set(r){const n=e.get.call(this);e.set.call(this,r),this.requestUpdate(o,n,t,true,r);},init(e){return void 0!==e&&this.C(o,void 0,t,e),e}}}if("setter"===n){const{name:o}=r;return function(r){const n=this[o];e.call(this,r),this.requestUpdate(o,n,t,true,r);}}throw Error("Unsupported decorator location: "+n)};function n$5(t){return (e,o)=>"object"==typeof o?r$3(t,e,o):((t,e,o)=>{const r=e.hasOwnProperty(o);return e.constructor.createProperty(o,t),r?Object.getOwnPropertyDescriptor(e,o):void 0})(t,e,o)}
+
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */function r$2(r){return n$5({...r,state:true,attribute:false})}
 
 const CONFIG_DEFAULTS = {
     week_start: "sunday",
@@ -217,12 +217,13 @@ function eventHasConcluded(event, now = new Date()) {
     }
     return new Date(event.end).getTime() <= now.getTime();
 }
-async function fetchEventsForRange(hass, calendars, start, end) {
+async function fetchEventsForRange(hass, calendars, start, end, endIsExclusive = false) {
     if (calendars.length === 0)
         return [];
     const s = encodeURIComponent(start.toISOString());
     const fetchEnd = new Date(end);
-    fetchEnd.setDate(fetchEnd.getDate() + 1);
+    if (!endIsExclusive)
+        fetchEnd.setDate(fetchEnd.getDate() + 1);
     const e = encodeURIComponent(fetchEnd.toISOString());
     const results = await Promise.all(calendars.map(async (cal) => {
         try {
@@ -327,6 +328,9 @@ function eventField(key, value, event, now) {
 function matchEvent(rule, event, now, depth = 0) {
     return matchRule(rule, (key, value) => eventField(key, value, event, now), depth);
 }
+function matchesEvent(rule, event, now = new Date()) {
+    return matchEvent(rule, event, now) === true;
+}
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 function weekdayIndex(value) {
     if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 6)
@@ -383,7 +387,7 @@ function safeColor(value) {
         typeof CSS !== "undefined" && CSS.supports("color", color))
         return color;
 }
-function bounded(value, max) {
+function bounded$1(value, max) {
     if (typeof value === "number" && Number.isFinite(value))
         return Math.max(0, Math.min(max, value));
 }
@@ -393,15 +397,15 @@ function defined(style) {
 function sanitizeEventStyle(style) {
     if (!isRecord(style))
         return {};
-    const fontSize = bounded(style.font_size, 24);
+    const fontSize = bounded$1(style.font_size, 24);
     return defined({
         font_size: fontSize === undefined ? undefined : Math.max(11, Math.round(fontSize)),
         background_color: safeColor(style.background_color) ?? safeColor(style.color),
         font_color: safeColor(style.font_color),
-        opacity: bounded(style.opacity, 1),
+        opacity: bounded$1(style.opacity, 1),
         border_color: safeColor(style.border_color),
-        border_width: bounded(style.border_width, 8),
-        border_radius: bounded(style.border_radius, 32),
+        border_width: bounded$1(style.border_width, 8),
+        border_radius: bounded$1(style.border_radius, 32),
         accent_color: safeColor(style.accent_color),
         icon: typeof style.icon === "string" && /^mdi:[a-z0-9-]+$/.test(style.icon) ? style.icon : undefined,
         icon_position: style.icon_position === "before_title" || style.icon_position === "corner"
@@ -415,10 +419,10 @@ function sanitizeDayStyle(style) {
         return {};
     return defined({
         background_color: style.background_color === "auto" ? "auto" : safeColor(style.background_color),
-        background_opacity: bounded(style.background_opacity, 1),
-        opacity: bounded(style.opacity, 1),
+        background_opacity: bounded$1(style.background_opacity, 1),
+        opacity: bounded$1(style.opacity, 1),
         border_color: safeColor(style.border_color),
-        border_width: bounded(style.border_width, 8),
+        border_width: bounded$1(style.border_width, 8),
     });
 }
 function priority(rule) {
@@ -427,7 +431,7 @@ function priority(rule) {
 function resolveStyle(rules, matches, sanitize) {
     if (!Array.isArray(rules))
         return {};
-    const matching = rules.filter(isRecord).filter((rule) => matches(rule.match))
+    const matching = rules.filter(isRecord).filter((rule) => rule.enabled !== false && matches(rule.match))
         .sort((a, b) => priority(b) - priority(a));
     const result = {};
     // Apply weakest first. Stable sorting plus reversal gives earlier ties precedence.
@@ -437,7 +441,10 @@ function resolveStyle(rules, matches, sanitize) {
     return result;
 }
 function resolveEventStyle(rules, event, now = new Date()) {
-    return resolveStyle(rules, (rule) => matchEvent(rule, event, now) === true, sanitizeEventStyle);
+    return {
+        ...sanitizeEventStyle({ icon: event.appearanceIcon, icon_position: event.appearanceIcon ? "before_title" : undefined }),
+        ...resolveStyle(rules, (rule) => matchEvent(rule, event, now) === true, sanitizeEventStyle),
+    };
 }
 function resolveDayStyle(rules, day, events, now = new Date()) {
     return resolveStyle(rules, (rule) => matchesDay(rule, day, events, now), sanitizeDayStyle);
@@ -1163,14 +1170,14 @@ function localeFromHass(hass) {
         navigator.language ||
         "en");
 }
-function t$1(locale, key) {
+function t$2(locale, key) {
     const normalized = normalizeLocale(locale);
     return (TRANSLATIONS[normalized]?.[key] ||
         TRANSLATIONS[baseLocale(normalized)]?.[key] ||
         TRANSLATIONS.en[key] || key);
 }
 function viewModeLabel(locale, mode) {
-    return t$1(locale, VIEW_LABEL_KEYS[mode]);
+    return t$2(locale, VIEW_LABEL_KEYS[mode]);
 }
 function formatWeekday(locale, date, width = "short") {
     return new Intl.DateTimeFormat(locale, { weekday: width }).format(date);
@@ -1231,8 +1238,23 @@ const VIEW_MODES = [
     "Today",
     "Next 7 Days",
 ];
-function localToday() {
-    const d = new Date();
+function normalizeViewMode(value) {
+    return VIEW_MODES.find((view) => view === value) ?? "Month";
+}
+function localToday(now = new Date(), zone) {
+    if (zone) {
+        try {
+            const parts = new Intl.DateTimeFormat("en-US", {
+                timeZone: zone, year: "numeric", month: "numeric", day: "numeric",
+            }).formatToParts(now);
+            const number = (name) => Number(parts.find((part) => part.type === name)?.value);
+            return new Date(number("year"), number("month") - 1, number("day"));
+        }
+        catch {
+            // An unavailable Home Assistant time zone falls back to the browser date.
+        }
+    }
+    const d = new Date(now);
     d.setHours(0, 0, 0, 0);
     return d;
 }
@@ -1257,45 +1279,45 @@ function endOfWeek(date, weekStart) {
     end.setDate(end.getDate() + 6);
     return end;
 }
-function getDateRange(mode, offset, weekStart = "sunday") {
-    const today = localToday();
+function getDateRange(mode, offset, weekStart = "sunday", reference) {
+    const anchor = reference ?? localToday();
     if (mode === "Month") {
         // JS Date handles month overflow automatically (e.g. month 13 → Jan next year)
-        const first = new Date(today.getFullYear(), today.getMonth() + offset, 1);
-        const last = new Date(today.getFullYear(), today.getMonth() + offset + 1, 0);
+        const first = new Date(anchor.getFullYear(), anchor.getMonth() + offset, 1);
+        const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
         return [startOfWeek(first, weekStart), endOfWeek(last, weekStart)];
     }
     if (mode === "Week") {
-        const start = startOfWeek(today, weekStart);
+        const start = startOfWeek(anchor, weekStart);
         start.setDate(start.getDate() + offset * 7);
         const end = new Date(start);
         end.setDate(start.getDate() + 6);
         return [start, end];
     }
     if (mode === "Biweek") {
-        const start = startOfWeek(today, weekStart);
+        const start = startOfWeek(anchor, weekStart);
         start.setDate(start.getDate() + offset * 14);
         const end = new Date(start);
         end.setDate(start.getDate() + 13);
         return [start, end];
     }
     if (mode === "Today") {
-        const d = new Date(today);
-        d.setDate(today.getDate() + offset);
+        const d = new Date(anchor);
+        d.setDate(anchor.getDate() + offset);
         return [d, new Date(d)];
     }
     // Next 7 Days
-    const start = new Date(today);
-    start.setDate(today.getDate() + offset * 7);
+    const start = new Date(anchor);
+    start.setDate(anchor.getDate() + offset * 7);
     const end = new Date(start);
     end.setDate(start.getDate() + 6);
     return [start, end];
 }
-function getViewTitle(mode, offset, start, end, locale = "en") {
+function getViewTitle(mode, offset, start, end, locale = "en", monthReference) {
     if (mode === "Month") {
         // Use offset to find the actual displayed month (start may be prior-month padding)
         const today = localToday();
-        const ref = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+        const ref = monthReference ?? new Date(today.getFullYear(), today.getMonth() + offset, 1);
         return formatMonthTitle(locale, ref);
     }
     if (mode === "Today") {
@@ -1326,23 +1348,68 @@ function persistView(key, viewMode) {
     }
 }
 
+function stableLocalPhoto(input) {
+    if (typeof input !== "string" || !/^media-source:\/\/(?:image_upload|media_source)\/[^?#\\\s]+$/.test(input))
+        return false;
+    try {
+        const path = decodeURIComponent(input.slice(input.indexOf("/", "media-source://".length) + 1));
+        return !/[\\\u0000-\u001f\u007f]/.test(path) && !path.split("/").includes("..");
+    }
+    catch {
+        return false;
+    }
+}
+const cache = new WeakMap();
+function resolveFamilyMedia(hass, source) {
+    if (!stableLocalPhoto(source)) {
+        if (/^(?:\/local\/|https:\/\/)/i.test(source) && !/[\\\u0000-\u001f]/.test(source))
+            return source;
+        return;
+    }
+    if (!hass)
+        return;
+    const key = hass.connection ?? hass;
+    let entries = cache.get(key);
+    if (!entries) {
+        entries = new Map();
+        cache.set(key, entries);
+    }
+    const old = entries.get(source);
+    if (old && old.expiry > Date.now())
+        return old.result;
+    const result = hass.callWS({ type: "media_source/resolve_media", media_content_id: source })
+        .then(({ url }) => {
+        if (typeof url !== "string" || !/^\/(?!\/)/.test(url) || url.includes("\\"))
+            return undefined;
+        return hass.hassUrl?.(url) ?? url;
+    }).catch(() => undefined);
+    if (entries.size >= 100)
+        entries.clear();
+    entries.set(source, { expiry: Date.now() + 10 * 60000, result });
+    return result;
+}
+
 const BADGE_POSITIONS = ["top_right", "top_left", "bottom_right", "bottom_left"];
 const BACKGROUND_POSITIONS = ["center", "top", "bottom", "left", "right"];
 const WATERMARK_POSITIONS = [...BACKGROUND_POSITIONS, "top_left", "top_right", "bottom_left", "bottom_right"];
 const BACKGROUND_MODES = ["watermark", "fill"];
 const DEFAULT_WATERMARK_OPACITY = 0.07;
+const NEW_DAY_IMAGE_OPACITY = 0.2;
 const BADGE_SHAPES = ["circle", "rounded", "square"];
 const OBJECT_FITS = ["cover", "contain"];
 const SPAN_MODES = ["all_days", "first_day", "last_day"];
 const BACKGROUND_SIZES = ["cover", "contain", "auto"];
 const BACKGROUND_REPEATS = ["no-repeat", "repeat", "repeat-x", "repeat-y"];
 const BLEND_MODES = ["normal", "multiply", "screen", "overlay", "soft-light"];
-const record = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+const record$2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 const number = (value, min, max, fallback) => typeof value === "number" && Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
+const dayImageOpacity = (value, fallback) => number(value, 0, 1, fallback);
 function option(value, choices, fallback) {
     return typeof value === "string" && choices.some((choice) => choice === value) ? value : fallback;
 }
 function safeMediaSource(source) {
+    if (stableLocalPhoto(source))
+        return source;
     if (typeof source !== "string" || /[\\\u0000-\u001f\u007f]/.test(source))
         return;
     const input = source.trim();
@@ -1370,10 +1437,10 @@ function usesEventFields(match, depth = 0) {
     return Object.entries(match).some(([key, value]) => {
         if (["calendar", "title", "description", "location", "all_day"].includes(key))
             return true;
-        if (key === "not" && record(value))
+        if (key === "not" && record$2(value))
             return usesEventFields(value, depth + 1);
         return ["any", "all", "and"].includes(key) && Array.isArray(value) &&
-            value.some((item) => record(item) && usesEventFields(item, depth + 1));
+            value.some((item) => record$2(item) && usesEventFields(item, depth + 1));
     });
 }
 function normalizeDayMedia(config) {
@@ -1383,7 +1450,7 @@ function normalizeDayMedia(config) {
     const rules = [];
     const configured = Array.isArray(config.day_media) ? config.day_media : [];
     configured.forEach((rule, index) => {
-        if (!record(rule) || rule.enabled === false || !record(rule.match) || !record(rule.media))
+        if (!record$2(rule) || rule.enabled === false || !record$2(rule.match) || !record$2(rule.media))
             return;
         const media = rule.media;
         const source = safeMediaSource(media.source);
@@ -1399,7 +1466,7 @@ function normalizeDayMedia(config) {
             appearance = {
                 ...base, type: "badge",
                 size: number(media.size, 16, 64, badgeSize),
-                opacity: number(media.opacity, 0, 1, 1),
+                opacity: dayImageOpacity(media.opacity, 1),
                 position: option(media.position, BADGE_POSITIONS, "top_right"),
                 shape: option(media.shape, BADGE_SHAPES, "circle"),
                 border_width: number(media.border_width, 0, 4, 0),
@@ -1411,15 +1478,16 @@ function normalizeDayMedia(config) {
         else if (media.type === "background") {
             const renderMode = option(media.render_mode, BACKGROUND_MODES, "watermark");
             const watermark = renderMode === "watermark";
-            const maxOpacity = watermark ? 0.25 : 0.5;
-            const opacity = number(config.day_media_background_opacity, 0, maxOpacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08);
+            const opacity = dayImageOpacity(config.day_media_background_opacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08);
             const objectFit = option(media.object_fit, OBJECT_FITS, watermark ? "contain" : "cover");
             appearance = {
                 ...base, type: "background", render_mode: renderMode,
                 scale: number(media.scale, 20, 90, 50),
                 object_fit: objectFit,
                 size: watermark ? objectFit : option(media.size, BACKGROUND_SIZES, objectFit),
-                opacity: number(media.opacity, 0, maxOpacity, opacity),
+                opacity: dayImageOpacity(media.opacity, opacity),
+                focal_x: typeof media.focal_x === "number" ? number(media.focal_x, 0, 100, 50) : undefined,
+                focal_y: typeof media.focal_y === "number" ? number(media.focal_y, 0, 100, 50) : undefined,
                 position: watermark
                     ? option(media.position, WATERMARK_POSITIONS, "bottom_right")
                     : option(media.position, BACKGROUND_POSITIONS, "center"),
@@ -1449,10 +1517,13 @@ function withinSpan(event, day, visibleStart, visibleEnd, mode) {
     const endpoint = mode === "first_day" ? (start < first ? first : start) : (inclusiveEnd > last ? last : inclusiveEnd);
     return dateKey(day) === endpoint;
 }
-function resolveDayMedia(config, day, events, from, to, now = new Date()) {
+function resolveDayMedia(config, day, events, from, to, now = new Date(), managedDate = false) {
     const result = { badges: [] };
     let backgroundPriority = -Infinity;
     for (const rule of config.rules) {
+        // Local Dev seeds demonstration badges in this namespace. Managed dates use their own photo choices.
+        if (managedDate && rule.media.type === "badge" && rule.media.source.startsWith("/local/aurora-fixtures/"))
+            continue;
         const eligible = rule.media.span_mode === "all_days" ? events
             : events.filter((event) => withinSpan(event, day, from, to, rule.media.span_mode));
         const matches = rule.eventMatch
@@ -1472,7 +1543,14 @@ function resolveDayMedia(config, day, events, from, to, now = new Date()) {
     return result;
 }
 
-function renderDayMediaEditor(rules, update) {
+function dayImageOpacityControl(value, update) {
+    const percent = Math.round(value * 10000) / 100;
+    return b `<label class="selector-control"><span>Opacity <output>${percent}%</output></span>
+    <input type="range" min="0" max="100" step="1" .value=${String(Math.round(percent))}
+      @input=${(event) => update(event.target.valueAsNumber / 100)}>
+  </label>`;
+}
+function renderDayMediaEditor(rules, update, imageEditor, backgroundOpacity) {
     return b `<section class="editor-section">
     <h3>Day Media</h3>
     ${rules.map((rule, index) => {
@@ -1481,6 +1559,9 @@ function renderDayMediaEditor(rules, update) {
         <button type="button" @click=${() => update(rules.filter((_, i) => i !== index))}>Remove invalid rule</button>`;
         const media = rule.media;
         const watermark = media.type === "background" && media.render_mode !== "fill";
+        const display = media.type === "badge" ? "badge" : watermark ? "watermark" : "fill";
+        const opacity = dayImageOpacity(media.opacity, display === "badge" ? 1
+            : dayImageOpacity(backgroundOpacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08));
         const replace = (next) => update(rules.map((item, i) => i === index ? next : item));
         const field = (key, value) => replace({ ...rule, media: { ...media, [key]: value } });
         const textField = (label, key, value = "") => b `<label class="selector-control">
@@ -1532,38 +1613,49 @@ function renderDayMediaEditor(rules, update) {
             }
         }}></textarea>
         </label>
-        <label class="selector-control"><span>Media type</span>
+        <label class="selector-control"><span>Display style</span>
           <select @change=${(e) => {
-            const type = e.target.value === "background" ? "background" : "badge";
-            replace({ ...rule, media: { type, source: media.source, object_fit: media.object_fit, span_mode: media.span_mode } });
+            const mode = e.target.value;
+            const shared = { source: media.source, span_mode: media.span_mode, opacity: media.opacity ?? opacity };
+            const next = mode === "badge" ? { ...shared, type: "badge" }
+                : { ...(media.type === "background" ? media : shared), type: "background",
+                    render_mode: mode === "fill" ? "fill" : "watermark", opacity: shared.opacity,
+                    object_fit: mode === "fill" ? "cover" : "contain",
+                    ...(mode === "fill" && imageEditor ? { focal_x: 50, focal_y: 50 } : {}) };
+            replace({ ...rule, media: next });
         }}>
-            <option value="badge" ?selected=${media.type === "badge"}>Badge</option>
-            <option value="background" ?selected=${media.type === "background"}>Background</option>
+            <option value="badge" ?selected=${display === "badge"}>Badge</option>
+            <option value="watermark" ?selected=${display === "watermark"}>Watermark</option>
+            <option value="fill" ?selected=${display === "fill"}>Full background</option>
           </select>
         </label>
-        ${textField("Image source (/local/ or HTTPS)", "source", media.source)}
-        ${select("Object fit", "object_fit", media.object_fit ?? (watermark ? "contain" : "cover"), OBJECT_FITS)}
+        ${imageEditor ? imageEditor(media, (source) => field("source", source)) : textField("Image source (/local/ or HTTPS)", "source", media.source)}
+        ${imageEditor && display === "fill"
+            ? b `<label><span>Object fit</span><select @change=${(e) => {
+                const fit = e.target.value;
+                replace({ ...rule, media: { ...media, type: "background", object_fit: fit, size: fit } });
+            }}>${OBJECT_FITS.map(fit => b `<option ?selected=${(media.object_fit ?? "cover") === fit}>${fit}</option>`)}</select></label>`
+            : select("Object fit", "object_fit", media.object_fit ?? (watermark ? "contain" : "cover"), OBJECT_FITS)}
         ${select("Span mode", "span_mode", media.span_mode ?? "all_days", SPAN_MODES)}
+        ${dayImageOpacityControl(opacity, (value) => field("opacity", value))}
         ${media.type === "badge" ? b `
           ${select("Shape", "shape", media.shape ?? "circle", BADGE_SHAPES)}
           ${select("Position", "position", media.position ?? "top_right", BADGE_POSITIONS)}
           ${numeric("Size (px)", "size", media.size ?? 30, 16, 64)}
-          ${numeric("Opacity", "opacity", media.opacity ?? 1, 0, 1, 0.01)}
           ${numeric("Border width (px)", "border_width", media.border_width ?? 0, 0, 4)}
           ${textField("Border color", "border_color", media.border_color)}
           ${numeric("Horizontal offset (px)", "offset_x", media.offset_x ?? 0, -20, 20)}
           ${numeric("Vertical offset (px)", "offset_y", media.offset_y ?? 0, -20, 20)}
         ` : b `
-          ${select("Render mode", "render_mode", watermark ? "watermark" : "fill", BACKGROUND_MODES)}
-          <p>Display the image as a subtle decorative mark inside the day cell instead of filling the entire background.</p>
           ${watermark ? b `
             ${numeric("Scale (%)", "scale", media.scale ?? 50, 20, 90)}
             ${select("Position", "position", media.position ?? "bottom_right", WATERMARK_POSITIONS)}
-            ${numeric("Opacity", "opacity", Math.min(0.25, media.opacity ?? DEFAULT_WATERMARK_OPACITY), 0, 0.25, 0.01)}
+          ` : imageEditor ? b `
+            ${numeric("Horizontal focal point (%)", "focal_x", media.focal_x ?? (media.position === "left" ? 0 : media.position === "right" ? 100 : 50), 0, 100)}
+            ${numeric("Vertical focal point (%)", "focal_y", media.focal_y ?? (media.position === "top" ? 0 : media.position === "bottom" ? 100 : 50), 0, 100)}
           ` : b `
             ${select("Position", "position", media.position ?? "center", BACKGROUND_POSITIONS)}
             ${select("Background size", "size", media.size ?? media.object_fit ?? "cover", BACKGROUND_SIZES)}
-            ${numeric("Opacity", "opacity", media.opacity ?? 0.08, 0, 0.5, 0.01)}
             ${select("Repeat", "repeat", media.repeat ?? "no-repeat", BACKGROUND_REPEATS)}
           `}
           ${select("Blend mode", "blend_mode", media.blend_mode ?? "normal", BLEND_MODES)}
@@ -1571,7 +1663,7 @@ function renderDayMediaEditor(rules, update) {
         <button type="button" @click=${() => update(rules.filter((_, i) => i !== index))}>Remove rule</button>
       </fieldset>`;
     })}
-    <button type="button" @click=${() => update([...rules, { match: {}, media: { type: "badge", source: "" } }])}>
+    <button type="button" @click=${() => update([...rules, { match: {}, media: { type: "badge", source: "", opacity: NEW_DAY_IMAGE_OPACITY } }])}>
       Add Day Media rule
     </button>
   </section>`;
@@ -1732,13 +1824,13 @@ function normalizeTempUnit(unit) {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t={ATTRIBUTE:1,CHILD:2},e=t=>(...e)=>({_$litDirective$:t,values:e});let i$2 = class i{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,i){this._$Ct=t,this._$AM=e,this._$Ci=i;}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}};
+const t$1={ATTRIBUTE:1,CHILD:2},e=t=>(...e)=>({_$litDirective$:t,values:e});let i$4 = class i{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,i){this._$Ct=t,this._$AM=e,this._$Ci=i;}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}};
 
 /**
  * @license
  * Copyright 2018 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const n$2="important",i$1=" !"+n$2,o$2=e(class extends i$2{constructor(t$1){if(super(t$1),t$1.type!==t.ATTRIBUTE||"style"!==t$1.name||t$1.strings?.length>2)throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.")}render(t){return Object.keys(t).reduce((e,r)=>{const s=t[r];return null==s?e:e+`${r=r.includes("-")?r:r.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g,"-$&").toLowerCase()}:${s};`},"")}update(e,[r]){const{style:s}=e.element;if(void 0===this.ft)return this.ft=new Set(Object.keys(r)),this.render(r);for(const t of this.ft)null==r[t]&&(this.ft.delete(t),t.includes("-")?s.removeProperty(t):s[t]=null);for(const t in r){const e=r[t];if(null!=e){this.ft.add(t);const r="string"==typeof e&&e.endsWith(i$1);t.includes("-")||r?s.setProperty(t,r?e.slice(0,-11):e,r?n$2:""):s[t]=e;}}return E}});
+ */const n$4="important",i$3=" !"+n$4,o$2=e(class extends i$4{constructor(t){if(super(t),t.type!==t$1.ATTRIBUTE||"style"!==t.name||t.strings?.length>2)throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.")}render(t){return Object.keys(t).reduce((e,r)=>{const s=t[r];return null==s?e:e+`${r=r.includes("-")?r:r.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g,"-$&").toLowerCase()}:${s};`},"")}update(e,[r]){const{style:s}=e.element;if(void 0===this.ft)return this.ft=new Set(Object.keys(r)),this.render(r);for(const t of this.ft)null==r[t]&&(this.ft.delete(t),t.includes("-")?s.removeProperty(t):s[t]=null);for(const t in r){const e=r[t];if(null!=e){this.ft.add(t);const r="string"==typeof e&&e.endsWith(i$3);t.includes("-")||r?s.setProperty(t,r?e.slice(0,-11):e,r?n$4:""):s[t]=e;}}return E}});
 
 function titleFitMinimum(normalMin, max, threshold, width) {
     return width > 1 && width < threshold ? 1 : Math.min(normalMin, max);
@@ -1900,38 +1992,385 @@ class EventTitleFit {
     }
 }
 
+const WALL_CONTROLS = [
+    "show_filters", "show_view_selector", "show_jump_to", "show_today", "show_navigation", "show_calendar_title",
+];
+function wallDisplayOptions(config) {
+    const wall = config.wall_display;
+    const enabled = wall?.enabled === true;
+    const controls = Object.fromEntries(WALL_CONTROLS.map((key) => {
+        const value = enabled ? wall?.[key] ?? config[key] : config[key];
+        return [key, typeof value === "boolean" ? value : !enabled];
+    }));
+    return {
+        ...controls,
+        enabled,
+        showToolbar: WALL_CONTROLS.some((key) => controls[key]),
+        showActions: controls.show_view_selector || controls.show_jump_to || controls.show_navigation || controls.show_today,
+    };
+}
+function wallRowHeights(available, required) {
+    if (!required.length)
+        return [];
+    const minimum = Math.min(72, available / required.length);
+    const demand = required.map((height) => Math.max(minimum, height));
+    const total = demand.reduce((sum, height) => sum + height, 0);
+    if (total > available) {
+        const fixed = minimum * demand.length;
+        return demand.map((height) => minimum + (height - minimum) * (available - fixed) / (total - fixed));
+    }
+    const sorted = [...demand].sort((a, b) => b - a);
+    let remaining = available;
+    let share = remaining / sorted.length;
+    for (const [index, height] of sorted.entries()) {
+        if (height <= share || index === sorted.length - 1)
+            break;
+        remaining -= height;
+        share = remaining / (sorted.length - index - 1);
+    }
+    return demand.map((height) => Math.max(height, share));
+}
+function completeWallItems(bottoms, available, overflowHeight) {
+    if (bottoms.every((bottom) => bottom <= available))
+        return bottoms.length;
+    const firstOverflow = bottoms.findIndex((bottom) => bottom > available - overflowHeight);
+    return firstOverflow < 0 ? bottoms.length : firstOverflow;
+}
+
+const DAY = 86400000;
+const record$1 = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+const bounded = (value, min, max, fallback) => typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+const list = (value) => Array.isArray(value) ? value : [];
+const position = (value) => {
+    if (typeof value !== "string")
+        return;
+    const text = value.trim();
+    const token = /^(?:center|top|bottom|left|right|(?:100|\d{1,2})(?:\.\d+)?%)$/;
+    const parts = text.split(/\s+/);
+    if (parts.length <= 2 && parts.every((part) => token.test(part)) &&
+        (typeof CSS === "undefined" || CSS.supports("object-position", text)))
+        return text;
+};
+function normalizeHeroConfig(input) {
+    const config = record$1(input);
+    const rotation = record$1(config.rotation);
+    const overlay = record$1(config.period_overlay);
+    const min = bounded(config.min_height, 100, 1200, 260);
+    const max = bounded(config.max_height, min, 1600, Math.max(min, 600));
+    const proposedHeight = typeof config.height === "string" ? config.height.trim() : "";
+    const height = /^(?:\d{1,4})(?:\.\d+)?(?:px|vh|dvh)$/.test(proposedHeight) ? proposedHeight : "32vh";
+    const overrides = list(config.overrides).flatMap((value) => {
+        const rule = record$1(value);
+        const image = safeMediaSource(rule.image);
+        if (!image || rule.enabled === false || !rule.match || rule.match !== record$1(rule.match))
+            return [];
+        return [{
+                name: typeof rule.name === "string" && rule.name.trim() ? rule.name.trim() : "Event photo",
+                priority: bounded(rule.priority, -Infinity, Infinity, 0),
+                scope: rule.scope === "day" ? "day" : "week",
+                match: rule.match,
+                image,
+                position: position(rule.image_position),
+            }];
+    });
+    return {
+        height: `clamp(${min}px, ${height}, ${max}px)`,
+        imageFit: config.image_fit === "contain" ? "contain" : "cover",
+        imagePosition: position(config.image_position) ?? "center",
+        transition: bounded(config.transition_ms, 0, 2000, 400),
+        weekStart: rotation.week_start === "sunday" ? 0 : 1,
+        images: list(rotation.images).map(safeMediaSource).filter((image) => !!image),
+        fallback: safeMediaSource(config.fallback_image),
+        entities: [...new Set(list(config.entities).filter((entity) => typeof entity === "string" && /^calendar\.[a-z0-9_]+$/.test(entity)))],
+        overrides,
+        debug: config.debug === true,
+        caption: config.show_caption === true,
+        periodOverlay: {
+            enabled: overlay.enabled === true,
+            source: "current",
+            format: overlay.format === "MMM yyyy" ? "MMM yyyy" : "MMMM yyyy",
+            position: overlay.position === "bottom_center" || overlay.position === "bottom_right" ? overlay.position : "bottom_left",
+            fontSize: bounded(overlay.font_size, 18, 64, 34),
+            fontWeight: bounded(overlay.font_weight, 400, 900, 700),
+        },
+    };
+}
+function formatHeroPeriod(overlay, now, locale, zone) {
+    const options = { month: overlay.format === "MMM yyyy" ? "short" : "long", year: "numeric" };
+    try {
+        return new Intl.DateTimeFormat(locale, { ...options, timeZone: zone }).format(now);
+    }
+    catch {
+        return new Intl.DateTimeFormat(undefined, options).format(now);
+    }
+}
+function heroPeriod(now, weekStart, requestedZone) {
+    let formatter;
+    try {
+        formatter = new Intl.DateTimeFormat("en-US", { timeZone: requestedZone, year: "numeric", month: "numeric", day: "numeric" });
+    }
+    catch {
+        formatter = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric" });
+    }
+    const civilDay = (time) => {
+        const parts = formatter.formatToParts(time);
+        const part = (type) => Number(parts.find((item) => item.type === type)?.value);
+        return Date.UTC(part("year"), part("month") - 1, part("day")) / DAY;
+    };
+    const midnight = (day) => {
+        // Find the first instant of the civil date, including daylight-saving changes.
+        let lo = (day - 2) * 86400;
+        let hi = (day + 2) * 86400;
+        while (lo < hi) {
+            const mid = Math.floor((lo + hi) / 2);
+            if (civilDay(mid * 1000) < day)
+                lo = mid + 1;
+            else
+                hi = mid;
+        }
+        return new Date(lo * 1000);
+    };
+    const day = civilDay(now.getTime());
+    const week = day - (new Date(day * DAY).getUTCDay() - weekStart + 7) % 7;
+    // A continuous civil-week index advances once across year boundaries, including a week 53.
+    const index = Math.floor((week + (4 - weekStart + 7) % 7) / 7);
+    const midpoint = new Date((week + (4 - weekStart + 7) % 7) * DAY);
+    const year = midpoint.getUTCFullYear();
+    const january = Date.UTC(year, 0, 4) / DAY;
+    const firstWeek = january - (new Date(january * DAY).getUTCDay() - weekStart + 7) % 7;
+    return {
+        day, week, index,
+        label: `Week ${1 + Math.floor((week - firstWeek) / 7)}`,
+        start: midnight(week), end: midnight(week + 7),
+        today: midnight(day), nextDay: midnight(day + 1),
+    };
+}
+function selectHero(config, period, events, now = new Date(), manualMonth) {
+    const overlaps = (event, scope) => {
+        if (manualMonth) {
+            if (scope === "day")
+                return false;
+            const boundary = (date) => event.all_day
+                ? Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) : date.getTime();
+            return Date.parse(event.start) < boundary(manualMonth.end) && Date.parse(event.end) > boundary(manualMonth.start);
+        }
+        const today = scope === "day";
+        const start = event.all_day ? (today ? period.day : period.week) * DAY : (today ? period.today : period.start).getTime();
+        const end = event.all_day ? (today ? period.day + 1 : period.week + 7) * DAY : (today ? period.nextDay : period.end).getTime();
+        return Date.parse(event.start) < end && Date.parse(event.end) > start;
+    };
+    for (const scope of ["day", "week"]) {
+        let winner;
+        for (const rule of config.overrides) {
+            if (rule.scope === scope && (!winner || rule.priority >= winner.priority) &&
+                events.some((event) => overlaps(event, scope) && matchesEvent(rule.match, event, now)))
+                winner = rule;
+        }
+        if (winner)
+            return {
+                image: winner.image, position: winner.position ?? config.imagePosition,
+                caption: winner.name, diagnostic: `${winner.name} • override`,
+            };
+    }
+    if (config.images.length) {
+        const i = ((period.index % config.images.length) + config.images.length) % config.images.length;
+        return { image: config.images[i], position: config.imagePosition, caption: "This Week",
+            diagnostic: `${period.label} • rotation ${i + 1}/${config.images.length}` };
+    }
+    return config.fallback ? heroFallback(config.fallback, config.imagePosition) : undefined;
+}
+function heroFallback(image, position) {
+    return { image, position, caption: "This Week", diagnostic: "Fallback photo" };
+}
+
+function displayedMonth(display, now = new Date(), zone) {
+    if (display && !display.follow_current_month)
+        return display;
+    try {
+        const parts = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", timeZone: zone }).formatToParts(now);
+        const year = Number(parts.find((part) => part.type === "year")?.value);
+        const month = Number(parts.find((part) => part.type === "month")?.value);
+        return { year, month, follow_current_month: true };
+    }
+    catch {
+        return { year: now.getFullYear(), month: now.getMonth() + 1, follow_current_month: true };
+    }
+}
+function stepDisplay(period, direction) {
+    const date = new Date(Date.UTC(period.year, period.month - 1 + direction, 1));
+    return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, follow_current_month: false };
+}
+class FamilyDisplayClock {
+    constructor(host, active) {
+        this.host = host;
+        this.active = active;
+        host.addController(this);
+    }
+    hostUpdated() {
+        const zone = this.host.hass?.config?.time_zone;
+        if (!this.active()) {
+            this.hostDisconnected();
+            return;
+        }
+        if (this.timer !== undefined && zone === this.zone)
+            return;
+        this.hostDisconnected();
+        this.zone = zone;
+        const now = new Date();
+        this.timer = setTimeout(() => {
+            this.timer = undefined;
+            this.host.requestUpdate();
+        }, heroPeriod(now, 0, zone).nextDay.getTime() - now.getTime() + 50);
+    }
+    hostDisconnected() { clearTimeout(this.timer); this.timer = undefined; }
+}
+const familyRequest = (action, profile) => ({ type: `aurora_calendar/family/${action}`, profile });
+class FamilySubscription {
+    constructor(host, name, received, failed) {
+        this.host = host;
+        this.name = name;
+        this.received = received;
+        this.failed = failed;
+        this.generation = 0;
+        host.addController(this);
+    }
+    hostConnected() { this.hostUpdated(); }
+    hostDisconnected() {
+        this.generation++;
+        this.stop?.();
+        this.stop = undefined;
+        this.key = undefined;
+    }
+    hostUpdated() {
+        const name = this.name();
+        const hass = this.host.hass;
+        if (!name || !hass) {
+            if (this.key)
+                this.hostDisconnected();
+            return;
+        }
+        if (this.key === name && this.connection === hass.connection)
+            return;
+        this.hostDisconnected();
+        this.key = name;
+        this.connection = hass.connection;
+        const generation = this.generation;
+        const receive = (snapshot) => { if (generation === this.generation)
+            this.received(snapshot); };
+        const fail = () => { if (generation === this.generation)
+            this.failed?.(); };
+        if (hass.connection?.subscribeMessage) {
+            void hass.connection.subscribeMessage(receive, familyRequest("subscribe", name)).then((stop) => {
+                if (generation === this.generation)
+                    this.stop = stop;
+                else
+                    stop();
+            }).catch(fail);
+        }
+        else
+            void hass.callWS(familyRequest("get", name)).then(receive).catch(fail);
+    }
+}
+function occursOn(entry, day) {
+    if (entry.enabled === false || !/^\d{4}-\d{2}-\d{2}$/.test(entry.start_date))
+        return false;
+    const key = dateKey(day);
+    if (key < entry.start_date)
+        return false;
+    const elapsed = (Date.parse(key) - Date.parse(entry.start_date)) / 86400000;
+    switch (entry.recurrence) {
+        case "weekly": return elapsed % 7 === 0;
+        case "monthly": return key.slice(-2) === entry.start_date.slice(-2);
+        case "yearly": return key.slice(5) === entry.start_date.slice(5);
+        default: return key === entry.start_date;
+    }
+}
+function familyEvents(entries, start, end) {
+    const events = [];
+    for (const day = new Date(start); day <= end; day.setDate(day.getDate() + 1)) {
+        for (const rule of entries) {
+            if (rule.display_mode === "day_accent" || !occursOn(rule, day))
+                continue;
+            const next = new Date(day);
+            next.setDate(next.getDate() + 1);
+            events.push({ id: `family:${rule.id}:${dateKey(day)}`, title: rule.title || "Special date", start: dateKey(day),
+                end: dateKey(next), all_day: true, calendarEntity: "calendar.aurora_family", person: "Aurora Family",
+                color: rule.color || "#a9634b", appearanceIcon: rule.icon });
+        }
+    }
+    return events;
+}
+function familyMedia(profile, day) {
+    return [...(profile?.badges ?? []), ...(profile?.recurring_dates ?? [])].flatMap((rule) => {
+        const source = safeMediaSource(rule.photo?.source);
+        if (!source || !occursOn(rule, day))
+            return [];
+        const fill = rule.photo_mode === "fill";
+        const media = fill || rule.photo_mode === "watermark"
+            ? { type: "background", source, render_mode: fill ? "fill" : "watermark", opacity: rule.photo_opacity,
+                scale: rule.photo_scale, position: rule.photo_position, object_fit: rule.photo_fit,
+                focal_x: fill ? rule.photo?.position_x ?? 50 : undefined, focal_y: fill ? rule.photo?.position_y ?? 50 : undefined }
+            : { type: "badge", source, shape: rule.shape, position: rule.position, size: rule.size, opacity: rule.photo_opacity };
+        return [{ match: {}, priority: rule.priority, media }];
+    });
+}
+function hasManagedDayMedia(profile, day) {
+    return [...(profile?.badges ?? []), ...(profile?.recurring_dates ?? [])]
+        .some((rule) => occursOn(rule, day));
+}
+
 /**
  * @license
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const r$1=o=>void 0===o.strings,m={},p=(o,t=m)=>o._$AH=t;
+ */const {I:t}=j,i$2=o=>o,n$3=o=>null===o||"object"!=typeof o&&"function"!=typeof o,r$1=o=>void 0===o.strings,s$2=()=>document.createComment(""),v=(o,n,e)=>{const l=o._$AA.parentNode,d=void 0===n?o._$AB:n._$AA;if(void 0===e){const i=l.insertBefore(s$2(),d),n=l.insertBefore(s$2(),d);e=new t(i,n,o,o.options);}else {const t=e._$AB.nextSibling,n=e._$AM,c=n!==o;if(c){let t;e._$AQ?.(o),e._$AM=o,void 0!==e._$AP&&(t=o._$AU)!==n._$AU&&e._$AP(t);}if(t!==d||c){let o=e._$AA;for(;o!==t;){const t=i$2(o).nextSibling;i$2(l).insertBefore(o,d),o=t;}}}return e},u$1=(o,t,i=o)=>(o._$AI(t,i),o),m$1={},p=(o,t=m$1)=>o._$AH=t,M=o=>o._$AH,h$2=o=>{o._$AR(),o._$AA.remove();};
 
 /**
  * @license
  * Copyright 2021 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const i=e(class extends i$2{constructor(){super(...arguments),this.key=A;}render(r,t){return this.key=r,t}update(r,[t,e]){return t!==this.key&&(p(r),this.key=t),e}});
+ */const i$1=e(class extends i$4{constructor(){super(...arguments),this.key=A;}render(r,t){return this.key=r,t}update(r,[t,e]){return t!==this.key&&(p(r),this.key=t),e}});
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const s=(i,t)=>{const e=i._$AN;if(void 0===e)return  false;for(const i of e)i._$AO?.(t,false),s(i,t);return  true},o$1=i=>{let t,e;do{if(void 0===(t=i._$AM))break;e=t._$AN,e.delete(i),i=t;}while(0===e?.size)},r=i=>{for(let t;t=i._$AM;i=t){let e=t._$AN;if(void 0===e)t._$AN=e=new Set;else if(e.has(i))break;e.add(i),c(t);}};function h(i){ void 0!==this._$AN?(o$1(this),this._$AM=i,r(this)):this._$AM=i;}function n$1(i,t=false,e=0){const r=this._$AH,h=this._$AN;if(void 0!==h&&0!==h.size)if(t)if(Array.isArray(r))for(let i=e;i<r.length;i++)s(r[i],false),o$1(r[i]);else null!=r&&(s(r,false),o$1(r));else s(this,i);}const c=i=>{i.type==t.CHILD&&(i._$AP??=n$1,i._$AQ??=h);};class f extends i$2{constructor(){super(...arguments),this._$AN=void 0;}_$AT(i,t,e){super._$AT(i,t,e),r(this),this.isConnected=i._$AU;}_$AO(i,t=true){i!==this.isConnected&&(this.isConnected=i,i?this.reconnected?.():this.disconnected?.()),t&&(s(this,i),o$1(this));}setValue(t){if(r$1(this._$Ct))this._$Ct._$AI(t,this);else {const i=[...this._$Ct._$AH];i[this._$Ci]=t,this._$Ct._$AI(i,this,0);}}disconnected(){}reconnected(){}}
+ */const s$1=(i,t)=>{const e=i._$AN;if(void 0===e)return  false;for(const i of e)i._$AO?.(t,false),s$1(i,t);return  true},o$1=i=>{let t,e;do{if(void 0===(t=i._$AM))break;e=t._$AN,e.delete(i),i=t;}while(0===e?.size)},r=i=>{for(let t;t=i._$AM;i=t){let e=t._$AN;if(void 0===e)t._$AN=e=new Set;else if(e.has(i))break;e.add(i),c$2(t);}};function h$1(i){ void 0!==this._$AN?(o$1(this),this._$AM=i,r(this)):this._$AM=i;}function n$2(i,t=false,e=0){const r=this._$AH,h=this._$AN;if(void 0!==h&&0!==h.size)if(t)if(Array.isArray(r))for(let i=e;i<r.length;i++)s$1(r[i],false),o$1(r[i]);else null!=r&&(s$1(r,false),o$1(r));else s$1(this,i);}const c$2=i=>{i.type==t$1.CHILD&&(i._$AP??=n$2,i._$AQ??=h$1);};class f extends i$4{constructor(){super(...arguments),this._$AN=void 0;}_$AT(i,t,e){super._$AT(i,t,e),r(this),this.isConnected=i._$AU;}_$AO(i,t=true){i!==this.isConnected&&(this.isConnected=i,i?this.reconnected?.():this.disconnected?.()),t&&(s$1(this,i),o$1(this));}setValue(t){if(r$1(this._$Ct))this._$Ct._$AI(t,this);else {const i=[...this._$Ct._$AH];i[this._$Ci]=t,this._$Ct._$AI(i,this,0);}}disconnected(){}reconnected(){}}
 
-const o=new WeakMap,n=e(class extends f{render(i){return A}update(i,[s]){const e=s!==this.G;return e&&void 0!==this.G&&this.rt(void 0),(e||this.lt!==this.ct)&&(this.G=s,this.ht=i.options?.host,this.rt(this.ct=i.element)),A}rt(t){if(this.isConnected||(t=void 0),"function"==typeof this.G){const i=this.ht??globalThis;let s=o.get(i);void 0===s&&(s=new WeakMap,o.set(i,s)),void 0!==s.get(this.G)&&this.G.call(this.ht,void 0),s.set(this.G,t),void 0!==t&&this.G.call(this.ht,t);}else this.G.value=t;}get lt(){return "function"==typeof this.G?o.get(this.ht??globalThis)?.get(this.G):this.G?.value}disconnected(){this.lt===this.ct&&this.rt(void 0);}reconnected(){this.rt(this.ct);}});
+const o=new WeakMap,n$1=e(class extends f{render(i){return A}update(i,[s]){const e=s!==this.G;return e&&void 0!==this.G&&this.rt(void 0),(e||this.lt!==this.ct)&&(this.G=s,this.ht=i.options?.host,this.rt(this.ct=i.element)),A}rt(t){if(this.isConnected||(t=void 0),"function"==typeof this.G){const i=this.ht??globalThis;let s=o.get(i);void 0===s&&(s=new WeakMap,o.set(i,s)),void 0!==s.get(this.G)&&this.G.call(this.ht,void 0),s.set(this.G,t),void 0!==t&&this.G.call(this.ht,t);}else this.G.value=t;}get lt(){return "function"==typeof this.G?o.get(this.ht??globalThis)?.get(this.G):this.G?.value}disconnected(){this.lt===this.ct&&this.rt(void 0);}reconnected(){this.rt(this.ct);}});
+
+/**
+ * @license
+ * Copyright 2021 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+class s{constructor(t){this.G=t;}disconnect(){this.G=void 0;}reconnect(t){this.G=t;}deref(){return this.G}}class i{constructor(){this.Y=void 0,this.Z=void 0;}get(){return this.Y}pause(){this.Y??=new Promise(t=>this.Z=t);}resume(){this.Z?.(),this.Y=this.Z=void 0;}}
+
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const n=t=>!n$3(t)&&"function"==typeof t.then,h=1073741823;let c$1 = class c extends f{constructor(){super(...arguments),this._$Cwt=h,this._$Cbt=[],this._$CK=new s(this),this._$CX=new i;}render(...s){return s.find(t=>!n(t))??E}update(s,i){const e=this._$Cbt;let r=e.length;this._$Cbt=i;const o=this._$CK,c=this._$CX;this.isConnected||this.disconnected();for(let t=0;t<i.length&&!(t>this._$Cwt);t++){const s=i[t];if(!n(s))return this._$Cwt=t,s;t<r&&s===e[t]||(this._$Cwt=h,r=0,Promise.resolve(s).then(async t=>{for(;c.get();)await c.get();const i=o.deref();if(void 0!==i){const e=i._$Cbt.indexOf(s);e>-1&&e<i._$Cwt&&(i._$Cwt=e,i.setValue(t));}}));}return E}disconnected(){this._$CK.disconnect(),this._$CX.pause();}reconnected(){this._$CK.reconnect(this),this._$CX.resume();}};const m=e(c$1);
 
 function markCachedImage(element) {
     if (element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0) {
         element.parentElement?.setAttribute("data-loaded", "");
     }
 }
-function renderDayBackground(media) {
+function renderDayBackground(media, hass) {
+    if (!media)
+        return A;
+    const url = resolveFamilyMedia(hass, media.source);
+    return typeof url === "string" ? renderBackground({ ...media, source: url })
+        : url ? m(url.then((source) => source ? renderBackground({ ...media, source }) : A), A) : A;
+}
+function renderBackground(media) {
     if (!media)
         return A;
     const watermark = media.render_mode === "watermark";
     const x = media.position.includes("left") ? 0 : media.position.includes("right") ? 100 : 50;
     const y = media.position.includes("top") ? 0 : media.position.includes("bottom") ? 100 : 50;
-    return i(`${media.render_mode}:${media.source}`, b `
+    return i$1(`${media.render_mode}:${media.source}`, b `
     <div class="day-media-background" aria-hidden="true"
       data-mode=${media.render_mode} style=${o$2({ mixBlendMode: media.blend_mode, opacity: media.opacity })}>
       ${watermark ? b `<img class="day-media-watermark" alt="" src=${media.source} style=${o$2({
@@ -1943,20 +2382,26 @@ function renderDayBackground(media) {
         objectFit: media.object_fit,
     })}
         @error=${(event) => { event.currentTarget.hidden = true; }}
-      >` : b `<span class="day-media-fill" style=${o$2({
+      >` : media.focal_x !== undefined || media.focal_y !== undefined ? b `
+        <img class="day-media-full-image" alt="" src=${media.source} style=${o$2({
+        objectFit: media.object_fit,
+        objectPosition: `${media.focal_x ?? x}% ${media.focal_y ?? y}%`,
+    })}
+          @error=${(event) => { event.currentTarget.hidden = true; }}>
+      ` : b `<span class="day-media-fill" style=${o$2({
         "--day-media-image": `url(${JSON.stringify(media.source)})`,
         backgroundPosition: media.position,
         backgroundSize: media.size,
         backgroundRepeat: media.repeat,
     })}></span><img hidden alt="" src=${media.source}
     @load=${(event) => event.currentTarget.parentElement?.setAttribute("data-loaded", "")}
-    ${n(markCachedImage)}
+    ${n$1(markCachedImage)}
   >`}
     </div>`);
 }
-function renderDayBadges(badges, edge, gap) {
-    const group = (side) => badges.filter((badge) => badge.position === `${edge}_${side}`)
-        .map((badge) => i(badge.source, b `<img class="day-media-badge" alt="" src=${badge.source}
+function renderDayBadges(badges, edge, gap, hass) {
+    const image = (badge, source) => i$1(source, b `<img class="day-media-badge" alt="" src=${source}
+      data-side=${badge.position.endsWith("_right") ? "right" : "left"}
       @error=${(event) => { event.currentTarget.hidden = true; }}
       style=${o$2({
         "--day-media-badge-size": `${badge.size}px`,
@@ -1970,16 +2415,23 @@ function renderDayBadges(badges, edge, gap) {
         marginTop: `${Math.max(0, badge.offset_y)}px`,
         marginBottom: `${Math.max(0, -badge.offset_y)}px`,
     })}
-    >`));
-    const left = group("left");
-    const right = group("right");
-    if (!left.length && !right.length)
-        return A;
-    return b `<div class="day-media-badges ${edge}" aria-hidden="true" style=${o$2({ gap: `${gap}px` })}>
-    ${left}${left.length && right.length ? b `<span></span>` : A}${right.length && !left.length ? b `<span></span>` : A}${right}
-  </div>`;
+    >`);
+    const entries = badges.filter((badge) => badge.position.startsWith(`${edge}_`))
+        .sort((a, b) => a.position.localeCompare(b.position))
+        .flatMap((badge) => {
+        const url = resolveFamilyMedia(hass, badge.source);
+        return url ? [{ badge, url }] : [];
+    });
+    const group = (urls) => {
+        const images = urls.flatMap((url, index) => url ? [image(entries[index].badge, url)] : []);
+        return images.length ? b `<div class="day-media-badges ${edge}" aria-hidden="true"
+      style=${o$2({ gap: `${gap}px` })}>${images}</div>` : A;
+    };
+    const urls = entries.map((entry) => entry.url);
+    return urls.every((url) => typeof url === "string") ? group(urls)
+        : m(Promise.all(urls).then(group), A);
 }
-const dayMediaCss = i$6 `
+const dayMediaCss = i$8 `
   .cell.has-day-media { isolation: isolate; }
   .cell.has-day-media::before { z-index: 1; }
   .cell.has-day-media > .events-wrap { z-index: 2; }
@@ -1996,6 +2448,8 @@ const dayMediaCss = i$6 `
     position: absolute;
     inset: 0;
   }
+  .day-media-full-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .day-media-full-image[hidden] { display: none; }
   .day-media-watermark {
     position: absolute;
     width: clamp(min(12px, 100%), var(--day-media-scale), 100%);
@@ -2003,12 +2457,12 @@ const dayMediaCss = i$6 `
   }
   .day-media-watermark[hidden] { display: none; }
   .day-media-background[data-loaded] .day-media-fill { background-image: var(--day-media-image); }
-  .day-meta.has-top-badges:not(.has-weather) {
+  .day-meta:has(.day-media-badge:not([hidden])):not(.has-weather) {
     display: flex;
     align-items: center;
     column-gap: 2px;
   }
-  .day-meta.has-top-badges .day-num { flex: none; }
+  .day-meta:has(.day-media-badge:not([hidden])) .day-num { flex: none; }
   .day-media-badges {
     display: flex;
     align-items: center;
@@ -2019,7 +2473,10 @@ const dayMediaCss = i$6 `
   }
   .day-meta.has-weather .day-media-badges { margin-top: 4px; }
   .day-media-badges.bottom { flex: none; margin-top: 2px; }
-  .day-media-badges > span { flex: 1; }
+  .day-media-badges:not(:has(.day-media-badge:not([hidden]))) { display: none; }
+  .day-media-badge:nth-child(1 of [data-side="right"]:not([hidden])) {
+    margin-inline-start: auto;
+  }
   .day-media-badge {
     display: block;
     width: var(--day-media-badge-size);
@@ -2106,7 +2563,7 @@ function dayCellStyle(appearance, eventColor) {
         opacity: appearance.opacity,
     };
 }
-const eventAppearanceCss = i$6 `
+const eventAppearanceCss = i$8 `
   .aurora-event-chip {
     opacity: var(--aurora-rule-opacity, 1);
   }
@@ -2180,7 +2637,7 @@ function fmtTimeRange$1(event, format, locale) {
     const enD = en.toLocaleDateString(locale, dateOpts);
     return `${sD} ${startT} - ${enD} ${endT}`;
 }
-let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
+let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
     constructor() {
         super();
         this.events = [];
@@ -2191,10 +2648,31 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
         this.locale = "en";
         this.persons = [];
         this.dayClickable = false;
+        this.wallDisplay = false;
         this._autoScrollKey = "";
         this._eventAppearance = new Map();
         this._dayMedia = normalizeDayMedia({});
+        this._scheduleWallLayout = () => {
+            if (this._wallFrame !== undefined || !this.isConnected || !this.wallDisplay)
+                return;
+            // Let the shared title fitter apply its width-dependent font sizes first.
+            this._wallFrame = requestAnimationFrame(() => {
+                this._wallFrame = requestAnimationFrame(() => {
+                    this._wallFrame = undefined;
+                    this._fitWallRows();
+                });
+            });
+        };
         new EventTitleFit(this, ".cells", ".cell:first-child");
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        if (this.hasUpdated && this.wallDisplay)
+            this.requestUpdate();
+    }
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this._stopWallLayout();
     }
     willUpdate(changed) {
         if (changed.has("config"))
@@ -2202,8 +2680,65 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
     }
     updated() {
         this._applyAppearanceVars();
+        if (this.wallDisplay) {
+            if (!this._wallObserver && typeof ResizeObserver !== "undefined") {
+                this._wallObserver = new ResizeObserver(this._scheduleWallLayout);
+                const grid = this.shadowRoot?.querySelector(".cells");
+                if (grid)
+                    this._wallObserver.observe(grid);
+            }
+            this._scheduleWallLayout();
+            return;
+        }
+        if (this._wallObserver || this._wallFrame !== undefined) {
+            this._stopWallLayout();
+        }
+        this.shadowRoot?.querySelector(".cells")?.style.removeProperty("grid-template-rows");
         this._syncScrollFades();
         this._autoScrollCurrentDayEvents();
+    }
+    _stopWallLayout() {
+        this._wallObserver?.disconnect();
+        this._wallObserver = undefined;
+        if (this._wallFrame !== undefined)
+            cancelAnimationFrame(this._wallFrame);
+        this._wallFrame = undefined;
+    }
+    _fitWallRows() {
+        const grid = this.shadowRoot?.querySelector(".cells");
+        if (!grid || !grid.clientHeight)
+            return;
+        const available = grid.clientHeight;
+        const cells = Array.from(grid.querySelectorAll(".cell")).map((cell) => {
+            const scroller = cell.querySelector(".events-scroll");
+            const chips = Array.from(scroller.querySelectorAll(".aurora-event-chip"));
+            const rect = scroller.getBoundingClientRect();
+            const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - rect.top);
+            const outside = cell.getBoundingClientRect().height - rect.height;
+            return { cell, scroller, chips, bottoms, outside };
+        });
+        const required = [];
+        for (const [index, { outside, bottoms }] of cells.entries()) {
+            const row = Math.floor(index / 7);
+            required[row] = Math.max(required[row] ?? 0, Math.ceil(outside + (bottoms[bottoms.length - 1] ?? 0) + 4));
+        }
+        const heights = wallRowHeights(available, required);
+        const rows = heights.map((height) => `${height}px`).join(" ");
+        if (grid.style.gridTemplateRows !== rows)
+            grid.style.gridTemplateRows = rows;
+        for (const { cell, scroller, chips } of cells) {
+            const bounds = scroller.getBoundingClientRect();
+            const available = Math.min(bounds.bottom, cell.getBoundingClientRect().bottom) - bounds.top + 0.5;
+            const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - bounds.top);
+            const visible = completeWallItems(bottoms, available, 18);
+            for (const [chipIndex, chip] of chips.entries()) {
+                chip.toggleAttribute("data-wall-omitted", chipIndex >= visible);
+            }
+            const overflow = cell.querySelector(".wall-overflow");
+            const hiddenCount = chips.length - visible;
+            overflow.hidden = hiddenCount <= 0;
+            overflow.textContent = hiddenCount > 0 ? `+ ${hiddenCount} more` : "";
+        }
     }
     _applyAppearanceVars() {
         if (!this.config)
@@ -2222,7 +2757,7 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
             return formatWeekday(this.locale, date, "short");
         });
         return b `
-      <div class="month-grid ${this.config.show_calendar_grid_lines ? "" : "no-grid"} ${this.config.wrap_event_titles ? "wrap-titles" : ""}">
+      <div class="month-grid ${this.config.show_calendar_grid_lines ? "" : "no-grid"} ${this.config.wrap_event_titles ? "wrap-titles" : ""} ${this.wallDisplay ? "wall-grid" : ""}">
         <div class="col-headers">
           ${dayHeaders.map((d) => b `<div class="col-header">${d}</div>`)}
         </div>
@@ -2234,27 +2769,36 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
                     day.getFullYear() === this.currentYear);
             const isPast = day < today && !isToday;
             const events = this._eventsOn(day);
-            const media = resolveDayMedia(this._dayMedia, day, events, days[0], days[days.length - 1], now);
-            const topBadges = renderDayBadges(media.badges, "top", this._dayMedia.badgeGap);
+            const media = resolveDayMedia(this._dayMedia, day, events, days[0], days[days.length - 1], now, hasManagedDayMedia(this.family, day));
+            const supplemental = familyMedia(this.family, day);
+            if (supplemental.length) {
+                const managed = resolveDayMedia(normalizeDayMedia({ ...this.config, day_media: supplemental }), day, events, day, day, now);
+                media.badges = [...managed.badges, ...media.badges].slice(0, this._dayMedia.maxBadges);
+                media.background = managed.background ?? media.background;
+            }
             const dayStyle = resolveDayStyle(this.config.day_styles, day, events, now);
+            const accent = this.family?.recurring_dates?.find((item) => item.display_mode === "day_accent" && occursOn(item, day));
+            const tintStyle = accent?.color && /^#[0-9a-f]{6}$/i.test(accent.color)
+                ? { background_color: accent.color, background_opacity: 0.18, ...dayStyle } : dayStyle;
+            const topBadges = renderDayBadges(media.badges, "top", this._dayMedia.badgeGap, this.hass);
             const first = events[0];
             const tint = first ? this._eventAppearance.get(first)?.background_color ?? first.color : undefined;
             const grouped = this._groupEvents(events, day);
-            const focusEventId = isToday ? this._focusEventId(events, day) : "";
+            const focusEventId = isToday && !this.wallDisplay ? this._focusEventId(events, day) : "";
             const weather = this.weatherByDate[dateKey(day)];
             const temps = weather ? weatherTempParts(weather) : null;
             const shouldDimOtherMonth = this.dimOtherMonths && !isCurrent;
             return b `
               <div
-                style=${o$2(dayCellStyle(dayStyle, tint))}
+                style=${o$2(dayCellStyle(tintStyle, tint))}
                 class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""} ${media.background ? "has-day-media" : ""}"
               >
-                ${renderDayBackground(media.background)}
-                <div class="day-meta ${media.badges.some((badge) => badge.position.startsWith("top")) ? "has-top-badges" : ""} ${weather ? "has-weather" : ""}">
+                ${renderDayBackground(media.background, this.hass)}
+                <div class="day-meta ${weather ? "has-weather" : ""}">
                   ${this.dayClickable
                 ? b `<button
                         class="day-num clickable ${isToday ? "circle" : ""}"
-                        aria-label=${t$1(this.locale, "tapDayAria")}
+                        aria-label=${t$2(this.locale, "tapDayAria")}
                         @click=${() => this._selectDay(day)}
                       >${day.getDate()}</button>`
                 : b `<div class="day-num ${isToday ? "circle" : ""}">
@@ -2264,17 +2808,19 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
                     <button
                       class="weather-pill"
                       title="${weather.condition}"
-                      aria-label=${t$1(this.locale, "openWeatherForecast")}
+                      aria-label=${t$2(this.locale, "openWeatherForecast")}
                       @click=${this._openWeatherMoreInfo}
                     >
                       <span class="weather-temps">
-                        <span>${t$1(this.locale, "hi")}: ${temps?.high || "--"}</span>
-                        <span>${t$1(this.locale, "lo")}: ${temps?.low || "--"}</span>
+                        <span>${t$2(this.locale, "hi")}: ${temps?.high || "--"}</span>
+                        <span>${t$2(this.locale, "lo")}: ${temps?.low || "--"}</span>
                       </span>
                       <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
                     </button>
                   ` : ""}
                   ${topBadges}
+                  ${accent?.icon && /^mdi:[a-z0-9-]+$/.test(accent.icon)
+                ? b `<ha-icon .icon=${accent.icon} title=${accent.title ?? "Special date"}></ha-icon>` : A}
                 </div>
                 <div class="events-wrap">
                   <div
@@ -2291,8 +2837,9 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
                   ${grouped.expiredTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   ${grouped.activeTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   </div>
+                  ${this.wallDisplay ? b `<div class="wall-overflow" hidden></div>` : ""}
                 </div>
-                ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap)}
+                ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap, this.hass)}
               </div>
             `;
         })}
@@ -2528,7 +3075,7 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$3 {
         this.dispatchEvent(moreInfoEvent);
     }
 };
-AuroraCalendarMonth.styles = i$6 `
+AuroraCalendarMonth.styles = i$8 `
     ${eventAppearanceCss}
     ${dayMediaCss}
     :host {
@@ -2605,6 +3152,29 @@ AuroraCalendarMonth.styles = i$6 `
       --fade-top-offset: 0px;
       --fade-top-size: 12px;
       --fade-bottom-size: 22px;
+    }
+
+    .wall-grid .cell { min-height: 0; padding-block: 4px; }
+    .wall-grid .day-meta { min-height: 38px; margin-bottom: 2px; }
+    .wall-grid .all-day-label { display: none; }
+    .wall-grid .events-scroll {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      overflow: clip;
+      padding-bottom: 0;
+      mask-image: none !important;
+    }
+    .wall-grid .all-day-stack { position: relative; top: auto; transform: none; }
+    .wall-grid [data-wall-omitted] { visibility: hidden; }
+    .wall-overflow {
+      position: absolute;
+      inset: auto 0 0;
+      height: 18px;
+      line-height: 18px;
+      font-size: 12px;
+      color: var(--secondary-text-color);
+      pointer-events: none;
     }
 
     .events-scroll.can-scroll-down {
@@ -2917,46 +3487,55 @@ AuroraCalendarMonth.styles = i$6 `
 
   `;
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "events", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "start", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "end", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "currentMonth", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "currentYear", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "config", void 0);
 __decorate([
-    n$3({ type: Boolean })
+    n$5({ type: Boolean })
 ], AuroraCalendarMonth.prototype, "dimOtherMonths", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "weekStart", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "weatherByDate", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "weatherEntity", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "locale", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarMonth.prototype, "persons", void 0);
 __decorate([
-    n$3({ type: Boolean })
+    n$5({ type: Boolean })
 ], AuroraCalendarMonth.prototype, "dayClickable", void 0);
+__decorate([
+    n$5({ type: Boolean })
+], AuroraCalendarMonth.prototype, "wallDisplay", void 0);
+__decorate([
+    n$5({ attribute: false })
+], AuroraCalendarMonth.prototype, "family", void 0);
+__decorate([
+    n$5({ attribute: false })
+], AuroraCalendarMonth.prototype, "hass", void 0);
 AuroraCalendarMonth = __decorate([
-    t$2("aurora-calendar-month")
+    t$3("aurora-calendar-month")
 ], AuroraCalendarMonth);
 
 function sameDay$1(a, b) {
@@ -2997,7 +3576,7 @@ function fmtTimeRange(event, format, locale) {
     const enD = en.toLocaleDateString(locale, dateOpts);
     return `${sD} ${startT} - ${enD} ${endT}`;
 }
-let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$3 {
+let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$5 {
     constructor() {
         super();
         this.events = [];
@@ -3044,7 +3623,7 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$3 {
                   ${this.dayClickable
                 ? b `<button
                         class="date-num clickable ${isToday ? "circle" : ""}"
-                        aria-label=${t$1(this.locale, "tapDayAria")}
+                        aria-label=${t$2(this.locale, "tapDayAria")}
                         @click=${() => this._selectDay(day)}
                       >${day.getDate()}</button>`
                 : b `<span class="date-num ${isToday ? "circle" : ""}">${day.getDate()}</span>`}
@@ -3057,12 +3636,12 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$3 {
                   <button
                     class="weather-pill"
                     title="${weather.condition}"
-                    aria-label=${t$1(this.locale, "openWeatherForecast")}
+                    aria-label=${t$2(this.locale, "openWeatherForecast")}
                     @click=${this._openWeatherMoreInfo}
                   >
                     <span class="weather-temps">
-                      <span>${t$1(this.locale, "hi")}: ${temps?.high || "--"}</span>
-                      <span>${t$1(this.locale, "lo")}: ${temps?.low || "--"}</span>
+                      <span>${t$2(this.locale, "hi")}: ${temps?.high || "--"}</span>
+                      <span>${t$2(this.locale, "lo")}: ${temps?.low || "--"}</span>
                     </span>
                     <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
                   </button>
@@ -3090,11 +3669,11 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$3 {
         <button
           class="empty-action"
           type="button"
-          title=${t$1(this.locale, "nextWeek")}
-          aria-label=${t$1(this.locale, "nextWeek")}
+          title=${t$2(this.locale, "nextWeek")}
+          aria-label=${t$2(this.locale, "nextWeek")}
           @click=${this._handleEmptyClick}
         >
-          <span class="empty-title">${t$1(this.locale, "nextWeek")}</span>
+          <span class="empty-title">${t$2(this.locale, "nextWeek")}</span>
           <span class="empty-date">${nextWeekLabel}</span>
         </button>
       </div>
@@ -3333,7 +3912,7 @@ let AuroraCalendarWeekBox = class AuroraCalendarWeekBox extends i$3 {
         this.dispatchEvent(moreInfoEvent);
     }
 };
-AuroraCalendarWeekBox.styles = i$6 `
+AuroraCalendarWeekBox.styles = i$8 `
     ${eventAppearanceCss}
     :host {
       display: block;
@@ -3744,31 +4323,31 @@ AuroraCalendarWeekBox.styles = i$6 `
     }
   `;
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "events", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "days", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "config", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "weatherByDate", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "weatherEntity", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "locale", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarWeekBox.prototype, "persons", void 0);
 __decorate([
-    n$3({ type: Boolean })
+    n$5({ type: Boolean })
 ], AuroraCalendarWeekBox.prototype, "dayClickable", void 0);
 AuroraCalendarWeekBox = __decorate([
-    t$2("aurora-calendar-week-box")
+    t$3("aurora-calendar-week-box")
 ], AuroraCalendarWeekBox);
 
 const HOUR_H = 64; // px per hour
@@ -3797,7 +4376,7 @@ function fmtHour(h, format) {
         return "12pm";
     return hour > 12 ? `${hour - 12}pm` : `${hour}am`;
 }
-let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i$3 {
+let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i$5 {
     constructor() {
         super();
         this.events = [];
@@ -3979,7 +4558,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i$3 {
                     <button
                       class="weather-pill"
                       title="${weather.condition}"
-                      aria-label=${t$1(this.locale, "openWeatherForecast")}
+                      aria-label=${t$2(this.locale, "openWeatherForecast")}
                       @click=${this._openWeatherMoreInfo}
                     >
                       <img src=${weatherSvgUrl(weather.condition, this.config.weather_icon_style)} alt="${weather.condition}" />
@@ -3995,7 +4574,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i$3 {
         <!-- ── All-day strip ── -->
         ${hasAllDay ? b `
           <div class="tg-allday">
-            <div class="tg-gutter tg-allday-lbl">${t$1(this.locale, "allDay")}</div>
+            <div class="tg-gutter tg-allday-lbl">${t$2(this.locale, "allDay")}</div>
             <div class="tg-allday-cols">
               ${this.days.map((day) => b `
                 <div class="tg-allday-col">
@@ -4412,7 +4991,7 @@ let AuroraCalendarTimeGrid = class AuroraCalendarTimeGrid extends i$3 {
     }
 };
 // ── styles ───────────────────────────────────────────────────────────
-AuroraCalendarTimeGrid.styles = i$6 `
+AuroraCalendarTimeGrid.styles = i$8 `
     ${eventAppearanceCss}
     :host {
       --tg-scrollbar-gutter: 0px;
@@ -4933,31 +5512,31 @@ AuroraCalendarTimeGrid.styles = i$6 `
     }
   `;
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "events", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "days", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "config", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "viewMode", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "weatherByDate", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "weatherEntity", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "locale", void 0);
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarTimeGrid.prototype, "persons", void 0);
 __decorate([
-    n$3({ type: Boolean })
+    n$5({ type: Boolean })
 ], AuroraCalendarTimeGrid.prototype, "autoScrollToNow", void 0);
 __decorate([
     r$2()
@@ -4966,8 +5545,1166 @@ __decorate([
     r$2()
 ], AuroraCalendarTimeGrid.prototype, "_pendingMove", void 0);
 AuroraCalendarTimeGrid = __decorate([
-    t$2("aurora-calendar-time-grid")
+    t$3("aurora-calendar-time-grid")
 ], AuroraCalendarTimeGrid);
+
+let AuroraFamilyHeroCard = class AuroraFamilyHeroCard extends i$5 {
+    constructor() {
+        super();
+        this.config = normalizeHeroConfig({});
+        this.periodLabel = "";
+        this.events = [];
+        this.request = 0;
+        this.rangeKey = "";
+        this.calendarStates = [];
+        this.imageRequest = 0;
+        this.managedOverrides = normalizeHeroConfig({});
+        this.shownMonth = "";
+        this.baseConfig = {};
+        this.slide = 0;
+        this.albumKey = "";
+        new FamilySubscription(this, () => this.profileName, ({ profile }) => {
+            this.family = profile;
+            this.applyConfig();
+        });
+    }
+    static getStubConfig() { return { type: "custom:aurora-family-hero-card" }; }
+    getCardSize() { return 5; }
+    setConfig(config) {
+        this.baseConfig = config && typeof config === "object" ? config : {};
+        const name = this.baseConfig.family_profile;
+        if (name !== this.profileName)
+            this.family = undefined;
+        this.profileName = typeof name === "string" ? name : undefined;
+        this.applyConfig();
+    }
+    applyConfig() {
+        this.config = normalizeHeroConfig(this.baseConfig);
+        this.managedOverrides = normalizeHeroConfig({
+            overrides: (this.family?.hero?.overrides ?? []).map((rule) => ({ ...rule, image: rule.photo?.source,
+                image_position: `${rule.photo?.position_x ?? 50}% ${rule.photo?.position_y ?? 50}%` })),
+        });
+        this.period = undefined;
+        this.rangeKey = "";
+        this.events = [];
+        this.request++;
+        this.imageRequest++;
+        this.selectionKey = undefined;
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        this.refresh();
+    }
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        clearTimeout(this.boundary);
+        clearTimeout(this.slideTimer);
+        this.albumKey = "";
+        this.period = undefined;
+        this.rangeKey = "";
+        this.request++;
+        this.imageRequest++;
+        this.selectionKey = undefined;
+    }
+    updated(changed) {
+        if (changed.has("hass") || changed.has("config"))
+            this.refresh();
+    }
+    refresh() {
+        if (!this.isConnected)
+            return;
+        const now = new Date();
+        const zone = this.hass?.config?.time_zone;
+        if (!this.period || this.zone !== zone || now >= this.period.nextDay || now < this.period.today) {
+            this.zone = zone;
+            this.period = heroPeriod(now, this.config.weekStart, zone);
+            clearTimeout(this.boundary);
+            this.boundary = setTimeout(() => this.refresh(), this.period.nextDay.getTime() - now.getTime() + 50);
+        }
+        const actual = displayedMonth(undefined, now, zone);
+        const { year, month } = this.family ? displayedMonth(this.family.display, now, zone) : actual;
+        const monthKey = `${year}-${month}`;
+        if (this.family && this.shownMonth !== monthKey) {
+            this.shownMonth = monthKey;
+            this.shown = this.previous = undefined;
+            this.selectionKey = undefined;
+            this.imageRequest++;
+        }
+        const monthStart = new Date(year, month - 1, 1);
+        const monthEnd = new Date(year, month, 1);
+        const preview = year !== actual.year || month !== actual.month ? { start: monthStart, end: monthEnd } : undefined;
+        const monthLabelDate = new Date(Date.UTC(year, month - 1, 1, 12));
+        if (this.config.periodOverlay.enabled) {
+            this.periodLabel = formatHeroPeriod(this.config.periodOverlay, this.family ? monthLabelDate : now, this.hass?.locale?.language, this.family ? "UTC" : zone);
+        }
+        const hass = this.hass;
+        const managedSources = this.family?.calendar?.sources;
+        const entities = managedSources ? managedSources.filter((item) => item.enabled !== false && item.entity).map((item) => item.entity) : this.config.entities;
+        const { start, end } = preview ?? this.period;
+        if (hass && entities.length && ((!preview && this.config.overrides.length) || this.managedOverrides.overrides.length)) {
+            const states = entities.map((entity) => hass.states[entity]);
+            const key = JSON.stringify([start.getTime(), end.getTime(), entities]);
+            if (key !== this.rangeKey || states.some((state, index) => state !== this.calendarStates[index])) {
+                if (key !== this.rangeKey)
+                    this.events = [];
+                this.rangeKey = key;
+                this.calendarStates = states;
+                const request = ++this.request;
+                const calendars = entities.map((entity_id) => ({ entity_id, person: entity_id, color: "", avatar: "" }));
+                void fetchEventsForRange(hass, calendars, start, end, true).then((events) => {
+                    if (request !== this.request || !this.isConnected)
+                        return;
+                    this.events = events;
+                    this.refresh();
+                });
+            }
+        }
+        const familyHero = this.family?.hero;
+        const album = familyHero?.months?.[String(month)] ?? [];
+        const interval = Math.min(3600, Math.max(15, Number(familyHero?.slideshow_interval_seconds) || 60));
+        const sliding = familyHero?.slideshow_enabled !== false && album.length > 1;
+        const key = JSON.stringify([monthKey, album, interval, sliding]);
+        if (key !== this.albumKey) {
+            this.albumKey = key;
+            this.slide = 0;
+            clearTimeout(this.slideTimer);
+            this.slideTimer = undefined;
+        }
+        if (sliding && this.slideTimer === undefined) {
+            this.slideTimer = setTimeout(() => {
+                this.slideTimer = undefined;
+                this.slide = (this.slide + 1) % album.length;
+                this.refresh();
+            }, interval * 1000);
+        }
+        const photo = album[this.slide];
+        const last = new Date(monthEnd);
+        last.setDate(0);
+        const recurring = familyEvents(this.family?.recurring_dates ?? [], monthStart, last);
+        const managed = selectHero(this.managedOverrides, this.period, [...this.events, ...recurring], now, preview);
+        const monthPhoto = photo ? { image: photo.source, position: `${photo.position_x ?? 50}% ${photo.position_y ?? 50}%`,
+            diagnostic: `Month photo ${this.slide + 1}/${album.length}`, caption: photo.label ?? "This Month" } : undefined;
+        const fallback = familyHero?.fallback;
+        const managedFallback = fallback ? heroFallback(fallback.source, `${fallback.position_x ?? 50}% ${fallback.position_y ?? 50}%`) : undefined;
+        const fallbackPeriod = preview ? heroPeriod(monthLabelDate, this.config.weekStart, zone) : this.period;
+        const legacy = selectHero(this.config, fallbackPeriod, preview ? [] : this.events, now);
+        const rotation = selectHero({ ...this.config, overrides: [] }, fallbackPeriod, [], now);
+        this.loadSelection([managed, monthPhoto, managedFallback, legacy, rotation,
+            this.config.fallback ? heroFallback(this.config.fallback, this.config.imagePosition) : undefined]);
+    }
+    loadSelection(selections) {
+        const key = JSON.stringify(selections);
+        if (key === this.selectionKey)
+            return;
+        this.selectionKey = key;
+        const request = ++this.imageRequest;
+        const candidates = selections.filter((candidate) => Boolean(candidate));
+        const attempted = new Set();
+        const attempt = () => {
+            const candidate = candidates.find((item) => !attempted.has(item.image));
+            if (!candidate) {
+                this.previous = this.shown = undefined;
+                return;
+            }
+            attempted.add(candidate.image);
+            const failed = () => {
+                if (this.imageRequest !== request || !this.isConnected)
+                    return;
+                attempt();
+            };
+            const preload = (url) => {
+                if (this.imageRequest !== request || !this.isConnected)
+                    return;
+                if (!url) {
+                    failed();
+                    return;
+                }
+                const runtime = { ...candidate, image: url };
+                if (this.shown?.image === url) {
+                    this.shown = runtime;
+                    return;
+                }
+                const probe = new Image();
+                probe.onload = () => {
+                    if (this.imageRequest !== request || !this.isConnected)
+                        return;
+                    this.previous = this.shown;
+                    this.shown = runtime;
+                };
+                probe.onerror = failed;
+                probe.src = url;
+            };
+            const url = resolveFamilyMedia(this.hass, candidate.image);
+            if (typeof url === "string" || url === undefined)
+                preload(url);
+            else
+                void url.then(preload);
+        };
+        attempt();
+    }
+    render() {
+        const image = (selection, className) => b `
+      <img class=${className} alt="" src=${selection.image}
+        style=${o$2({ objectPosition: selection.position })}>
+    `;
+        return b `
+      <ha-card style=${o$2({
+            "--hero-height": this.config.height, "--hero-fit": this.config.imageFit,
+            "--hero-transition": `${this.config.transition}ms`,
+        })}>
+        ${this.previous && this.previous.image !== this.shown?.image ? i$1(`old:${this.previous.image}`, image(this.previous, "previous")) : A}
+        ${this.shown ? i$1(this.shown.image, image(this.shown, "current")) : A}
+        ${this.config.caption && this.shown ? b `<div class="caption">${this.shown.caption}</div>` : A}
+        ${this.config.periodOverlay.enabled && this.periodLabel ? b `
+          <div class="period-overlay" data-position=${this.config.periodOverlay.position} style=${o$2({
+            "--period-size": `${this.config.periodOverlay.fontSize}px`,
+            "--period-weight": this.config.periodOverlay.fontWeight,
+        })}>${this.periodLabel}</div>` : A}
+        ${this.config.debug ? b `<span class="diagnostic">${this.shown?.diagnostic ?? "No hero photo"}</span>` : A}
+      </ha-card>
+    `;
+    }
+};
+AuroraFamilyHeroCard.styles = i$8 `
+    :host { display: block; min-width: 0; max-width: 100%; }
+    ha-card {
+      position: relative;
+      height: var(--hero-height);
+      overflow: hidden;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: none;
+      background: var(--secondary-background-color, #e0e3e7);
+    }
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: var(--hero-fit);
+    }
+    .current { animation: hero-in var(--hero-transition) ease both; }
+    .previous { animation: hero-out var(--hero-transition) ease both; }
+    @keyframes hero-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hero-out { from { opacity: 1; } to { opacity: 0; } }
+    .caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 24px 14px 10px;
+      background: linear-gradient(transparent, rgb(0 0 0 / 55%));
+      color: white;
+      font-size: 14px;
+    }
+    .diagnostic {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgb(0 0 0 / 64%);
+      color: white;
+      font-size: 11px;
+    }
+    .period-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 36px 24px 20px;
+      background: linear-gradient(transparent, rgb(0 0 0 / 58%));
+      color: white;
+      font-size: var(--period-size);
+      font-weight: var(--period-weight);
+      line-height: 1.15;
+      text-shadow: 0 1px 3px rgb(0 0 0 / 58%);
+      pointer-events: none;
+    }
+    .period-overlay[data-position="bottom_center"] { text-align: center; }
+    .period-overlay[data-position="bottom_right"] { text-align: right; }
+    @media (prefers-reduced-motion: reduce) {
+      .current, .previous { animation-duration: 0ms; }
+    }
+  `;
+__decorate([
+    n$5({ attribute: false })
+], AuroraFamilyHeroCard.prototype, "hass", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyHeroCard.prototype, "config", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyHeroCard.prototype, "shown", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyHeroCard.prototype, "previous", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyHeroCard.prototype, "periodLabel", void 0);
+AuroraFamilyHeroCard = __decorate([
+    t$3("aurora-family-hero-card")
+], AuroraFamilyHeroCard);
+
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+const u=(e,s,t)=>{const r=new Map;for(let l=s;l<=t;l++)r.set(e[l],l);return r},c=e(class extends i$4{constructor(e){if(super(e),e.type!==t$1.CHILD)throw Error("repeat() can only be used in text expressions")}dt(e,s,t){let r;void 0===t?t=s:void 0!==s&&(r=s);const l=[],o=[];let i=0;for(const s of e)l[i]=r?r(s,i):i,o[i]=t(s,i),i++;return {values:o,keys:l}}render(e,s,t){return this.dt(e,s,t).values}update(s,[t,r,c]){const d=M(s),{values:p$1,keys:a}=this.dt(t,r,c);if(!Array.isArray(d))return this.ut=a,p$1;const h=this.ut??=[],v$1=[];let m,y,x=0,j=d.length-1,k=0,w=p$1.length-1;for(;x<=j&&k<=w;)if(null===d[x])x++;else if(null===d[j])j--;else if(h[x]===a[k])v$1[k]=u$1(d[x],p$1[k]),x++,k++;else if(h[j]===a[w])v$1[w]=u$1(d[j],p$1[w]),j--,w--;else if(h[x]===a[w])v$1[w]=u$1(d[x],p$1[w]),v(s,v$1[w+1],d[x]),x++,w--;else if(h[j]===a[k])v$1[k]=u$1(d[j],p$1[k]),v(s,d[x],d[j]),j--,k++;else if(void 0===m&&(m=u(a,k,w),y=u(h,x,j)),m.has(h[x]))if(m.has(h[j])){const e=y.get(a[k]),t=void 0!==e?d[e]:null;if(null===t){const e=v(s,d[x]);u$1(e,p$1[k]),v$1[k]=e;}else v$1[k]=u$1(t,p$1[k]),v(s,d[x],t),d[e]=null;k++;}else h$2(d[j]),j--;else h$2(d[x]),x++;for(;k<=w;){const e=v(s,v$1[w+1]);u$1(e,p$1[k]),v$1[k++]=e;}for(;x<=j;){const e=d[x++];null!==e&&h$2(e);}return this.ut=a,p(s,v$1),E}});
+
+const record = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+function normalizeTaskConfig(value) {
+    const config = record(value);
+    const columns = Array.isArray(config.columns) ? config.columns.slice(0, 3) : [];
+    return {
+        columns: columns.map((entry) => {
+            const column = record(entry);
+            const limit = typeof column.max_items === "number" && Number.isFinite(column.max_items)
+                ? Math.max(1, Math.floor(column.max_items)) : undefined;
+            return {
+                name: typeof column.name === "string" && column.name.trim() ? column.name.trim() : "Tasks",
+                icon: typeof column.icon === "string" && /^mdi:[a-z0-9-]+$/.test(column.icon) ? column.icon : "mdi:format-list-checks",
+                entity: typeof column.entity === "string" && /^todo\.[a-z0-9_]+$/.test(column.entity) ? column.entity : undefined,
+                maxItems: limit,
+            };
+        }),
+        showCounts: config.show_counts !== false,
+        showDue: config.show_due !== false,
+        compact: config.compact !== false,
+    };
+}
+function taskCapacity(height, row, footer) {
+    if (row <= 0)
+        return { rows: 0, rowsWithFooter: 0 };
+    return {
+        rows: Math.max(0, Math.floor(height / row)),
+        rowsWithFooter: Math.max(0, Math.floor((height - footer) / row)),
+    };
+}
+function visibleTaskCount(items, capacity, limit = Infinity, hasStatus = false) {
+    return !hasStatus && items <= capacity.rows && items <= limit
+        ? items : Math.min(items, limit, capacity.rowsWithFooter);
+}
+function openItems(payload) {
+    if (!Array.isArray(payload?.items))
+        return [];
+    const seen = new Set();
+    return payload.items.flatMap((raw) => {
+        const { uid, summary, status, due } = record(raw);
+        if (status !== "needs_action" || typeof uid !== "string" || typeof summary !== "string" || seen.has(uid))
+            return [];
+        seen.add(uid);
+        return [{ uid, summary, due: typeof due === "string" ? due : undefined }];
+    });
+}
+let AuroraFamilyTasksCard = class AuroraFamilyTasksCard extends i$5 {
+    constructor() {
+        super();
+        this.config = normalizeTaskConfig({});
+        this.capacities = [];
+        this.lists = new Map();
+        this.pending = new Set();
+        this.errors = new Set();
+        this.itemAreas = [];
+        this.baseConfig = {};
+        this.measureCapacity = () => {
+            if (!this.isConnected)
+                return;
+            const next = this.itemAreas.map((area) => {
+                const row = area.querySelector(".measure .task-row").getBoundingClientRect();
+                const footer = area.querySelector(".measure .foot").getBoundingClientRect();
+                return taskCapacity(area.getBoundingClientRect().height, row.height, footer.bottom - row.bottom);
+            });
+            if (next.length !== this.capacities.length || next.some(({ rows, rowsWithFooter }, i) => rows !== this.capacities[i].rows || rowsWithFooter !== this.capacities[i].rowsWithFooter))
+                this.capacities = next;
+        };
+        new FamilySubscription(this, () => this.profileName, ({ profile }) => {
+            this.familyTasks = profile.tasks;
+            this.config = normalizeTaskConfig({ ...this.baseConfig, ...this.familyTasks });
+        });
+    }
+    static getStubConfig() { return { type: "custom:aurora-family-tasks-card", columns: [] }; }
+    getCardSize() { return 4; }
+    setConfig(config) {
+        this.baseConfig = record(config);
+        const name = this.baseConfig.family_profile;
+        if (name !== this.profileName)
+            this.familyTasks = undefined;
+        this.profileName = typeof name === "string" ? name : undefined;
+        this.config = normalizeTaskConfig({ ...this.baseConfig, ...this.familyTasks });
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        if (typeof ResizeObserver !== "undefined")
+            this.resize = new ResizeObserver(this.measureCapacity);
+        this.requestUpdate();
+        this.syncLists();
+    }
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this.resize?.disconnect();
+        this.resize = undefined;
+        this.itemAreas = [];
+        this.capacities = [];
+        for (const entity of this.lists.keys())
+            this.removeList(entity);
+    }
+    updated(changed) {
+        if (changed.has("hass") || changed.has("config"))
+            this.syncLists();
+        const areas = Array.from(this.shadowRoot.querySelectorAll(".item-area"));
+        for (const area of this.itemAreas)
+            if (!areas.includes(area))
+                this.resize?.unobserve(area);
+        for (const area of areas)
+            if (!this.itemAreas.includes(area))
+                this.resize?.observe(area);
+        this.itemAreas = areas;
+        this.measureCapacity();
+    }
+    removeList(entity) {
+        const unsubscribe = this.lists.get(entity)?.unsubscribe;
+        this.lists.delete(entity);
+        this.errors.delete(entity);
+        if (unsubscribe)
+            void Promise.resolve(unsubscribe()).catch(() => undefined);
+    }
+    syncLists() {
+        const hass = this.hass;
+        if (!this.isConnected || !hass)
+            return;
+        const entities = new Set(this.config.columns.map((column) => column.entity));
+        let changed = false;
+        for (const entity of this.lists.keys()) {
+            if (this.connection !== hass.connection || !entities.has(entity) || !this.available(entity)) {
+                this.removeList(entity);
+                changed = true;
+            }
+        }
+        this.connection = hass.connection;
+        for (const entity of entities) {
+            if (!entity || !this.available(entity))
+                continue;
+            const source = hass.states[entity];
+            const old = this.lists.get(entity);
+            if (old) {
+                if (!old.subscribed && old.source !== source)
+                    void this.fetchItems(old);
+                old.source = source;
+                continue;
+            }
+            const list = { entity, source, revision: 0, subscribed: !!hass.connection?.subscribeMessage };
+            this.lists.set(entity, list);
+            if (hass.connection?.subscribeMessage) {
+                void hass.connection.subscribeMessage((payload) => {
+                    if (this.lists.get(entity) !== list)
+                        return;
+                    list.revision++;
+                    list.items = openItems(payload);
+                    this.requestUpdate();
+                }, { type: "todo/item/subscribe", entity_id: entity }).then((unsubscribe) => {
+                    if (this.lists.get(entity) === list)
+                        list.unsubscribe = unsubscribe;
+                    else
+                        return unsubscribe();
+                }).catch(() => {
+                    if (this.lists.get(entity) !== list)
+                        return;
+                    list.subscribed = false;
+                    void this.fetchItems(list);
+                });
+            }
+            else {
+                void this.fetchItems(list);
+            }
+        }
+        if (changed)
+            this.requestUpdate();
+    }
+    available(entity) {
+        const state = this.hass?.states[entity]?.state;
+        return !!state && state !== "unavailable" && state !== "unknown";
+    }
+    async fetchItems(list) {
+        const revision = ++list.revision;
+        let items;
+        try {
+            items = openItems(await this.hass.callWS({ type: "todo/item/list", entity_id: list.entity }));
+        }
+        catch {
+            if (list.items)
+                return;
+        }
+        if (this.lists.get(list.entity) === list && list.revision === revision) {
+            list.items = items;
+            this.requestUpdate();
+        }
+    }
+    async complete(entity, uid) {
+        const key = JSON.stringify([entity, uid]);
+        const list = this.lists.get(entity);
+        if (!list || this.pending.has(key))
+            return;
+        this.pending.add(key);
+        this.errors.delete(entity);
+        this.requestUpdate();
+        try {
+            await this.hass.callService("todo", "update_item", { item: uid, status: "completed" }, { entity_id: entity });
+            if (this.lists.get(entity) === list)
+                await this.fetchItems(list);
+        }
+        catch {
+            if (this.lists.get(entity) === list)
+                this.errors.add(entity);
+        }
+        finally {
+            this.pending.delete(key);
+            this.requestUpdate();
+        }
+    }
+    dueLabel(due) {
+        if (!due || !this.config.showDue)
+            return "";
+        const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(due);
+        const date = new Date(dateOnly ? `${due}T00:00:00Z` : due);
+        if (!Number.isFinite(date.getTime()))
+            return "";
+        return new Intl.DateTimeFormat(this.hass?.locale?.language, {
+            month: "short", day: "numeric", timeZone: dateOnly ? "UTC" : undefined,
+        }).format(date);
+    }
+    render() {
+        if (!this.config.columns.length)
+            return A;
+        return b `<ha-card class=${this.config.compact ? "compact" : ""} style="--task-columns: ${this.config.columns.length}">
+      <div class="columns">${this.config.columns.map((column, index) => {
+            const entity = column.entity;
+            const items = entity && this.available(entity) ? this.lists.get(entity)?.items : undefined;
+            const features = entity ? this.hass?.states[entity]?.attributes.supported_features : undefined;
+            const canUpdate = typeof features !== "number" || !!(features & 4);
+            const capacity = this.capacities[index];
+            const error = !!entity && this.errors.has(entity);
+            const visible = items && capacity ? visibleTaskCount(items.length, capacity, column.maxItems, error) : 0;
+            const extra = items && capacity ? items.length - visible : 0;
+            return b `<section>
+          <header><ha-icon .icon=${column.icon} aria-hidden="true"></ha-icon>
+            <h2>${column.name}</h2>
+            ${this.config.showCounts && items ? b `<span class="count" aria-label=${`${items.length} open`}>${items.length}</span>` : A}
+          </header>
+          <div class="item-area">
+          <div class="measure" aria-hidden="true"><div class="task-row"></div><div class="foot">+ 1 more</div></div>
+          ${items?.length ? b `<ul>${c(items.slice(0, visible), (item) => item.uid, (item) => {
+                const due = this.dueLabel(item.due);
+                return b `<li class="task-row">
+              <button type="button" aria-label=${`Complete ${item.summary}`} title=${`Complete ${item.summary}`}
+                ?disabled=${!canUpdate || this.pending.has(JSON.stringify([entity, item.uid]))}
+                @click=${() => void this.complete(entity, item.uid)}></button>
+              <span class="summary" title=${item.summary}>${item.summary}</span>
+              ${due ? b `<span class="due" title=${`Due ${due}`}>${due}</span>` : A}
+            </li>`;
+            })}</ul>` : b `<div class="empty">${items ? "All done" : "Unavailable"}</div>`}
+          ${extra > 0 || error ? b `<div class="foot" role=${error ? "status" : "none"}>
+            ${extra > 0 ? `+ ${extra} more` : ""}${extra > 0 && error ? " · " : ""}${error ? "Couldn’t complete task" : ""}
+          </div>` : A}
+          </div>
+        </section>`;
+        })}</div>
+    </ha-card>`;
+    }
+};
+AuroraFamilyTasksCard.styles = i$8 `
+    :host { display: block; min-width: 0; max-width: 100%; container-type: inline-size; }
+    ha-card { --task-row-height: 42px; box-sizing: border-box; height: clamp(270px, 19vh, 360px); min-width: 0; border-radius: 14px; box-shadow: none; }
+    ha-card.compact { --task-row-height: 39px; }
+    ha-card:not(.compact) { min-height: 290px; }
+    .columns { height: 100%; display: grid; grid-template-columns: repeat(var(--task-columns), minmax(0, 1fr)); }
+    section { min-width: 0; min-height: 0; padding: 12px 14px; display: flex; flex-direction: column; }
+    section + section { border-inline-start: 1px solid var(--divider-color, #dadde0); }
+    section:nth-child(1) { --task-accent: #387451; }
+    section:nth-child(2) { --task-accent: #3674a3; }
+    section:nth-child(3) { --task-accent: #a16a3e; }
+    header { display: flex; gap: 8px; align-items: center; min-height: 25px; flex: none; margin-block-end: 5px; }
+    ha-icon { --mdc-icon-size: 18px; color: var(--task-accent); flex: none; }
+    h2 { font-size: 20px; font-weight: 650; margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .count, .due, .foot, .empty { color: var(--secondary-text-color, #555e65); font-size: 14px; }
+    .count { margin-inline-start: auto; }
+    .item-area { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .measure { position: absolute; inset: 0 auto auto 0; visibility: hidden; pointer-events: none; }
+    ul { margin: 0; padding: 0; list-style: none; flex: none; }
+    .task-row { display: flex; align-items: center; gap: 7px; box-sizing: border-box; height: var(--task-row-height); min-width: 0; border-block-end: 1px solid var(--divider-color, #dadde0); }
+    li:last-child { border-block-end-color: transparent; }
+    button { border: 0; background: none; color: var(--task-accent); border-radius: 3px; padding: 0; width: 24px; height: 26px; flex: none; display: grid; place-items: center; cursor: pointer; }
+    button::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
+    button:disabled { opacity: .45; cursor: default; }
+    .summary { min-width: 0; font-size: 17px; line-height: 1.05; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .due { margin-inline-start: auto; white-space: nowrap; flex: none; }
+    .foot { margin-block-start: 5px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty { flex: 1; display: grid; place-items: center; }
+    @container (max-width: 540px) {
+      ha-card { height: auto; }
+      .columns { height: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 270px; }
+      section + section { border-inline-start: 0; border-block-start: 1px solid var(--divider-color, #dadde0); }
+    }
+  `;
+__decorate([
+    n$5({ attribute: false })
+], AuroraFamilyTasksCard.prototype, "hass", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyTasksCard.prototype, "config", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyTasksCard.prototype, "capacities", void 0);
+AuroraFamilyTasksCard = __decorate([
+    t$3("aurora-family-tasks-card")
+], AuroraFamilyTasksCard);
+
+const tabs = ["Display", "Hero", "Badges", "Recurring Dates", "Calendar", "Tasks"];
+const months = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(undefined, { month: "long", timeZone: "UTC" }).format(Date.UTC(2026, i, 1)));
+const repeatOptions = ["none", "weekly", "monthly", "yearly"];
+const id = () => globalThis.crypto?.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+const input = (event) => event.target;
+const selected = (event) => event.detail?.value;
+const pickerValue = (photo) => photo ? { media_content_id: photo.source, media_content_type: "image/jpeg" } : undefined;
+let AuroraFamilyManagerCard = class AuroraFamilyManagerCard extends i$5 {
+    constructor() {
+        super();
+        this.tab = "Display";
+        this.displayBusy = false;
+        this.displayStatus = "";
+        this.month = String(new Date().getMonth() + 1);
+        this.preview = 0;
+        this.draft = {};
+        this.status = "Loading profile…";
+        this.busy = false;
+        this.dirty = false;
+        this.profile = "family";
+        this.defaults = {};
+        this.checkUnsaved = (event) => {
+            if (this.dirty) {
+                event.preventDefault();
+                event.returnValue = "";
+            }
+        };
+        new FamilyDisplayClock(this, () => this.wallPeriod?.follow_current_month === true);
+        new FamilySubscription(this, () => this.profile, (snapshot) => {
+            const previous = this.incoming;
+            if (previous && previous.revision > snapshot.revision)
+                return;
+            this.incoming = snapshot;
+            this.wallPeriod = snapshot.profile.display;
+            if (this.dirty && previous) {
+                const { display: _previous, ...previousContent } = previous.profile;
+                const { display, ...content } = snapshot.profile;
+                if (JSON.stringify(previousContent) === JSON.stringify(content)) {
+                    this.revision = snapshot.revision;
+                    this.draft = { ...this.draft, display };
+                }
+            }
+            if (this.dirty || this.busy || this.revision === snapshot.revision)
+                return;
+            this.accept(snapshot);
+        }, () => { this.status = "Family profile unavailable."; });
+    }
+    setConfig(config) {
+        this.profile = config.family_profile ?? "family";
+        this.defaults = config.defaults ?? {};
+        this.wallPath = config.wall_path && /^\/(?!\/)[^\\]*$/.test(config.wall_path) ? config.wall_path : undefined;
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        window.addEventListener("beforeunload", this.checkUnsaved);
+    }
+    disconnectedCallback() {
+        window.removeEventListener("beforeunload", this.checkUnsaved);
+        super.disconnectedCallback();
+    }
+    accept(snapshot) {
+        this.revision = snapshot.revision;
+        this.wallPeriod = snapshot.profile.display;
+        this.draft = structuredClone({
+            ...this.defaults, ...snapshot.profile,
+            calendar: { ...this.defaults.calendar, ...snapshot.profile.calendar },
+            tasks: { ...this.defaults.tasks, ...snapshot.profile.tasks },
+        });
+        this.dirty = false;
+        this.status = "";
+    }
+    get displayPeriod() {
+        return displayedMonth(this.wallPeriod, new Date(), this.hass?.config?.time_zone);
+    }
+    async setDisplay(period) {
+        if (!this.hass || this.revision === undefined || this.displayBusy)
+            return;
+        this.displayBusy = true;
+        this.displayStatus = "";
+        try {
+            const snapshot = await this.hass.callWS({ ...familyRequest("set_display", this.profile), ...period });
+            if (!this.incoming || snapshot.revision >= this.incoming.revision)
+                this.wallPeriod = snapshot.profile.display;
+        }
+        catch {
+            this.displayStatus = "Could not change the wall display. Try again.";
+        }
+        finally {
+            this.displayBusy = false;
+        }
+    }
+    display() {
+        const period = this.displayPeriod;
+        const set = (change) => void this.setDisplay({ ...period, ...change, follow_current_month: false });
+        const prev = stepDisplay(period, -1);
+        const next = stepDisplay(period, 1);
+        return b `
+      <section class="display-state">
+        <div>Current wall display</div>
+        <h2>${months[period.month - 1]} ${period.year}</h2>
+        <div>${period.follow_current_month ? "Following current month" : "Manual month"}</div>
+      </section>
+      <fieldset ?disabled=${this.displayBusy}>
+        <div class="actions">
+          <button ?disabled=${prev.year < 1900} @click=${() => void this.setDisplay(prev)}>Previous</button>
+          <button @click=${() => void this.setDisplay({ ...period, follow_current_month: true })}>Today</button>
+          <button ?disabled=${next.year > 9999} @click=${() => void this.setDisplay(next)}>Next</button>
+        </div>
+        ${this.select("Month", months[period.month - 1], months, (month) => set({ month: months.indexOf(month) + 1 }))}
+        ${this.number("Year", period.year, 1900, 9999, (year) => set({ year: Math.trunc(year) }))}
+      </fieldset>
+      ${this.wallPath ? b `<a class="wall-link" href=${this.hass?.hassUrl?.(this.wallPath) ?? this.wallPath}>Open Wall Display</a>` : A}
+      <span role="status">${this.displayStatus}</span>`;
+    }
+    change(edit) {
+        const next = structuredClone(this.draft);
+        edit(next);
+        this.draft = next;
+        this.dirty = true;
+        this.status = "Unsaved changes";
+    }
+    async save() {
+        if (!this.hass || this.revision === undefined || this.busy)
+            return;
+        this.busy = true;
+        try {
+            const saved = await this.hass.callWS({
+                ...familyRequest("save", this.profile), revision: this.revision, data: this.draft,
+            });
+            this.incoming = saved;
+            this.accept(saved);
+            this.status = "Saved";
+        }
+        catch {
+            this.status = "Save failed. Your edits are still here. Check access, or reload the saved profile before trying again.";
+        }
+        finally {
+            this.busy = false;
+        }
+    }
+    photo(value, prior) {
+        const source = value?.media_content_id;
+        if (!source)
+            return undefined;
+        if (!stableLocalPhoto(source)) {
+            this.status = "Choose a photo stored locally in Home Assistant.";
+            return prior;
+        }
+        return { id: prior?.id ?? id(), source, position_x: prior?.position_x ?? 50, position_y: prior?.position_y ?? 50 };
+    }
+    picker(label, photo, update) {
+        return this.selector(label, { media: { accept: ["image/*"], image_upload: true } }, pickerValue(photo), (value) => update(this.photo(value, photo)));
+    }
+    selector(label, selector, value, update) {
+        return b `<ha-selector .hass=${this.hass} .label=${label} .selector=${selector}
+      .value=${value} @value-changed=${(event) => update(selected(event))}></ha-selector>`;
+    }
+    picture(photo, appearance) {
+        if (!photo)
+            return A;
+        const show = (url) => url ? b `<img src=${url} alt="" style=${o$2({
+            objectPosition: `${photo.position_x ?? 50}% ${photo.position_y ?? 50}%`,
+            objectFit: appearance?.fit,
+            opacity: appearance?.opacity,
+        })} @error=${(event) => { event.target.hidden = true; }}>` : A;
+        const url = resolveFamilyMedia(this.hass, photo.source);
+        return typeof url === "string" ? show(url) : url ? m(url.then(show), A) : A;
+    }
+    dayPhoto(label, empty, photo, appearance, update, remove) {
+        const valid = photo && safeMediaSource(photo.source) ? photo : undefined;
+        const choose = this.picker("Choose / Upload", undefined, (picked) => {
+            if (picked)
+                update({ ...valid, ...picked, id: valid?.id ?? picked.id,
+                    position_x: valid?.position_x ?? picked.position_x, position_y: valid?.position_y ?? picked.position_y });
+        });
+        return b `<section class="day-photo">
+      <strong>${label}</strong>
+      ${valid ? b `
+        ${this.picture(valid, appearance)}
+        <details><summary>Replace</summary>${choose}</details>
+        <button type="button" @click=${() => update(undefined)}>${remove}</button>
+      ` : b `<p>${empty}</p>${choose}`}
+    </section>`;
+    }
+    text(label, value, update, type = "text") {
+        return b `<label>${label}<input type=${type} .value=${value}
+      @change=${(event) => update(input(event).value)}></label>`;
+    }
+    number(label, value, min, max, update, step = 1) {
+        return b `<label>${label}<input type="number" min=${min} max=${max} step=${step} .value=${String(value)}
+      @change=${(event) => {
+            const value = input(event).valueAsNumber;
+            if (Number.isFinite(value))
+                update(Math.max(min, Math.min(max, value)));
+        }}></label>`;
+    }
+    toggle(label, value, update) {
+        return b `<label class="toggle"><input type="checkbox" .checked=${value}
+      @change=${(event) => update(input(event).checked)}>${label}</label>`;
+    }
+    select(label, value, choices, update) {
+        return b `<label>${label}<select @change=${(event) => update(input(event).value)}>
+      ${choices.map((choice) => b `<option ?selected=${value === choice}>${choice}</option>`)}
+    </select></label>`;
+    }
+    entity(label, domain, value, update) {
+        return this.selector(label, { entity: { filter: { domain } } }, value || undefined, (value) => update(String(value ?? "")));
+    }
+    json(label, value, update) {
+        return b `<label>${label}<textarea rows="5" .value=${JSON.stringify(value, null, 2)}
+      @change=${(event) => {
+            const field = event.target;
+            try {
+                update(JSON.parse(field.value));
+                field.setCustomValidity("");
+            }
+            catch {
+                field.setCustomValidity("Enter valid JSON of the expected type.");
+                field.reportValidity();
+            }
+        }}></textarea></label>`;
+    }
+    focal(photo, update) {
+        return ["position_x", "position_y"].map((axis, index) => b `<label>Focal ${index ? "Y" : "X"}
+      <input type="range" min="0" max="100" .value=${String(photo[axis] ?? 50)}
+        @input=${(event) => update({ [axis]: Number(input(event).value) })}></label>`);
+    }
+    hero() {
+        const hero = this.draft.hero ?? {};
+        const photos = hero.months?.[this.month] ?? [];
+        const current = photos[Math.min(this.preview, Math.max(0, photos.length - 1))];
+        const set = (patch) => this.change((draft) => { draft.hero = { ...draft.hero, ...patch }; });
+        const album = (next) => set({ months: { ...hero.months, [this.month]: next } });
+        const patch = (photoId, value) => album(photos.map((photo) => photo.id === photoId ? { ...photo, ...value } : photo));
+        const move = (index, step) => {
+            const next = [...photos];
+            const to = index + step;
+            if (to < 0 || to >= next.length)
+                return;
+            [next[index], next[to]] = [next[to], next[index]];
+            album(next);
+        };
+        const rules = hero.overrides ?? [];
+        return b `
+      <label>Month<select @change=${(event) => { this.month = input(event).value; this.preview = 0; }}>
+        ${months.map((month, index) => b `<option value=${index + 1} ?selected=${this.month === String(index + 1)}>${month}</option>`)}
+      </select></label>
+      <button ?disabled=${this.displayBusy} @click=${() => void this.setDisplay({
+            ...this.displayPeriod, month: Number(this.month), follow_current_month: false,
+        })}>Show ${months[Number(this.month) - 1]} on wall</button>
+      ${this.displayStatus ? b `<span role="status">${this.displayStatus}</span>` : A}
+      ${this.picture(current)}
+      ${current ? b `<div class="actions"><button @click=${() => { this.preview = (this.preview + photos.length - 1) % photos.length; }}>Previous</button>
+        <span>${Math.min(this.preview + 1, photos.length)} of ${photos.length}</span>
+        <button @click=${() => { this.preview = (this.preview + 1) % photos.length; }}>Next</button></div>` : A}
+      ${this.selector("Choose or upload month photos", { media: { accept: ["image/*"], image_upload: true, multiple: true } }, photos.map(pickerValue), (values) => {
+            const consumed = new Set();
+            const next = (Array.isArray(values) ? values : values ? [values] : []).flatMap((value) => {
+                const newPhoto = this.photo(value);
+                if (!newPhoto)
+                    return [];
+                const prior = photos.find((photo) => photo.source === newPhoto.source && !consumed.has(photo.id));
+                if (prior)
+                    consumed.add(prior.id);
+                return [prior ?? newPhoto];
+            });
+            album(next);
+        })}
+      ${c(photos, (photo) => photo.id, (photo, index) => b `<details><summary>Photo ${index + 1}</summary>
+        ${this.picture(photo)}
+        ${this.focal(photo, (value) => patch(photo.id, value))}
+        ${this.picker("Replace photo", photo, (next) => next ? patch(photo.id, next) : album(photos.filter((item) => item.id !== photo.id)))}
+        <div class="actions"><button @click=${() => move(index, -1)}>Move up</button>
+          <button @click=${() => move(index, 1)}>Move down</button>
+          <button @click=${() => album(photos.filter((item) => item.id !== photo.id))}>Remove</button></div>
+      </details>`)}
+      ${this.toggle("Play monthly slideshow", hero.slideshow_enabled !== false, (value) => set({ slideshow_enabled: value }))}
+      ${this.number("Slideshow interval (seconds)", hero.slideshow_interval_seconds ?? 60, 15, 3600, (value) => set({ slideshow_interval_seconds: value }))}
+      ${this.picker("Fallback photo", hero.fallback, (value) => set({ fallback: value }))}
+      <details><summary>Special Hero Overrides</summary>
+        ${c(rules, (rule) => rule.id, (rule) => {
+            const update = (value) => set({ overrides: rules.map((item) => item.id === rule.id ? { ...item, ...value } : item) });
+            return b `<article>
+            ${this.text("Name", rule.name, (name) => update({ name }))}
+            ${this.text("Event title contains", typeof rule.match.title === "string" ? rule.match.title : "", (title) => update({ match: { title } }))}
+            ${this.number("Priority", rule.priority ?? 0, -1e3, 1000, (priority) => update({ priority }))}
+            ${this.toggle("Enabled", rule.enabled !== false, (enabled) => update({ enabled }))}
+            ${this.picker("Override photo", rule.photo, (photo) => update({ photo }))}
+            ${rule.photo ? this.focal(rule.photo, (value) => update({ photo: { ...rule.photo, ...value } })) : A}
+            <button @click=${() => set({ overrides: rules.filter((item) => item.id !== rule.id) })}>Remove override</button>
+          </article>`;
+        })}
+        <button @click=${() => set({ overrides: [...rules, { id: id(), name: "New override", match: { title: "Birthday" } }] })}>Add override</button>
+      </details>`;
+    }
+    dates(key) {
+        const badges = key === "badges";
+        const items = this.draft[key] ?? [];
+        const set = (next) => this.change((draft) => { draft[key] = next; });
+        return b `
+      ${c(items, (item) => item.id, (item) => {
+            const patch = (value) => set(items.map((entry) => entry.id === item.id ? { ...entry, ...value } : entry));
+            const mode = item.photo_mode ?? "badge";
+            const opacity = dayImageOpacity(item.photo_opacity, mode === "watermark" ? DEFAULT_WATERMARK_OPACITY : mode === "fill" ? 0.08 : 1);
+            return b `<article>
+          ${this.text(badges ? "Name" : "Title", (badges ? item.name : item.title) ?? "", (value) => patch(badges ? { name: value } : { title: value }))}
+          ${this.text("Start date", item.start_date, (start_date) => patch({ start_date }), "date")}
+          ${this.select("Repeat", item.recurrence, repeatOptions, (recurrence) => patch({ recurrence: recurrence }))}
+          ${this.toggle("Enabled", item.enabled !== false, (enabled) => patch({ enabled }))}
+          ${badges ? b `
+            ${this.select("Shape", item.shape ?? "circle", ["circle", "rounded", "square"], (shape) => patch({ shape: shape }))}
+            ${this.number("Size (px)", item.size ?? 30, 16, 64, (size) => patch({ size }))}
+            ${this.select("Position", item.position ?? "top_right", ["top_right", "top_left", "bottom_right", "bottom_left"], (position) => patch({ position: position }))}
+            ${this.number("Priority", item.priority ?? 0, -1e3, 1000, (priority) => patch({ priority }))}
+          ` : b `
+            ${this.select("Display as", item.display_mode ?? "event", ["event", "day_accent"], (display_mode) => patch({ display_mode: display_mode }))}
+            ${this.text("Color", item.color ?? "#a9634b", (color) => patch({ color }), "color")}
+            ${this.text("Icon (MDI)", item.icon ?? "", (icon) => patch({ icon }))}
+            <label>Photo display<select @change=${(event) => patch({
+                photo_mode: input(event).value, photo_opacity: item.photo_opacity ?? opacity,
+            })}>
+              <option value="badge" ?selected=${mode === "badge"}>Badge</option>
+              <option value="watermark" ?selected=${mode === "watermark"}>Watermark</option>
+              <option value="fill" ?selected=${mode === "fill"}>Full background</option>
+            </select></label>
+            ${mode === "watermark" ? b `
+              ${this.number("Scale (%)", item.photo_scale ?? 50, 20, 90, (photo_scale) => patch({ photo_scale }))}
+              ${this.select("Position", item.photo_position ?? "bottom_right", [...WATERMARK_POSITIONS], (photo_position) => patch({ photo_position: photo_position }))}
+            ` : mode === "fill" ? b `
+              ${this.select("Object fit", item.photo_fit ?? "cover", ["cover", "contain"], (photo_fit) => patch({ photo_fit: photo_fit }))}
+              ${item.photo ? this.focal(item.photo, (value) => patch({ photo: { ...item.photo, ...value } })) : A}
+            ` : A}
+          `}
+          ${dayImageOpacityControl(opacity, (photo_opacity) => patch({ photo_opacity }))}
+          ${this.dayPhoto(badges ? "Badge photo" : "Photo", badges ? "No badge photo" : "No photo", item.photo, { opacity, fit: item.photo_fit }, (photo) => patch({ photo }), "Remove photo")}
+          <button class="delete-rule" @click=${() => set(items.filter((entry) => entry.id !== item.id))}>
+            ${badges ? "Delete badge rule" : "Delete recurring date"}
+          </button>
+        </article>`;
+        })}
+      <button @click=${() => {
+            const now = new Date();
+            const start_date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+            set([...items, { id: id(), start_date, recurrence: "none", enabled: true, photo_opacity: NEW_DAY_IMAGE_OPACITY }]);
+        }}>Add ${badges ? "badge" : "recurring date"}</button>`;
+    }
+    appearanceRules(rules, update) {
+        return b `
+      ${rules.map((rule, index) => {
+            const patch = (value) => update(rules.map((item, i) => i === index ? { ...item, ...value } : item));
+            return b `<article>
+          ${this.text("Name", rule.name ?? rule.id ?? "", (name) => patch({ name }))}
+          ${this.toggle("Enabled", rule.enabled !== false, (enabled) => patch({ enabled }))}
+          ${this.number("Priority", rule.priority ?? 0, -1e3, 1000, (priority) => patch({ priority }))}
+          ${this.text("Background", rule.style?.background_color ?? "", (background_color) => patch({ style: { ...rule.style, background_color } }))}
+          ${this.text("Border color", rule.style?.border_color ?? "", (border_color) => patch({ style: { ...rule.style, border_color } }))}
+          ${this.json("Matching conditions", rule.match, (match) => {
+                if (!match || typeof match !== "object" || Array.isArray(match))
+                    throw new Error();
+                patch({ match });
+            })}
+          <button @click=${() => update(rules.filter((_, i) => i !== index))}>Remove rule</button>
+        </article>`;
+        })}
+      <button @click=${() => update([...rules, { id: id(), name: "New rule", enabled: false, match: {}, style: {} }])}>Add rule</button>
+      <details><summary>Advanced appearance and matching</summary>
+        ${this.json("Rules", rules, (value) => {
+            if (!Array.isArray(value) || value.some((rule) => !rule || typeof rule !== "object" || !rule.match || !rule.style))
+                throw new Error();
+            update(value);
+        })}
+      </details>`;
+    }
+    calendar() {
+        const settings = this.draft.calendar ?? {};
+        const set = (patch) => this.change((draft) => { draft.calendar = { ...draft.calendar, ...patch }; });
+        const sources = settings.sources ?? [];
+        const wall = settings.wall_display ?? {};
+        const fields = [
+            ["Maximum event font (px)", "event_font_size", 11, 24, 1],
+            ["Minimum event font (px)", "event_font_min_size", 10, 24, 1],
+            ["Emergency width (px)", "event_font_unbounded_below_width", 0, 4000, 1],
+            ["Event font weight", "event_font_weight", 400, 900, 100],
+            ["Event line height", "event_line_height", 1, 1.5, 0.05],
+        ];
+        return b `
+      <details><summary>Calendar sources</summary>
+        ${sources.map((source, index) => {
+            const update = (value) => set({ sources: sources.map((item, i) => i === index ? { ...item, ...value } : item) });
+            return b `<article>
+            ${this.entity("Calendar", "calendar", source.entity, (entity) => update({ entity }))}
+            ${this.text("Display label", source.label ?? "", (label) => update({ label }))}
+            ${this.text("Accent color", source.color ?? "#3b82f6", (color) => update({ color }), "color")}
+            ${this.toggle("Enabled", source.enabled !== false, (enabled) => update({ enabled }))}
+            <button @click=${() => set({ sources: sources.filter((_, i) => i !== index) })}>Remove calendar</button>
+          </article>`;
+        })}
+        <button @click=${() => set({ sources: [...sources, { entity: "", enabled: true }] })}>Add calendar</button>
+      </details>
+      ${this.select("Week starts on", settings.week_start ?? "sunday", ["sunday", "monday"], (week_start) => set({ week_start: week_start }))}
+      ${this.select("Default View", normalizeViewMode(settings.default_view), VIEW_MODES, (view) => set({ default_view: normalizeViewMode(view) }))}
+      ${this.toggle("Wrap event titles", settings.wrap_event_titles ?? true, (wrap_event_titles) => set({ wrap_event_titles }))}
+      ${this.toggle("Auto-fit event titles", settings.event_font_auto_fit ?? true, (event_font_auto_fit) => set({ event_font_auto_fit }))}
+      ${fields.map(([label, key, min, max, step]) => this.number(label, settings[key] ?? CONFIG_DEFAULTS[key], min, max, (value) => set({ [key]: value }), step))}
+      <details><summary>Wall display</summary>
+        ${this.toggle("Wall display mode", wall.enabled ?? true, (enabled) => set({ wall_display: { ...wall, enabled } }))}
+        ${WALL_CONTROLS.map((key) => this.toggle(key.replace(/_/g, " "), wall[key] ?? false, (value) => set({ wall_display: { ...wall, [key]: value } })))}
+      </details>
+      <details><summary>Event Styles</summary>
+        ${this.appearanceRules(settings.event_styles ?? [], (event_styles) => set({ event_styles }))}</details>
+      <details><summary>Day Styles</summary>
+        ${this.appearanceRules(settings.day_styles ?? [], (day_styles) => set({ day_styles }))}</details>
+      <details><summary>Advanced Day Media</summary>
+        ${renderDayMediaEditor(settings.day_media ?? [], (day_media) => set({ day_media }), (media, change) => {
+            const source = safeMediaSource(media.source);
+            const fill = media.type === "background" && media.render_mode === "fill";
+            const opacity = dayImageOpacity(media.opacity, media.type === "badge" ? 1
+                : dayImageOpacity(settings.day_media_background_opacity, fill ? 0.08 : DEFAULT_WATERMARK_OPACITY));
+            const photo = source ? { id: source, source,
+                position_x: media.type === "background" ? media.focal_x : undefined,
+                position_y: media.type === "background" ? media.focal_y : undefined } : undefined;
+            return this.dayPhoto("Image", "No image", photo, { opacity, fit: media.object_fit ?? (media.type === "background" && !fill ? "contain" : "cover") }, (replacement) => change(replacement?.source), "Remove image");
+        }, settings.day_media_background_opacity)}</details>`;
+    }
+    tasks() {
+        const tasks = this.draft.tasks ?? {};
+        const columns = tasks.columns ?? [
+            { name: "Groceries", entity: "todo.aurora_test_groceries", icon: "mdi:cart-outline" },
+            { name: "To Dos", entity: "todo.aurora_test_todos", icon: "mdi:check-circle-outline" },
+            { name: "Household", entity: "todo.aurora_test_household", icon: "mdi:home-outline" },
+        ];
+        const set = (patch) => this.change((draft) => { draft.tasks = { ...draft.tasks, ...patch }; });
+        return b `
+      ${columns.map((column, index) => {
+            const patch = (value) => set({ columns: columns.map((item, i) => i === index ? { ...item, ...value } : item) });
+            return b `<article>
+          ${this.text("Label", column.name, (name) => patch({ name }))}
+          ${this.entity("To-do list", "todo", column.entity, (entity) => patch({ entity }))}
+          ${this.text("Icon (MDI)", column.icon ?? "", (icon) => patch({ icon }))}
+          ${this.toggle("Fit rows automatically", typeof column.max_items !== "number", (fit) => patch({ max_items: fit ? "auto" : 5 }))}
+          ${typeof column.max_items === "number" ? this.number("Maximum rows", column.max_items, 1, 100, (max_items) => patch({ max_items })) : A}
+        </article>`;
+        })}
+      ${this.toggle("Show counts", tasks.show_counts !== false, (show_counts) => set({ show_counts }))}
+      ${this.toggle("Show due dates", tasks.show_due !== false, (show_due) => set({ show_due }))}`;
+    }
+    exportSettings() {
+        if (!this.incoming)
+            return;
+        const url = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, profile: this.incoming.profile }, null, 2)], { type: "application/json" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "aurora-family-settings.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    render() {
+        return b `<ha-card>
+      <h1>Aurora Family Manager</h1>
+      <nav aria-label="Family settings">${tabs.map((tab) => b `<button aria-pressed=${this.tab === tab}
+        @click=${() => { this.tab = tab; }}>${tab}</button>`)}</nav>
+      <fieldset ?disabled=${this.busy || this.revision === undefined}>
+        ${this.tab === "Display" ? this.display() : this.tab === "Hero" ? this.hero() : this.tab === "Badges" ? this.dates("badges")
+            : this.tab === "Recurring Dates" ? this.dates("recurring_dates") : this.tab === "Calendar" ? this.calendar() : this.tasks()}
+      </fieldset>
+      <footer ?hidden=${this.tab === "Display"}>
+        <span role="status">${this.status}</span>
+        <div class="actions"><button class="save" ?disabled=${!this.dirty || this.busy || this.revision === undefined}
+          @click=${() => void this.save()}>Save</button>
+          ${this.dirty ? b `<button @click=${() => {
+            if (this.incoming && confirm("Discard unsaved changes?"))
+                this.accept(this.incoming);
+        }}>Reload saved</button>` : A}
+          <button ?disabled=${!this.incoming} @click=${() => this.exportSettings()}>Export settings</button>
+        </div>
+      </footer>
+    </ha-card>`;
+    }
+};
+AuroraFamilyManagerCard.styles = i$8 `
+    :host { display: block; box-sizing: border-box; min-width: 0; max-width: 820px; margin: auto; }
+    ha-card { padding: clamp(12px, 4vw, 24px); box-sizing: border-box; min-width: 0; }
+    h1 { font-size: 24px; margin: 0 0 16px; }
+    .display-state h2 { margin: 6px 0; font-size: clamp(26px, 7vw, 40px); }
+    .wall-link { min-height: 44px; display: inline-flex; align-items: center; }
+    nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    nav { margin-bottom: 18px; }
+    button, input, select, textarea { font: inherit; min-width: 0; }
+    button { min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--divider-color, #bbb); color: var(--primary-text-color); background: var(--card-background-color); cursor: pointer; }
+    button[aria-pressed="true"], .save { color: var(--text-primary-color, white); background: var(--primary-color, #216789); }
+    button:disabled { opacity: .5; }
+    fieldset { min-width: 0; padding: 0; border: 0; margin: 0; display: grid; gap: 12px; }
+    label { min-width: 0; display: grid; gap: 4px; }
+    input:not([type="checkbox"]), select, textarea, ha-selector { box-sizing: border-box; width: 100%; display: block; min-height: 44px; max-width: 100%; }
+    input[type="range"] { margin: 0; }
+    .day-photo { display: grid; gap: 8px; }
+    .day-photo p { margin: 0; }
+    .day-photo button { justify-self: start; }
+    .delete-rule { color: var(--error-color, #a32626); border-color: currentColor; margin-top: 16px; }
+    input:not([type="range"]):not([type="checkbox"]), select, textarea { border: 1px solid var(--divider-color, #bbb); border-radius: 6px; padding: 6px; background: var(--card-background-color); color: var(--primary-text-color); }
+    .toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+    .toggle input { width: 20px; height: 20px; }
+    article, details { margin: 4px 0; padding: 10px; border: 1px solid var(--divider-color, #ccc); border-radius: 8px; min-width: 0; }
+    article > *, details > * { margin: 6px 0; }
+    summary { font-weight: 650; padding: 8px 0; cursor: pointer; }
+    img { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+    footer { padding-top: 16px; }
+    [role="status"] { display: block; margin-bottom: 6px; min-height: 1em; overflow-wrap: anywhere; }
+  `;
+__decorate([
+    n$5({ attribute: false })
+], AuroraFamilyManagerCard.prototype, "hass", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "tab", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "wallPeriod", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "displayBusy", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "displayStatus", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "month", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "preview", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "draft", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "status", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "busy", void 0);
+__decorate([
+    r$2()
+], AuroraFamilyManagerCard.prototype, "dirty", void 0);
+AuroraFamilyManagerCard = __decorate([
+    t$3("aurora-family-manager-card")
+], AuroraFamilyManagerCard);
 
 const VIEW_ICONS = {
     Month: "mdi:calendar-month",
@@ -4979,9 +6716,9 @@ const VIEW_ICONS = {
 const CALENDAR_FEATURE_CREATE_EVENT = 1;
 const CALENDAR_FEATURE_DELETE_EVENT = 2;
 const CALENDAR_FEATURE_UPDATE_EVENT = 4;
-let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
+let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
     constructor() {
-        super(...arguments);
+        super();
         this._viewMode = "Month";
         this._offset = 0;
         this._events = [];
@@ -5045,6 +6782,12 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 this._queueRealtimeRefresh(false, true);
             }
         };
+        new FamilyDisplayClock(this, () => Boolean(this._family && this._family.display?.follow_current_month !== false && wallDisplayOptions(this._config).enabled));
+        new FamilySubscription(this, () => this._familyBase?.family_profile, ({ profile }) => {
+            const defaultChanged = this._family?.calendar?.default_view !== profile.calendar?.default_view;
+            this._family = profile;
+            this._applyFamilyConfig(defaultChanged);
+        });
     }
     connectedCallback() {
         super.connectedCallback();
@@ -5104,9 +6847,20 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
     // HA card lifecycle
     // ------------------------------------------------------------------
     setConfig(config) {
+        if (this._familyBase?.family_profile !== config.family_profile)
+            this._family = undefined;
+        this._familyBase = config;
+        this._applyFamilyConfig();
+    }
+    _applyFamilyConfig(applyDefault = true) {
+        if (!this._familyBase)
+            return;
+        const config = { ...this._familyBase, ...this._family?.calendar };
         const integration = config.integration || "aurora_calendar";
         this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
         this._storageKey = `aurora-calendar-${integration}`;
+        if (applyDefault && this._family?.calendar?.default_view && VIEW_MODES.includes(this._family.calendar.default_view))
+            this._viewMode = this._family.calendar.default_view;
     }
     getCardSize() {
         return 6;
@@ -5170,6 +6924,10 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
     // Derived data from HA entities
     // ------------------------------------------------------------------
     get _calendars() {
+        if (Array.isArray(this._family?.calendar?.sources))
+            return this._family.calendar.sources
+                .filter((item) => item.enabled !== false && /^calendar\.[a-z0-9_]+$/.test(item.entity))
+                .map((item) => ({ entity_id: item.entity, person: item.label || item.entity, color: item.color || "#3b82f6", avatar: "" }));
         const persons = this._persons;
         return (this._configAttrs.calendars ?? []).map((cal) => {
             const fallbackPerson = cal.entity_id
@@ -5211,19 +6969,41 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         const calendar = this._calendarByEntity(event.calendarEntity);
         return this._personAvatarMarkup(event.person, calendar?.color || event.color, calendar?.avatar);
     }
+    get _managedWall() {
+        return Boolean(this._family && wallDisplayOptions(this._config).enabled);
+    }
+    get _displayDate() {
+        if (!this._managedWall)
+            return undefined;
+        const period = this._family?.display;
+        return period && !period.follow_current_month
+            ? new Date(period.year, period.month - 1, 1)
+            : localToday(new Date(), this.hass?.config?.time_zone);
+    }
+    get _visibleView() {
+        return this._managedWall ? normalizeViewMode(this._family?.calendar?.default_view) : this._viewMode;
+    }
+    get _visibleRange() {
+        const anchor = this._displayDate;
+        return getDateRange(this._visibleView, anchor ? 0 : this._offset, this._config.week_start, anchor);
+    }
     get _fetchKey() {
-        const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
-        const cals = this._calendars.map((c) => c.entity_id).sort().join(",");
+        const [start, end] = this._visibleRange;
+        const cals = JSON.stringify(this._calendars.map((c) => [c.entity_id, c.person, c.color]));
         return `${start.toISOString()}|${end.toISOString()}|${cals}`;
     }
     get _filteredEvents() {
-        return this._events.filter((e) => this._filters[e.person] !== false);
+        const events = this._events.filter((e) => this._filters[e.person] !== false);
+        if (!this._family?.recurring_dates?.length)
+            return events;
+        const [start, end] = this._visibleRange;
+        return [...events, ...familyEvents(this._family.recurring_dates, start, end)];
     }
     get _weatherEntity() {
         return String(this._configAttrs.weather_entity ?? "");
     }
     get _weatherFetchKey() {
-        const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
+        const [start, end] = this._visibleRange;
         return [
             this._config.show_weather ? "show" : "hide",
             this._weatherEntity,
@@ -5232,7 +7012,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         ].join("|");
     }
     async _fetchEvents() {
-        const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
+        const [start, end] = this._visibleRange;
         const calendars = this._calendars;
         const requestId = ++this._fetchRequestId;
         if (calendars.length === 0) {
@@ -5348,6 +7128,10 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         return (this.hass?.states[id]?.attributes ?? {});
     }
     get _persons() {
+        if (this._family?.calendar?.sources)
+            return this._calendars.map((calendar) => ({
+                person: calendar.person, slug: calendar.entity_id.split(".")[1], color: calendar.color, avatar: calendar.avatar,
+            }));
         return this._configAttrs.persons ?? [];
     }
     get _filters() {
@@ -5409,7 +7193,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         return `${ref.getFullYear()}-${String(ref.getMonth() + 1).padStart(2, "0")}`;
     }
     _jumpDateValue(start) {
-        const active = this._viewMode === "Today" || this._viewMode === "Next 7 Days"
+        const active = this._visibleView === "Today" || this._visibleView === "Next 7 Days"
             ? start
             : localToday();
         return this._dateInputValue(active);
@@ -5433,18 +7217,18 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         if (Number.isNaN(selected.getTime()))
             return;
         const today = localToday();
-        if (this._viewMode === "Today") {
+        if (this._visibleView === "Today") {
             this._offset = this._dayDiff(today, selected);
         }
-        else if (this._viewMode === "Next 7 Days") {
+        else if (this._visibleView === "Next 7 Days") {
             this._offset = Math.trunc(this._dayDiff(today, selected) / 7);
         }
-        else if (this._viewMode === "Week") {
+        else if (this._visibleView === "Week") {
             const currentStart = getDateRange("Week", 0, this._config.week_start)[0];
             const selectedStart = this._startOfWeek(selected);
             this._offset = Math.trunc(this._dayDiff(currentStart, selectedStart) / 7);
         }
-        else if (this._viewMode === "Biweek") {
+        else if (this._visibleView === "Biweek") {
             const currentStart = getDateRange("Biweek", 0, this._config.week_start)[0];
             const selectedStart = this._startOfWeek(selected);
             this._offset = Math.trunc(this._dayDiff(currentStart, selectedStart) / 14);
@@ -5480,11 +7264,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         return Number.isFinite(features) && (features & feature) === feature;
     }
     _defaultCreateDate() {
-        const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
+        if (this._displayDate)
+            return this._displayDate;
+        const [start, end] = this._visibleRange;
         const today = localToday();
         if (today >= start && today <= end)
             return today;
-        if (this._viewMode === "Month") {
+        if (this._visibleView === "Month") {
             return new Date(today.getFullYear(), today.getMonth() + this._offset, 1);
         }
         return start;
@@ -5688,7 +7474,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         if (!event)
             return;
         if (!this._canDeleteEvent(event)) {
-            this._eventActionError = t$1(locale, "deleteEventUnavailable");
+            this._eventActionError = t$2(locale, "deleteEventUnavailable");
             return;
         }
         this._eventActionError = "";
@@ -5704,7 +7490,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         if (!event || this._deletingEvent)
             return;
         if (!this._canDeleteEvent(event) || !event.uid) {
-            this._eventActionError = t$1(locale, "deleteEventUnavailable");
+            this._eventActionError = t$2(locale, "deleteEventUnavailable");
             return;
         }
         const data = { uid: event.uid };
@@ -5857,7 +7643,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
     }
     _eventTimeLabel(event, locale) {
         if (event.all_day)
-            return t$1(locale, "allDayLabel");
+            return t$2(locale, "allDayLabel");
         const start = this._eventDate(event.start, false);
         const end = this._eventDate(event.end, false);
         const formatter = new Intl.DateTimeFormat(locale, {
@@ -5889,7 +7675,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
           <header class="create-dialog-header">
             <ha-icon icon="mdi:calendar-text"></ha-icon>
             <h2>${event.title}</h2>
-            <button class="create-dialog-close" @click=${this._closeEventDialog} aria-label=${t$1(locale, "close")}>x</button>
+            <button class="create-dialog-close" @click=${this._closeEventDialog} aria-label=${t$2(locale, "close")}>x</button>
           </header>
 
           <div class="create-form event-view-form">
@@ -5900,21 +7686,21 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             <div class="detail-row">
               <ha-icon icon="mdi:calendar"></ha-icon>
               <div>
-                <span class="detail-label">${t$1(locale, "date")}</span>
+                <span class="detail-label">${t$2(locale, "date")}</span>
                 <span class="detail-value">${this._eventDateLabel(event, locale)}</span>
               </div>
             </div>
             <div class="detail-row">
               <ha-icon icon="mdi:clock-outline"></ha-icon>
               <div>
-                <span class="detail-label">${t$1(locale, "time")}</span>
+                <span class="detail-label">${t$2(locale, "time")}</span>
                 <span class="detail-value">${this._eventTimeLabel(event, locale)}</span>
               </div>
             </div>
             <div class="detail-row">
               <ha-icon icon="mdi:calendar-account"></ha-icon>
               <div>
-                <span class="detail-label">${t$1(locale, "calendar")}</span>
+                <span class="detail-label">${t$2(locale, "calendar")}</span>
                 <span class="detail-value">${event.calendarName || event.calendarEntity}</span>
               </div>
             </div>
@@ -5922,14 +7708,14 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
               <div class="detail-row">
                 <ha-icon icon="mdi:map-marker-outline"></ha-icon>
                 <div>
-                  <span class="detail-label">${t$1(locale, "location")}</span>
+                  <span class="detail-label">${t$2(locale, "location")}</span>
                   <span class="detail-value">${event.location}</span>
                 </div>
               </div>
             ` : A}
             ${event.description ? b `
               <div class="detail-section">
-                <span class="detail-label">${t$1(locale, "description")}</span>
+                <span class="detail-label">${t$2(locale, "description")}</span>
                 <p>${event.description}</p>
               </div>
             ` : A}
@@ -5939,7 +7725,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             ${this._deleteConfirmOpen ? b `
               <div class="delete-confirm-panel">
                 <div>
-                  <strong>${t$1(locale, "deleteEventConfirm")}</strong>
+                  <strong>${t$2(locale, "deleteEventConfirm")}</strong>
                   <span>${event.title}</span>
                 </div>
                 <div class="event-dialog-actions">
@@ -5948,7 +7734,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                     @click=${this._cancelDeleteConfirm}
                     ?disabled=${this._deletingEvent}
                   >
-                    ${t$1(locale, "cancel")}
+                    ${t$2(locale, "cancel")}
                   </button>
                   <button
                     class="danger-action"
@@ -5956,7 +7742,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                     ?disabled=${this._deletingEvent}
                   >
                     <ha-icon icon="mdi:trash-can-outline"></ha-icon>
-                    <span>${this._deletingEvent ? t$1(locale, "loading") : t$1(locale, "deleteEvent")}</span>
+                    <span>${this._deletingEvent ? t$2(locale, "loading") : t$2(locale, "deleteEvent")}</span>
                   </button>
                 </div>
               </div>
@@ -5966,19 +7752,19 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   class="secondary-action"
                   @click=${this._openEditDialog}
                   ?disabled=${this._deletingEvent || !canUpdate}
-                  title=${t$1(locale, "editEvent")}
+                  title=${t$2(locale, "editEvent")}
                 >
                   <ha-icon icon="mdi:calendar-edit"></ha-icon>
-                  <span>${t$1(locale, "editEvent")}</span>
+                  <span>${t$2(locale, "editEvent")}</span>
                 </button>
                 <button
                   class="danger-action"
                   @click=${() => this._openDeleteConfirm(locale)}
                   ?disabled=${this._deletingEvent || !canDelete}
-                  title=${canDelete ? t$1(locale, "deleteEvent") : t$1(locale, "deleteEventUnavailable")}
+                  title=${canDelete ? t$2(locale, "deleteEvent") : t$2(locale, "deleteEventUnavailable")}
                 >
                   <ha-icon icon="mdi:trash-can-outline"></ha-icon>
-                  <span>${t$1(locale, "deleteEvent")}</span>
+                  <span>${t$2(locale, "deleteEvent")}</span>
                 </button>
               </div>
             `}
@@ -6000,13 +7786,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
           style="--event-color: ${selected.color}; --event-text-color: ${this._contrastText(selected.color)};"
           role="dialog"
           aria-modal="true"
-          aria-label=${t$1(locale, "editEvent")}
+          aria-label=${t$2(locale, "editEvent")}
           @click=${(e) => e.stopPropagation()}
         >
           <header class="create-dialog-header">
             <ha-icon icon="mdi:calendar-edit"></ha-icon>
-            <h2>${t$1(locale, "editEvent")}</h2>
-            <button class="create-dialog-close" @click=${this._closeEditDialog} aria-label=${t$1(locale, "close")}>x</button>
+            <h2>${t$2(locale, "editEvent")}</h2>
+            <button class="create-dialog-close" @click=${this._closeEditDialog} aria-label=${t$2(locale, "close")}>x</button>
           </header>
 
           <form class="create-form" @submit=${this._handleEditSubmit}>
@@ -6016,7 +7802,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             </div>
 
             <label>
-              <span>${t$1(locale, "title")}</span>
+              <span>${t$2(locale, "title")}</span>
               <input
                 type="text"
                 .value=${draft.title}
@@ -6031,13 +7817,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 .checked=${draft.allDay}
                 @change=${(event) => this._updateEditDraft("allDay", event.target.checked)}
               />
-              <span>${t$1(locale, "allDayLabel")}</span>
+              <span>${t$2(locale, "allDayLabel")}</span>
             </label>
 
             ${draft.allDay ? b `
               <div class="form-grid">
                 <label>
-                  <span>${t$1(locale, "start")}</span>
+                  <span>${t$2(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -6046,7 +7832,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "end")}</span>
+                  <span>${t$2(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -6058,7 +7844,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             ` : b `
               <div class="form-grid date-time-grid">
                 <label>
-                  <span>${t$1(locale, "start")}</span>
+                  <span>${t$2(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -6067,7 +7853,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "end")}</span>
+                  <span>${t$2(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -6076,7 +7862,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "start")}</span>
+                  <span>${t$2(locale, "start")}</span>
                   <input
                     type="time"
                     .value=${draft.startTime}
@@ -6085,7 +7871,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "end")}</span>
+                  <span>${t$2(locale, "end")}</span>
                   <input
                     type="time"
                     .value=${draft.endTime}
@@ -6097,7 +7883,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             `}
 
             <label>
-              <span>${t$1(locale, "location")}</span>
+              <span>${t$2(locale, "location")}</span>
               <input
                 type="text"
                 .value=${draft.location}
@@ -6106,7 +7892,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             </label>
 
             <label>
-              <span>${t$1(locale, "description")}</span>
+              <span>${t$2(locale, "description")}</span>
               <textarea
                 .value=${draft.description}
                 @input=${(event) => this._updateEditDraft("description", event.target.value)}
@@ -6121,11 +7907,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
 
             <div class="create-form-actions">
               <button type="button" class="secondary-action" @click=${this._closeEditDialog}>
-                ${t$1(locale, "cancel")}
+                ${t$2(locale, "cancel")}
               </button>
               <button type="submit" class="primary-action" ?disabled=${this._savingEvent || !!draftError}>
                 <ha-icon icon="mdi:content-save-outline"></ha-icon>
-                <span>${this._savingEvent ? t$1(locale, "loading") : t$1(locale, "updateEvent")}</span>
+                <span>${this._savingEvent ? t$2(locale, "loading") : t$2(locale, "updateEvent")}</span>
               </button>
             </div>
           </form>
@@ -6147,24 +7933,24 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
           style="--event-color: ${this._draftColor(draft)}; --event-text-color: ${this._contrastText(this._draftColor(draft))};"
           role="dialog"
           aria-modal="true"
-          aria-label=${t$1(locale, "createEvent")}
+          aria-label=${t$2(locale, "createEvent")}
           @click=${(e) => e.stopPropagation()}
         >
           <header class="create-dialog-header">
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
-            <h2>${t$1(locale, "createEvent")}</h2>
-            <button class="create-dialog-close" @click=${this._closeCreateDialog} aria-label=${t$1(locale, "close")}>x</button>
+            <h2>${t$2(locale, "createEvent")}</h2>
+            <button class="create-dialog-close" @click=${this._closeCreateDialog} aria-label=${t$2(locale, "close")}>x</button>
           </header>
 
           <form class="create-form" @submit=${this._handleCreateSubmit}>
             ${canCreate ? b `
               <div class="create-calendar-picker">
-                <span class="form-field-label">${t$1(locale, "calendar")}</span>
+                <span class="form-field-label">${t$2(locale, "calendar")}</span>
                 <button
                   type="button"
                   class="create-calendar-trigger ${this._createCalendarMenuOpen ? "open" : ""}"
                   @click=${this._toggleCreateCalendarMenu}
-                  aria-label=${t$1(locale, "calendar")}
+                  aria-label=${t$2(locale, "calendar")}
                   aria-expanded=${this._createCalendarMenuOpen}
                 >
                   ${(() => {
@@ -6175,7 +7961,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 ? b `<img src="${selected.avatar}" alt="${selected.person}" />`
                 : b `${(selected?.person || "?").charAt(0).toUpperCase()}`}
                       </span>
-                      <span class="option-name">${selected?.person || selected?.entity_id || t$1(locale, "calendar")}</span>
+                      <span class="option-name">${selected?.person || selected?.entity_id || t$2(locale, "calendar")}</span>
                       <span class="chevron">⌄</span>
                     `;
         })()}
@@ -6204,11 +7990,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 ` : A}
               </div>
             ` : b `
-              <div class="form-notice">${t$1(locale, "noWritableCalendars")}</div>
+              <div class="form-notice">${t$2(locale, "noWritableCalendars")}</div>
             `}
 
             <label>
-              <span>${t$1(locale, "title")}</span>
+              <span>${t$2(locale, "title")}</span>
               <input
                 type="text"
                 .value=${draft.title}
@@ -6225,13 +8011,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 ?disabled=${!canCreate}
                 @change=${(event) => this._updateCreateDraft("allDay", event.target.checked)}
               />
-              <span>${t$1(locale, "allDayLabel")}</span>
+              <span>${t$2(locale, "allDayLabel")}</span>
             </label>
 
             ${draft.allDay ? b `
               <div class="form-grid">
                 <label>
-                  <span>${t$1(locale, "start")}</span>
+                  <span>${t$2(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -6241,7 +8027,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "end")}</span>
+                  <span>${t$2(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -6254,7 +8040,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             ` : b `
               <div class="form-grid date-time-grid">
                 <label>
-                  <span>${t$1(locale, "start")}</span>
+                  <span>${t$2(locale, "start")}</span>
                   <input
                     type="date"
                     .value=${draft.startDate}
@@ -6264,7 +8050,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "end")}</span>
+                  <span>${t$2(locale, "end")}</span>
                   <input
                     type="date"
                     .value=${draft.endDate}
@@ -6274,7 +8060,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "start")}</span>
+                  <span>${t$2(locale, "start")}</span>
                   <input
                     type="time"
                     .value=${draft.startTime}
@@ -6284,7 +8070,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   />
                 </label>
                 <label>
-                  <span>${t$1(locale, "end")}</span>
+                  <span>${t$2(locale, "end")}</span>
                   <input
                     type="time"
                     .value=${draft.endTime}
@@ -6297,7 +8083,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             `}
 
             <label>
-              <span>${t$1(locale, "location")}</span>
+              <span>${t$2(locale, "location")}</span>
               <input
                 type="text"
                 .value=${draft.location}
@@ -6307,7 +8093,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             </label>
 
             <label>
-              <span>${t$1(locale, "description")}</span>
+              <span>${t$2(locale, "description")}</span>
               <textarea
                 .value=${draft.description}
                 ?disabled=${!canCreate}
@@ -6323,11 +8109,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
 
             <div class="create-form-actions">
               <button type="button" class="secondary-action" @click=${this._closeCreateDialog}>
-                ${t$1(locale, "cancel")}
+                ${t$2(locale, "cancel")}
               </button>
               <button type="submit" class="primary-action" ?disabled=${!canCreate || this._savingEvent || !!draftError}>
                 <ha-icon icon="mdi:content-save-outline"></ha-icon>
-                <span>${this._savingEvent ? t$1(locale, "loading") : t$1(locale, "save")}</span>
+                <span>${this._savingEvent ? t$2(locale, "loading") : t$2(locale, "save")}</span>
               </button>
             </div>
           </form>
@@ -6351,14 +8137,14 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         if (!this._config || !this.hass)
             return b ``;
         const locale = localeFromHass(this.hass);
-        const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
-        const title = getViewTitle(this._viewMode, this._offset, start, end, locale);
+        const [start, end] = this._visibleRange;
+        const title = getViewTitle(this._visibleView, this._offset, start, end, locale, this._displayDate);
         const persons = this._persons;
         const filters = this._filters;
         const activePersons = persons.filter((p) => filters[p.person] !== false);
         const filterStack = activePersons.length ? activePersons.slice(0, 2) : [];
         const hiddenFilterCount = Math.max(0, activePersons.length - filterStack.length);
-        const configured = persons.length > 0;
+        const configured = persons.length > 0 || this._calendars.length > 0 || !!this._config.family_profile;
         const days = this._daysInRange(start, end);
         const weatherByDate = this._config.show_weather ? this._weatherByDate : {};
         const eventCountsByPerson = {};
@@ -6367,7 +8153,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
         }
         // Reference month for the month grid (start may be prior-month padding)
         const today = localToday();
-        const refDate = new Date(today.getFullYear(), today.getMonth() + this._offset, 1);
+        const refDate = this._displayDate ?? new Date(today.getFullYear(), today.getMonth() + this._offset, 1);
         const surfaceClasses = [
             "aurora-card",
             `height-${this._config.height_mode || "auto"}`,
@@ -6375,16 +8161,17 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
             this._backgroundImageSource ? "has-background-image" : "",
         ].filter(Boolean).join(" ");
         const shellClasses = `height-${this._config.height_mode || "auto"}`;
+        const wall = wallDisplayOptions(this._config);
         return b `
       <ha-card class=${shellClasses}>
-        <div class=${surfaceClasses} style=${this._appearanceStyle()}>
+        <div class=${surfaceClasses} ?data-wall=${wall.enabled} style=${this._appearanceStyle()}>
 
-          <div class="top-toolbar">
-            <div class="filter-control-wrap">
+          <div class="top-toolbar" ?hidden=${!wall.showToolbar}>
+            <div class="filter-control-wrap" ?hidden=${!wall.show_filters}>
               <button
                 class="filter-trigger ${this._filterMenuOpen ? "open" : ""}"
                 @click=${this._toggleFilterMenu}
-                aria-label=${t$1(locale, "calendarFilters")}
+                aria-label=${t$2(locale, "calendarFilters")}
                 aria-expanded=${this._filterMenuOpen}
               >
                 <span class="avatar-stack">
@@ -6399,13 +8186,13 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                     <span class="stack-avatar stack-more">${activePersons.length === 0 ? "0" : `+${hiddenFilterCount}`}</span>
                   ` : A}
                 </span>
-                <span class="filter-label">${t$1(locale, "filters")}</span>
+                <span class="filter-label">${t$2(locale, "filters")}</span>
                 <span class="chevron">⌄</span>
               </button>
 
               ${this._filterMenuOpen ? b `
                 <div class="filter-menu" role="menu">
-                  <div class="menu-heading">${t$1(locale, "showCalendars")}</div>
+                  <div class="menu-heading">${t$2(locale, "showCalendars")}</div>
                   ${persons.map((p) => {
             const active = filters[p.person] !== false;
             return b `
@@ -6431,27 +8218,27 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
               ` : A}
             </div>
 
-            <span class="view-title">${title}</span>
+            <span class="view-title" ?hidden=${!wall.show_calendar_title}>${title}</span>
 
-            <div class="toolbar-actions">
-              <div class="view-control-wrap">
+            <div class="toolbar-actions" ?hidden=${!wall.showActions}>
+              <div class="view-control-wrap" ?hidden=${!wall.show_view_selector}>
                 <button
                   class="view-trigger ${this._viewMenuOpen ? "open" : ""}"
                   @click=${this._toggleViewMenu}
-                  aria-label=${t$1(locale, "calendarView")}
+                  aria-label=${t$2(locale, "calendarView")}
                   aria-expanded=${this._viewMenuOpen}
                 >
-                  <span>${viewModeLabel(locale, this._viewMode)}</span>
+                  <span>${viewModeLabel(locale, this._visibleView)}</span>
                   <span class="chevron">⌄</span>
                 </button>
                 ${this._viewMenuOpen ? b `
                   <div class="view-menu" role="menu">
                     ${VIEW_MODES.map((mode) => b `
                       <button
-                        class="view-option ${this._viewMode === mode ? "active" : ""}"
+                        class="view-option ${this._visibleView === mode ? "active" : ""}"
                         @click=${() => this._selectView(mode)}
                         role="menuitemradio"
-                        aria-checked=${this._viewMode === mode}
+                        aria-checked=${this._visibleView === mode}
                       >
                         <ha-icon icon=${VIEW_ICONS[mode]}></ha-icon>
                         <span>${viewModeLabel(locale, mode)}</span>
@@ -6461,21 +8248,21 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 ` : A}
               </div>
 
-              <div class="jump-control-wrap">
+              <div class="jump-control-wrap" ?hidden=${!wall.show_jump_to}>
                 <button
                   class="jump-trigger ${this._jumpMenuOpen ? "open" : ""}"
                   @click=${this._toggleJumpMenu}
-                  aria-label=${t$1(locale, "jumpTo")}
+                  aria-label=${t$2(locale, "jumpTo")}
                   aria-expanded=${this._jumpMenuOpen}
                 >
                   <ha-icon icon="mdi:calendar-search"></ha-icon>
-                  <span>${t$1(locale, "jumpTo")}</span>
+                  <span>${t$2(locale, "jumpTo")}</span>
                 </button>
                 ${this._jumpMenuOpen ? b `
                   <div class="jump-menu">
                     <label class="jump-field">
-                      <span>${this._viewMode === "Month" ? viewModeLabel(locale, "Month") : t$1(locale, "jumpTo")}</span>
-                      ${this._viewMode === "Month" ? b `
+                      <span>${this._visibleView === "Month" ? viewModeLabel(locale, "Month") : t$2(locale, "jumpTo")}</span>
+                      ${this._visibleView === "Month" ? b `
                         <input
                           type="month"
                           .value=${this._jumpMonthValue()}
@@ -6495,12 +8282,12 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                 ` : A}
               </div>
 
-              <div class="nav-controls" aria-label=${t$1(locale, "calendarNavigation")}>
-                <button class="nav-btn" @click=${() => this._navigate(-1)} aria-label=${t$1(locale, "previous")}>
+              <div class="nav-controls" ?hidden=${!wall.show_today && !wall.show_navigation} aria-label=${t$2(locale, "calendarNavigation")}>
+                <button class="nav-btn" ?hidden=${!wall.show_navigation} @click=${() => this._navigate(-1)} aria-label=${t$2(locale, "previous")}>
                   &#8249;
                 </button>
-                <button class="today-btn" @click=${this._resetToToday}>${t$1(locale, "today")}</button>
-                <button class="nav-btn" @click=${() => this._navigate(1)} aria-label=${t$1(locale, "next")}>
+                <button class="today-btn" ?hidden=${!wall.show_today} @click=${this._resetToToday}>${t$2(locale, "today")}</button>
+                <button class="nav-btn" ?hidden=${!wall.show_navigation} @click=${() => this._navigate(1)} aria-label=${t$2(locale, "next")}>
                   &#8250;
                 </button>
               </div>
@@ -6508,9 +8295,9 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
           </div>
           <!-- Calendar grid -->
           <div class="calendar-area">
-            ${this._loading ? b `<div class="loading-badge">${t$1(locale, "loading")}</div>` : A}
+            ${this._loading ? b `<div class="loading-badge">${t$2(locale, "loading")}</div>` : A}
             ${configured
-            ? this._viewMode === "Month"
+            ? this._visibleView === "Month"
                 ? b `
                     <aurora-calendar-month
                       .events=${this._filteredEvents}
@@ -6526,11 +8313,14 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                       .locale=${locale}
                       .persons=${persons}
                       .dayClickable=${this._config.tap_day_opens_day_view}
+                      .wallDisplay=${wall.enabled}
+                      .family=${this._family}
+                      .hass=${this.hass}
                       @aurora-day-select=${this._handleDaySelect}
                       @aurora-event-open=${this._handleEventOpen}
                     ></aurora-calendar-month>
                   `
-                : this._viewMode === "Biweek"
+                : this._visibleView === "Biweek"
                     ? b `
                     <aurora-calendar-month
                       .events=${this._filteredEvents}
@@ -6546,11 +8336,14 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                       .locale=${locale}
                       .persons=${persons}
                       .dayClickable=${this._config.tap_day_opens_day_view}
+                      .wallDisplay=${wall.enabled}
+                      .family=${this._family}
+                      .hass=${this.hass}
                       @aurora-day-select=${this._handleDaySelect}
                       @aurora-event-open=${this._handleEventOpen}
                     ></aurora-calendar-month>
                   `
-                    : this._viewMode === "Week"
+                    : this._visibleView === "Week"
                         ? b `
                     <aurora-calendar-week-box
                       .events=${this._filteredEvents}
@@ -6571,11 +8364,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                       .events=${this._timeGridEvents}
                       .days=${days}
                       .config=${this._config}
-                      .viewMode=${this._viewMode}
+                      .viewMode=${this._visibleView}
                       .weatherByDate=${weatherByDate}
                       .weatherEntity=${this._weatherEntity}
                       .locale=${locale}
-                      .autoScrollToNow=${this._viewMode === "Today" || this._viewMode === "Next 7 Days"}
+                      .autoScrollToNow=${this._visibleView === "Today" || this._visibleView === "Next 7 Days"}
                       .persons=${persons}
                       @aurora-event-open=${this._handleEventOpen}
                       @aurora-event-move=${this._handleEventMove}
@@ -6583,15 +8376,16 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
                   `
             : b `
                   <div class="unconfigured">
-                    <p>${t$1(locale, "unconfigured")}</p>
+                    <p>${t$2(locale, "unconfigured")}</p>
                   </div>
                 `}
           </div>
           <button
             class="create-trigger floating-create-trigger"
+            ?hidden=${wall.enabled}
             @click=${this._openCreateDialog}
-            aria-label=${t$1(locale, "addEvent")}
-            title=${t$1(locale, "addEvent")}
+            aria-label=${t$2(locale, "addEvent")}
+            title=${t$2(locale, "addEvent")}
             ?disabled=${!configured}
           >
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
@@ -6663,7 +8457,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$3 {
 // ------------------------------------------------------------------
 // Styles
 // ------------------------------------------------------------------
-AuroraCalendarCard.styles = i$6 `
+AuroraCalendarCard.styles = i$8 `
     :host {
       --aurora-radius: 10px;
       --aurora-gap: 8px;
@@ -6695,6 +8489,11 @@ AuroraCalendarCard.styles = i$6 `
       height: 100%;
       min-height: 0;
     }
+
+    .aurora-card[data-wall] { padding: 4px; }
+    .top-toolbar[hidden],
+    .top-toolbar [hidden],
+    .floating-create-trigger[hidden] { display: none !important; }
 
     .aurora-card.height-natural {
       overflow: visible;
@@ -7842,11 +9641,14 @@ AuroraCalendarCard.styles = i$6 `
     }
   `;
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarCard.prototype, "hass", void 0);
 __decorate([
     r$2()
 ], AuroraCalendarCard.prototype, "_config", void 0);
+__decorate([
+    r$2()
+], AuroraCalendarCard.prototype, "_family", void 0);
 __decorate([
     r$2()
 ], AuroraCalendarCard.prototype, "_viewMode", void 0);
@@ -7908,7 +9710,7 @@ __decorate([
     r$2()
 ], AuroraCalendarCard.prototype, "_resolvedBackgroundImage", void 0);
 AuroraCalendarCard = __decorate([
-    t$2("aurora-calendar-card")
+    t$3("aurora-calendar-card")
 ], AuroraCalendarCard);
 // ------------------------------------------------------------------
 // Visual card editor — uses native HA elements so themes and upgrades
@@ -7919,7 +9721,7 @@ const FONT_PRESETS = [
     '"Nunito", sans-serif', '"Inter", sans-serif', '"Roboto", sans-serif',
     '"Open Sans", sans-serif', '"Montserrat", sans-serif', '"Atkinson Hyperlegible Next", sans-serif',
 ];
-let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
+let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$5 {
     constructor() {
         super(...arguments);
         this._customFonts = new Set();
@@ -8036,15 +9838,15 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
         }}>
             ${FONT_PRESETS.map((preset) => b `
               <option value=${preset} ?selected=${preset === selected}>
-                ${preset === "inherit" ? t$1(locale, "default") : preset}
+                ${preset === "inherit" ? t$2(locale, "default") : preset}
               </option>
             `)}
-            <option value="custom" ?selected=${custom}>${t$1(locale, "customFont")}</option>
+            <option value="custom" ?selected=${custom}>${t$2(locale, "customFont")}</option>
           </select>
         </label>
         ${custom ? b `
           <label class="selector-control">
-            <span>${t$1(locale, "customFontStack")}</span>
+            <span>${t$2(locale, "customFontStack")}</span>
             <input type="text" name=${field + "_custom"} .value=${family}
               @change=${(e) => this._set(field, e.target.value)} />
           </label>
@@ -8061,20 +9863,20 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
       <ha-expansion-panel outlined .expanded=${true}>
         <div slot="header" class="panel-header">
           <ha-icon icon="mdi:cog"></ha-icon>
-          ${t$1(locale, "general")}
+          ${t$2(locale, "general")}
         </div>
 
         <div class="panel-content">
           <label class="selector-control">
-            <span>${t$1(locale, "weekStartsOn")}</span>
+            <span>${t$2(locale, "weekStartsOn")}</span>
             <ha-selector
               .hass=${this.hass}
               .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "sunday", label: t$1(locale, "sunday") },
-                    { value: "monday", label: t$1(locale, "monday") },
+                    { value: "sunday", label: t$2(locale, "sunday") },
+                    { value: "monday", label: t$2(locale, "monday") },
                 ],
             },
         }}
@@ -8094,25 +9896,25 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
       <ha-expansion-panel outlined .expanded=${true}>
         <div slot="header" class="panel-header">
           <ha-icon icon="mdi:palette-outline"></ha-icon>
-          ${t$1(locale, "appearance")}
+          ${t$2(locale, "appearance")}
         </div>
 
         <div class="panel-content">
           <section class="editor-section">
-            <h3>${t$1(locale, "heightMode")}</h3>
+            <h3>${t$2(locale, "heightMode")}</h3>
 
             <label class="selector-control">
-              <span>${t$1(locale, "heightMode")}</span>
+              <span>${t$2(locale, "heightMode")}</span>
               <ha-selector
                 .hass=${this.hass}
                 .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "auto", label: t$1(locale, "heightAuto") },
-                    { value: "ha", label: t$1(locale, "heightHomeAssistant") },
-                    { value: "fixed", label: t$1(locale, "heightFixed") },
-                    { value: "natural", label: t$1(locale, "heightNatural") },
+                    { value: "auto", label: t$2(locale, "heightAuto") },
+                    { value: "ha", label: t$2(locale, "heightHomeAssistant") },
+                    { value: "fixed", label: t$2(locale, "heightFixed") },
+                    { value: "natural", label: t$2(locale, "heightNatural") },
                 ],
             },
         }}
@@ -8129,9 +9931,9 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             ${this._config.height_mode === "fixed"
             ? b `
                   <ha-textfield
-                    label=${t$1(locale, "fixedHeight")}
+                    label=${t$2(locale, "fixedHeight")}
                     .value=${this._config.fixed_height}
-                    helper=${t$1(locale, "fixedHeightHelper")}
+                    helper=${t$2(locale, "fixedHeightHelper")}
                     @change=${(e) => this._set("fixed_height", e.target.value.trim())}
                   ></ha-textfield>
                 `
@@ -8139,11 +9941,11 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
           </section>
 
           <section class="editor-section">
-            <h3>${t$1(locale, "visualBehavior")}</h3>
+            <h3>${t$2(locale, "visualBehavior")}</h3>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "dimPastEvents")}</span>
-              <span slot="description">${t$1(locale, "dimPastEventsDesc")}</span>
+              <span slot="heading">${t$2(locale, "dimPastEvents")}</span>
+              <span slot="description">${t$2(locale, "dimPastEventsDesc")}</span>
               <ha-switch
                 .checked=${this._config.dim_past_events}
                 @change=${(e) => this._set("dim_past_events", e.target.checked)}
@@ -8151,8 +9953,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "calendarGridLines")}</span>
-              <span slot="description">${t$1(locale, "calendarGridLinesDesc")}</span>
+              <span slot="heading">${t$2(locale, "calendarGridLines")}</span>
+              <span slot="description">${t$2(locale, "calendarGridLinesDesc")}</span>
               <ha-switch
                 .checked=${this._config.show_calendar_grid_lines}
                 @change=${(e) => this._set("show_calendar_grid_lines", e.target.checked)}
@@ -8160,8 +9962,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "keepAllDayEventsVisible")}</span>
-              <span slot="description">${t$1(locale, "keepAllDayEventsVisibleDesc")}</span>
+              <span slot="heading">${t$2(locale, "keepAllDayEventsVisible")}</span>
+              <span slot="description">${t$2(locale, "keepAllDayEventsVisibleDesc")}</span>
               <ha-switch
                 .checked=${this._config.keep_all_day_events_visible}
                 @change=${(e) => this._set("keep_all_day_events_visible", e.target.checked)}
@@ -8169,8 +9971,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "tapDayOpensDayView")}</span>
-              <span slot="description">${t$1(locale, "tapDayOpensDayViewDesc")}</span>
+              <span slot="heading">${t$2(locale, "tapDayOpensDayView")}</span>
+              <span slot="description">${t$2(locale, "tapDayOpensDayViewDesc")}</span>
               <ha-switch
                 .checked=${this._config.tap_day_opens_day_view}
                 @change=${(e) => this._set("tap_day_opens_day_view", e.target.checked)}
@@ -8179,11 +9981,11 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
           </section>
 
           <section class="editor-section">
-            <h3>${t$1(locale, "eventDisplay")}</h3>
+            <h3>${t$2(locale, "eventDisplay")}</h3>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "showEventTimes")}</span>
-              <span slot="description">${t$1(locale, "showEventTimesDesc")}</span>
+              <span slot="heading">${t$2(locale, "showEventTimes")}</span>
+              <span slot="description">${t$2(locale, "showEventTimesDesc")}</span>
               <ha-switch
                 .checked=${this._config.show_event_time}
                 @change=${(e) => this._set("show_event_time", e.target.checked)}
@@ -8191,8 +9993,8 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </ha-settings-row>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "wrapEventTitles")}</span>
-              <span slot="description">${t$1(locale, "wrapEventTitlesDesc")}</span>
+              <span slot="heading">${t$2(locale, "wrapEventTitles")}</span>
+              <span slot="description">${t$2(locale, "wrapEventTitlesDesc")}</span>
               <ha-switch
                 .checked=${this._config.wrap_event_titles}
                 @change=${(e) => this._set("wrap_event_titles", e.target.checked)}
@@ -8200,15 +10002,15 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </ha-settings-row>
 
             <label class="selector-control">
-              <span>${t$1(locale, "timeFormat")}</span>
+              <span>${t$2(locale, "timeFormat")}</span>
               <ha-selector
                 .hass=${this.hass}
                 .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "12h", label: t$1(locale, "twelveHour") },
-                    { value: "24h", label: t$1(locale, "twentyFourHour") },
+                    { value: "12h", label: t$2(locale, "twelveHour") },
+                    { value: "24h", label: t$2(locale, "twentyFourHour") },
                 ],
             },
         }}
@@ -8223,78 +10025,78 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </label>
 
             <div class="event-typography">
-              ${this._renderTypographyNumber(t$1(locale, "eventFontSize"), "event_font_size", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "eventFontSize"), "event_font_size", " px")}
               <ha-settings-row>
-                <span slot="heading">${t$1(locale, "eventFontAutoFit")}</span>
-                <span slot="description">${t$1(locale, "eventFontAutoFitDesc")}</span>
+                <span slot="heading">${t$2(locale, "eventFontAutoFit")}</span>
+                <span slot="description">${t$2(locale, "eventFontAutoFitDesc")}</span>
                 <ha-switch name="event_font_auto_fit"
                   .checked=${this._config.event_font_auto_fit}
                   @change=${(e) => this._set("event_font_auto_fit", e.target.checked)}
                 ></ha-switch>
               </ha-settings-row>
-              ${this._renderTypographyNumber(t$1(locale, "eventFontMinSize"), "event_font_min_size", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "eventFontMinSize"), "event_font_min_size", " px")}
               <ha-settings-row>
-                <span slot="heading" id="event-fit-width-label">${t$1(locale, "eventFontUnboundedWidth")} (px)</span>
-                <span slot="description" id="event-fit-width-help">${t$1(locale, "eventFontUnboundedWidthDesc")}</span>
+                <span slot="heading" id="event-fit-width-label">${t$2(locale, "eventFontUnboundedWidth")} (px)</span>
+                <span slot="description" id="event-fit-width-help">${t$2(locale, "eventFontUnboundedWidthDesc")}</span>
                 <input type="number" name="event_font_unbounded_below_width" min="0" max="2000" step="1"
                   aria-labelledby="event-fit-width-label" aria-describedby="event-fit-width-help"
                   .value=${String(this._config.event_font_unbounded_below_width)}
                   @change=${(e) => this._setBoundedNumber("event_font_unbounded_below_width", e, 0, 2000)}
                 />
               </ha-settings-row>
-              ${this._renderTypographyNumber(t$1(locale, "eventFontWeight"), "event_font_weight")}
-              ${this._renderFontFamily(locale, t$1(locale, "eventFont"), "event_font_family")}
-              ${this._renderTypographyNumber(t$1(locale, "eventLineHeight"), "event_line_height")}
-              ${this._renderTypographyNumber(t$1(locale, "eventLetterSpacing"), "event_letter_spacing", " px")}
-              ${this._renderTypographyNumber(t$1(locale, "eventTimeFontSize"), "event_time_font_size", " px")}
-              ${this._renderTypographyNumber(t$1(locale, "eventTimeFontWeight"), "event_time_font_weight")}
+              ${this._renderTypographyNumber(t$2(locale, "eventFontWeight"), "event_font_weight")}
+              ${this._renderFontFamily(locale, t$2(locale, "eventFont"), "event_font_family")}
+              ${this._renderTypographyNumber(t$2(locale, "eventLineHeight"), "event_line_height")}
+              ${this._renderTypographyNumber(t$2(locale, "eventLetterSpacing"), "event_letter_spacing", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "eventTimeFontSize"), "event_time_font_size", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "eventTimeFontWeight"), "event_time_font_weight")}
             </div>
           </section>
 
           ${renderDayMediaEditor(Array.isArray(this._config.day_media) ? this._config.day_media : [], (rules) => this._set("day_media", rules))}
 
           <section class="editor-section">
-            <h3>${t$1(locale, "monthTypography")}</h3>
+            <h3>${t$2(locale, "monthTypography")}</h3>
             <div class="event-typography">
-              ${this._renderTypographyNumber(t$1(locale, "monthDayFontSize"), "month_day_font_size", " px")}
-              ${this._renderTypographyNumber(t$1(locale, "monthDayFontWeight"), "month_day_font_weight")}
-              ${this._renderFontFamily(locale, t$1(locale, "monthDayFontFamily"), "month_day_font_family")}
-              ${this._renderTypographyNumber(t$1(locale, "monthWeekdayFontSize"), "month_weekday_font_size", " px")}
-              ${this._renderTypographyNumber(t$1(locale, "monthWeekdayFontWeight"), "month_weekday_font_weight")}
-              ${this._renderFontFamily(locale, t$1(locale, "monthWeekdayFontFamily"), "month_weekday_font_family")}
+              ${this._renderTypographyNumber(t$2(locale, "monthDayFontSize"), "month_day_font_size", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "monthDayFontWeight"), "month_day_font_weight")}
+              ${this._renderFontFamily(locale, t$2(locale, "monthDayFontFamily"), "month_day_font_family")}
+              ${this._renderTypographyNumber(t$2(locale, "monthWeekdayFontSize"), "month_weekday_font_size", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "monthWeekdayFontWeight"), "month_weekday_font_weight")}
+              ${this._renderFontFamily(locale, t$2(locale, "monthWeekdayFontFamily"), "month_weekday_font_family")}
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t$1(locale, "viewTitleTypography")}</h3>
+            <h3>${t$2(locale, "viewTitleTypography")}</h3>
             <div class="event-typography">
-              ${this._renderTypographyNumber(t$1(locale, "viewTitleFontSize"), "view_title_font_size", " px")}
-              ${this._renderTypographyNumber(t$1(locale, "viewTitleFontWeight"), "view_title_font_weight")}
-              ${this._renderFontFamily(locale, t$1(locale, "viewTitleFontFamily"), "view_title_font_family")}
+              ${this._renderTypographyNumber(t$2(locale, "viewTitleFontSize"), "view_title_font_size", " px")}
+              ${this._renderTypographyNumber(t$2(locale, "viewTitleFontWeight"), "view_title_font_weight")}
+              ${this._renderFontFamily(locale, t$2(locale, "viewTitleFontFamily"), "view_title_font_family")}
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t$1(locale, "fontSource")}</h3>
+            <h3>${t$2(locale, "fontSource")}</h3>
             <label class="selector-control">
-              <span>${t$1(locale, "fontStylesheetUrl")}</span>
+              <span>${t$2(locale, "fontStylesheetUrl")}</span>
               <input type="text" name="font_stylesheet_url" inputmode="url" .value=${this._config.font_stylesheet_url}
                 @change=${(e) => {
             const input = e.target;
             this._set("font_stylesheet_url", input.value);
             input.value = this._config.font_stylesheet_url;
         }} />
-              <small>${t$1(locale, "fontStylesheetHelp")}</small>
+              <small>${t$2(locale, "fontStylesheetHelp")}</small>
             </label>
-            <small>${t$1(locale, "fontFamilyHelp")}</small>
+            <small>${t$2(locale, "fontFamilyHelp")}</small>
           </section>
 
           <section class="editor-section">
-            <h3>${t$1(locale, "scheduleWindow")}</h3>
+            <h3>${t$2(locale, "scheduleWindow")}</h3>
 
             <div class="time-window">
               <label class="selector-control">
-                <span>${t$1(locale, "visibleStartHour")}</span>
+                <span>${t$2(locale, "visibleStartHour")}</span>
                 <ha-selector
                   .hass=${this.hass}
                   .selector=${{
@@ -8317,7 +10119,7 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
               </label>
 
               <label class="selector-control">
-                <span>${t$1(locale, "visibleEndHour")}</span>
+                <span>${t$2(locale, "visibleEndHour")}</span>
                 <ha-selector
                   .hass=${this.hass}
                   .selector=${{
@@ -8337,17 +10139,17 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             }
         }}
                 ></ha-selector>
-                <small class="helper-text">${t$1(locale, "visibleEndHourHelper")}</small>
+                <small class="helper-text">${t$2(locale, "visibleEndHourHelper")}</small>
               </label>
             </div>
           </section>
 
           <section class="editor-section">
-            <h3>${t$1(locale, "background")}</h3>
+            <h3>${t$2(locale, "background")}</h3>
 
             <ha-settings-row>
-              <span slot="heading">${t$1(locale, "glassBackground")}</span>
-              <span slot="description">${t$1(locale, "glassBackgroundDesc")}</span>
+              <span slot="heading">${t$2(locale, "glassBackground")}</span>
+              <span slot="description">${t$2(locale, "glassBackgroundDesc")}</span>
               <ha-switch
                 .checked=${this._config.glass_background}
                 @change=${(e) => this._set("glass_background", e.target.checked)}
@@ -8357,13 +10159,13 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             <div class="media-picker">
               <div class="media-picker-heading">
                 <div>
-                  <span>${t$1(locale, "backgroundMedia")}</span>
-                  <small>${t$1(locale, "backgroundMediaHelper")}</small>
+                  <span>${t$2(locale, "backgroundMedia")}</span>
+                  <small>${t$2(locale, "backgroundMediaHelper")}</small>
                 </div>
                 ${this._config.background_media
             ? b `
                       <button type="button" class="text-button" @click=${() => this._set("background_media", null)}>
-                        ${t$1(locale, "removeBackgroundImage")}
+                        ${t$2(locale, "removeBackgroundImage")}
                       </button>
                     `
             : A}
@@ -8377,16 +10179,16 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
             </div>
 
             <ha-textfield
-              label=${t$1(locale, "backgroundImage")}
+              label=${t$2(locale, "backgroundImage")}
               .value=${this._config.background_image}
-              helper=${t$1(locale, "backgroundImageHelper")}
+              helper=${t$2(locale, "backgroundImageHelper")}
               @change=${(e) => this._set("background_image", e.target.value.trim())}
             ></ha-textfield>
 
             <div class="background-controls">
-              ${this._renderNumberSlider(t$1(locale, "cardOpacity"), "card_opacity", 0, 100, "%")}
-              ${this._renderNumberSlider(t$1(locale, "backgroundImageOpacity"), "background_image_opacity", 0, 100, "%")}
-              ${this._renderNumberSlider(t$1(locale, "backgroundBlur"), "background_blur", 0, 20, "px")}
+              ${this._renderNumberSlider(t$2(locale, "cardOpacity"), "card_opacity", 0, 100, "%")}
+              ${this._renderNumberSlider(t$2(locale, "backgroundImageOpacity"), "background_image_opacity", 0, 100, "%")}
+              ${this._renderNumberSlider(t$2(locale, "backgroundBlur"), "background_blur", 0, 20, "px")}
             </div>
           </section>
         </div>
@@ -8396,13 +10198,13 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
       <ha-expansion-panel outlined .expanded=${true}>
         <div slot="header" class="panel-header">
           <ha-icon icon="mdi:lightning-bolt"></ha-icon>
-          ${t$1(locale, "features")}
+          ${t$2(locale, "features")}
         </div>
 
         <div class="panel-content">
           <ha-settings-row>
-            <span slot="heading">${t$1(locale, "weatherForecast")}</span>
-            <span slot="description">${t$1(locale, "weatherForecastDesc")}</span>
+            <span slot="heading">${t$2(locale, "weatherForecast")}</span>
+            <span slot="description">${t$2(locale, "weatherForecastDesc")}</span>
             <ha-switch
               .checked=${this._config.show_weather}
               @change=${(e) => this._set("show_weather", e.target.checked)}
@@ -8410,15 +10212,15 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
           </ha-settings-row>
 
           <label class="selector-control">
-            <span>${t$1(locale, "weatherIconStyle")}</span>
+            <span>${t$2(locale, "weatherIconStyle")}</span>
             <ha-selector
               .hass=${this.hass}
               .selector=${{
             select: {
                 mode: "dropdown",
                 options: [
-                    { value: "static", label: t$1(locale, "static") },
-                    { value: "animated", label: t$1(locale, "animated") },
+                    { value: "static", label: t$2(locale, "static") },
+                    { value: "animated", label: t$2(locale, "animated") },
                 ],
             },
         }}
@@ -8436,7 +10238,7 @@ let AuroraCalendarCardEditor = class AuroraCalendarCardEditor extends i$3 {
     `;
     }
 };
-AuroraCalendarCardEditor.styles = i$6 `
+AuroraCalendarCardEditor.styles = i$8 `
     :host {
       display: flex;
       flex-direction: column;
@@ -8615,7 +10417,7 @@ AuroraCalendarCardEditor.styles = i$6 `
     }
   `;
 __decorate([
-    n$3({ attribute: false })
+    n$5({ attribute: false })
 ], AuroraCalendarCardEditor.prototype, "hass", void 0);
 __decorate([
     r$2()
@@ -8624,7 +10426,7 @@ __decorate([
     r$2()
 ], AuroraCalendarCardEditor.prototype, "_customFonts", void 0);
 AuroraCalendarCardEditor = __decorate([
-    t$2("aurora-calendar-card-editor")
+    t$3("aurora-calendar-card-editor")
 ], AuroraCalendarCardEditor);
 window.customCards = window.customCards || [];
 window.customCards.push({

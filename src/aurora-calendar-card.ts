@@ -34,6 +34,7 @@ import {
   getViewTitle,
   loadPersistedView,
   localToday,
+  normalizeViewMode,
   persistView,
 } from "./utils.js";
 import { fetchEventsForRange } from "./event-utils.js";
@@ -42,6 +43,7 @@ import { localeFromHass, t, viewModeLabel } from "./localize.js";
 import "./calendar-month.js";
 import "./calendar-week-box.js";
 import "./calendar-time.js";
+import { FamilyDisplayClock, FamilySubscription, familyEvents, type FamilyProfile } from "./family-profile.js";
 
 const VIEW_ICONS: Record<ViewMode, string> = {
   Month: "mdi:calendar-month",
@@ -62,6 +64,18 @@ export class AuroraCalendarCard extends LitElement {
   @property({ attribute: false }) hass!: HomeAssistant;
 
   @state() private _config!: AuroraCalendarConfig;
+  @state() private _family?: FamilyProfile;
+  private _familyBase?: AuroraCalendarConfig;
+
+  constructor() {
+    super();
+    new FamilyDisplayClock(this, () => Boolean(this._family && this._family.display?.follow_current_month !== false && wallDisplayOptions(this._config).enabled));
+    new FamilySubscription(this, () => this._familyBase?.family_profile, ({ profile }) => {
+      const defaultChanged = this._family?.calendar?.default_view !== profile.calendar?.default_view;
+      this._family = profile;
+      this._applyFamilyConfig(defaultChanged);
+    });
+  }
   @state() private _viewMode: ViewMode = "Month";
   @state() private _offset = 0;
   @state() private _events: CalendarEvent[] = [];
@@ -182,9 +196,19 @@ export class AuroraCalendarCard extends LitElement {
   // ------------------------------------------------------------------
 
   setConfig(config: AuroraCalendarConfig): void {
+    if (this._familyBase?.family_profile !== config.family_profile) this._family = undefined;
+    this._familyBase = config;
+    this._applyFamilyConfig();
+  }
+
+  private _applyFamilyConfig(applyDefault = true): void {
+    if (!this._familyBase) return;
+    const config = { ...this._familyBase, ...this._family?.calendar };
     const integration = config.integration || "aurora_calendar";
     this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
     this._storageKey = `aurora-calendar-${integration}`;
+    if (applyDefault && this._family?.calendar?.default_view && VIEW_MODES.includes(this._family.calendar.default_view))
+      this._viewMode = this._family.calendar.default_view;
   }
 
   getCardSize(): number {
@@ -257,6 +281,9 @@ export class AuroraCalendarCard extends LitElement {
   // ------------------------------------------------------------------
 
   private get _calendars(): CalendarInfo[] {
+    if (Array.isArray(this._family?.calendar?.sources)) return this._family.calendar.sources
+      .filter((item) => item.enabled !== false && /^calendar\.[a-z0-9_]+$/.test(item.entity))
+      .map((item) => ({ entity_id: item.entity, person: item.label || item.entity, color: item.color || "#3b82f6", avatar: "" }));
     const persons = this._persons;
     return ((this._configAttrs.calendars as CalendarInfo[] | undefined) ?? []).map((cal) => {
       const fallbackPerson = cal.entity_id
@@ -305,14 +332,38 @@ export class AuroraCalendarCard extends LitElement {
     return this._personAvatarMarkup(event.person, calendar?.color || event.color, calendar?.avatar);
   }
 
+  private get _managedWall(): boolean {
+    return Boolean(this._family && wallDisplayOptions(this._config).enabled);
+  }
+
+  private get _displayDate(): Date | undefined {
+    if (!this._managedWall) return undefined;
+    const period = this._family?.display;
+    return period && !period.follow_current_month
+      ? new Date(period.year, period.month - 1, 1)
+      : localToday(new Date(), this.hass?.config?.time_zone);
+  }
+
+  private get _visibleView(): ViewMode {
+    return this._managedWall ? normalizeViewMode(this._family?.calendar?.default_view) : this._viewMode;
+  }
+
+  private get _visibleRange(): [Date, Date] {
+    const anchor = this._displayDate;
+    return getDateRange(this._visibleView, anchor ? 0 : this._offset, this._config.week_start, anchor);
+  }
+
   private get _fetchKey(): string {
-    const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
-    const cals = this._calendars.map((c) => c.entity_id).sort().join(",");
+    const [start, end] = this._visibleRange;
+    const cals = JSON.stringify(this._calendars.map((c) => [c.entity_id, c.person, c.color]));
     return `${start.toISOString()}|${end.toISOString()}|${cals}`;
   }
 
   private get _filteredEvents(): CalendarEvent[] {
-    return this._events.filter((e) => this._filters[e.person] !== false);
+    const events = this._events.filter((e) => this._filters[e.person] !== false);
+    if (!this._family?.recurring_dates?.length) return events;
+    const [start, end] = this._visibleRange;
+    return [...events, ...familyEvents(this._family.recurring_dates, start, end)];
   }
 
   private get _weatherEntity(): string {
@@ -320,7 +371,7 @@ export class AuroraCalendarCard extends LitElement {
   }
 
   private get _weatherFetchKey(): string {
-    const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
+    const [start, end] = this._visibleRange;
     return [
       this._config.show_weather ? "show" : "hide",
       this._weatherEntity,
@@ -330,7 +381,7 @@ export class AuroraCalendarCard extends LitElement {
   }
 
   private async _fetchEvents(): Promise<void> {
-    const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
+    const [start, end] = this._visibleRange;
     const calendars = this._calendars;
     const requestId = ++this._fetchRequestId;
     if (calendars.length === 0) {
@@ -479,6 +530,9 @@ export class AuroraCalendarCard extends LitElement {
   }
 
   private get _persons(): PersonInfo[] {
+    if (this._family?.calendar?.sources) return this._calendars.map((calendar) => ({
+      person: calendar.person, slug: calendar.entity_id.split(".")[1], color: calendar.color, avatar: calendar.avatar,
+    }));
     return (this._configAttrs.persons as PersonInfo[] | undefined) ?? [];
   }
 
@@ -556,7 +610,7 @@ export class AuroraCalendarCard extends LitElement {
   }
 
   private _jumpDateValue(start: Date): string {
-    const active = this._viewMode === "Today" || this._viewMode === "Next 7 Days"
+    const active = this._visibleView === "Today" || this._visibleView === "Next 7 Days"
       ? start
       : localToday();
     return this._dateInputValue(active);
@@ -580,15 +634,15 @@ export class AuroraCalendarCard extends LitElement {
     if (Number.isNaN(selected.getTime())) return;
 
     const today = localToday();
-    if (this._viewMode === "Today") {
+    if (this._visibleView === "Today") {
       this._offset = this._dayDiff(today, selected);
-    } else if (this._viewMode === "Next 7 Days") {
+    } else if (this._visibleView === "Next 7 Days") {
       this._offset = Math.trunc(this._dayDiff(today, selected) / 7);
-    } else if (this._viewMode === "Week") {
+    } else if (this._visibleView === "Week") {
       const currentStart = getDateRange("Week", 0, this._config.week_start)[0];
       const selectedStart = this._startOfWeek(selected);
       this._offset = Math.trunc(this._dayDiff(currentStart, selectedStart) / 7);
-    } else if (this._viewMode === "Biweek") {
+    } else if (this._visibleView === "Biweek") {
       const currentStart = getDateRange("Biweek", 0, this._config.week_start)[0];
       const selectedStart = this._startOfWeek(selected);
       this._offset = Math.trunc(this._dayDiff(currentStart, selectedStart) / 14);
@@ -628,10 +682,11 @@ export class AuroraCalendarCard extends LitElement {
   }
 
   private _defaultCreateDate(): Date {
-    const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
+    if (this._displayDate) return this._displayDate;
+    const [start, end] = this._visibleRange;
     const today = localToday();
     if (today >= start && today <= end) return today;
-    if (this._viewMode === "Month") {
+    if (this._visibleView === "Month") {
       return new Date(today.getFullYear(), today.getMonth() + this._offset, 1);
     }
     return start;
@@ -1533,14 +1588,14 @@ export class AuroraCalendarCard extends LitElement {
     if (!this._config || !this.hass) return html``;
 
     const locale = localeFromHass(this.hass);
-    const [start, end] = getDateRange(this._viewMode, this._offset, this._config.week_start);
-    const title = getViewTitle(this._viewMode, this._offset, start, end, locale);
+    const [start, end] = this._visibleRange;
+    const title = getViewTitle(this._visibleView, this._offset, start, end, locale, this._displayDate);
     const persons = this._persons;
     const filters = this._filters;
     const activePersons = persons.filter((p) => filters[p.person] !== false);
     const filterStack = activePersons.length ? activePersons.slice(0, 2) : [];
     const hiddenFilterCount = Math.max(0, activePersons.length - filterStack.length);
-    const configured = persons.length > 0;
+    const configured = persons.length > 0 || this._calendars.length > 0 || !!this._config.family_profile;
     const days = this._daysInRange(start, end);
     const weatherByDate = this._config.show_weather ? this._weatherByDate : {};
     const eventCountsByPerson: Record<string, number> = {};
@@ -1550,7 +1605,7 @@ export class AuroraCalendarCard extends LitElement {
 
     // Reference month for the month grid (start may be prior-month padding)
     const today = localToday();
-    const refDate = new Date(today.getFullYear(), today.getMonth() + this._offset, 1);
+    const refDate = this._displayDate ?? new Date(today.getFullYear(), today.getMonth() + this._offset, 1);
     const surfaceClasses = [
       "aurora-card",
       `height-${this._config.height_mode || "auto"}`,
@@ -1558,13 +1613,14 @@ export class AuroraCalendarCard extends LitElement {
       this._backgroundImageSource ? "has-background-image" : "",
     ].filter(Boolean).join(" ");
     const shellClasses = `height-${this._config.height_mode || "auto"}`;
+    const wall = wallDisplayOptions(this._config);
 
     return html`
       <ha-card class=${shellClasses}>
-        <div class=${surfaceClasses} style=${this._appearanceStyle()}>
+        <div class=${surfaceClasses} ?data-wall=${wall.enabled} style=${this._appearanceStyle()}>
 
-          <div class="top-toolbar">
-            <div class="filter-control-wrap">
+          <div class="top-toolbar" ?hidden=${!wall.showToolbar}>
+            <div class="filter-control-wrap" ?hidden=${!wall.show_filters}>
               <button
                 class="filter-trigger ${this._filterMenuOpen ? "open" : ""}"
                 @click=${this._toggleFilterMenu}
@@ -1615,27 +1671,27 @@ export class AuroraCalendarCard extends LitElement {
               ` : nothing}
             </div>
 
-            <span class="view-title">${title}</span>
+            <span class="view-title" ?hidden=${!wall.show_calendar_title}>${title}</span>
 
-            <div class="toolbar-actions">
-              <div class="view-control-wrap">
+            <div class="toolbar-actions" ?hidden=${!wall.showActions}>
+              <div class="view-control-wrap" ?hidden=${!wall.show_view_selector}>
                 <button
                   class="view-trigger ${this._viewMenuOpen ? "open" : ""}"
                   @click=${this._toggleViewMenu}
                   aria-label=${t(locale, "calendarView")}
                   aria-expanded=${this._viewMenuOpen}
                 >
-                  <span>${viewModeLabel(locale, this._viewMode)}</span>
+                  <span>${viewModeLabel(locale, this._visibleView)}</span>
                   <span class="chevron">⌄</span>
                 </button>
                 ${this._viewMenuOpen ? html`
                   <div class="view-menu" role="menu">
                     ${VIEW_MODES.map((mode) => html`
                       <button
-                        class="view-option ${this._viewMode === mode ? "active" : ""}"
+                        class="view-option ${this._visibleView === mode ? "active" : ""}"
                         @click=${() => this._selectView(mode)}
                         role="menuitemradio"
-                        aria-checked=${this._viewMode === mode}
+                        aria-checked=${this._visibleView === mode}
                       >
                         <ha-icon icon=${VIEW_ICONS[mode]}></ha-icon>
                         <span>${viewModeLabel(locale, mode)}</span>
@@ -1645,7 +1701,7 @@ export class AuroraCalendarCard extends LitElement {
                 ` : nothing}
               </div>
 
-              <div class="jump-control-wrap">
+              <div class="jump-control-wrap" ?hidden=${!wall.show_jump_to}>
                 <button
                   class="jump-trigger ${this._jumpMenuOpen ? "open" : ""}"
                   @click=${this._toggleJumpMenu}
@@ -1658,8 +1714,8 @@ export class AuroraCalendarCard extends LitElement {
                 ${this._jumpMenuOpen ? html`
                   <div class="jump-menu">
                     <label class="jump-field">
-                      <span>${this._viewMode === "Month" ? viewModeLabel(locale, "Month") : t(locale, "jumpTo")}</span>
-                      ${this._viewMode === "Month" ? html`
+                      <span>${this._visibleView === "Month" ? viewModeLabel(locale, "Month") : t(locale, "jumpTo")}</span>
+                      ${this._visibleView === "Month" ? html`
                         <input
                           type="month"
                           .value=${this._jumpMonthValue()}
@@ -1679,12 +1735,12 @@ export class AuroraCalendarCard extends LitElement {
                 ` : nothing}
               </div>
 
-              <div class="nav-controls" aria-label=${t(locale, "calendarNavigation")}>
-                <button class="nav-btn" @click=${() => this._navigate(-1)} aria-label=${t(locale, "previous")}>
+              <div class="nav-controls" ?hidden=${!wall.show_today && !wall.show_navigation} aria-label=${t(locale, "calendarNavigation")}>
+                <button class="nav-btn" ?hidden=${!wall.show_navigation} @click=${() => this._navigate(-1)} aria-label=${t(locale, "previous")}>
                   &#8249;
                 </button>
-                <button class="today-btn" @click=${this._resetToToday}>${t(locale, "today")}</button>
-                <button class="nav-btn" @click=${() => this._navigate(1)} aria-label=${t(locale, "next")}>
+                <button class="today-btn" ?hidden=${!wall.show_today} @click=${this._resetToToday}>${t(locale, "today")}</button>
+                <button class="nav-btn" ?hidden=${!wall.show_navigation} @click=${() => this._navigate(1)} aria-label=${t(locale, "next")}>
                   &#8250;
                 </button>
               </div>
@@ -1694,7 +1750,7 @@ export class AuroraCalendarCard extends LitElement {
           <div class="calendar-area">
             ${this._loading ? html`<div class="loading-badge">${t(locale, "loading")}</div>` : nothing}
             ${configured
-              ? this._viewMode === "Month"
+              ? this._visibleView === "Month"
                 ? html`
                     <aurora-calendar-month
                       .events=${this._filteredEvents}
@@ -1710,11 +1766,14 @@ export class AuroraCalendarCard extends LitElement {
                       .locale=${locale}
                       .persons=${persons}
                       .dayClickable=${this._config.tap_day_opens_day_view}
+                      .wallDisplay=${wall.enabled}
+                      .family=${this._family}
+                      .hass=${this.hass}
                       @aurora-day-select=${this._handleDaySelect}
                       @aurora-event-open=${this._handleEventOpen}
                     ></aurora-calendar-month>
                   `
-                : this._viewMode === "Biweek"
+                : this._visibleView === "Biweek"
                   ? html`
                     <aurora-calendar-month
                       .events=${this._filteredEvents}
@@ -1730,11 +1789,14 @@ export class AuroraCalendarCard extends LitElement {
                       .locale=${locale}
                       .persons=${persons}
                       .dayClickable=${this._config.tap_day_opens_day_view}
+                      .wallDisplay=${wall.enabled}
+                      .family=${this._family}
+                      .hass=${this.hass}
                       @aurora-day-select=${this._handleDaySelect}
                       @aurora-event-open=${this._handleEventOpen}
                     ></aurora-calendar-month>
                   `
-                  : this._viewMode === "Week"
+                  : this._visibleView === "Week"
                     ? html`
                     <aurora-calendar-week-box
                       .events=${this._filteredEvents}
@@ -1755,11 +1817,11 @@ export class AuroraCalendarCard extends LitElement {
                       .events=${this._timeGridEvents}
                       .days=${days}
                       .config=${this._config}
-                      .viewMode=${this._viewMode}
+                      .viewMode=${this._visibleView}
                       .weatherByDate=${weatherByDate}
                       .weatherEntity=${this._weatherEntity}
                       .locale=${locale}
-                      .autoScrollToNow=${this._viewMode === "Today" || this._viewMode === "Next 7 Days"}
+                      .autoScrollToNow=${this._visibleView === "Today" || this._visibleView === "Next 7 Days"}
                       .persons=${persons}
                       @aurora-event-open=${this._handleEventOpen}
                       @aurora-event-move=${this._handleEventMove}
@@ -1773,6 +1835,7 @@ export class AuroraCalendarCard extends LitElement {
           </div>
           <button
             class="create-trigger floating-create-trigger"
+            ?hidden=${wall.enabled}
             @click=${this._openCreateDialog}
             aria-label=${t(locale, "addEvent")}
             title=${t(locale, "addEvent")}
@@ -1882,6 +1945,11 @@ export class AuroraCalendarCard extends LitElement {
       height: 100%;
       min-height: 0;
     }
+
+    .aurora-card[data-wall] { padding: 4px; }
+    .top-toolbar[hidden],
+    .top-toolbar [hidden],
+    .floating-create-trigger[hidden] { display: none !important; }
 
     .aurora-card.height-natural {
       overflow: visible;
@@ -3787,3 +3855,7 @@ window.customCards.push({
   preview: true,
   documentationURL: "https://github.com/davidlop28/ha-aurora-calendar",
 });
+import "./family-hero-card.js";
+import "./family-tasks-card.js";
+import "./family-manager-card.js";
+import { wallDisplayOptions } from "./wall-display.js";

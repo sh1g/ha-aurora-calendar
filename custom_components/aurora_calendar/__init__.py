@@ -13,6 +13,7 @@ import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers import entity_registry as er
 
 from .coordinator import AuroraCalendarCoordinator
+from .family import setup_family
 
 # Unique-id suffixes that were removed in the architecture refactor (layer 3→4).
 # Clean them out of the entity registry on first boot so they don't show as unavailable.
@@ -29,6 +30,11 @@ _TOGGLE_FILTER_SCHEMA = vol.Schema({vol.Required("person"): cv.string})
 _STATIC_URL_PATH = "/aurora_calendar_static"
 _CARD_FILENAME = "aurora-calendar-card.js"
 _RESOURCES_REGISTERED_KEY = f"{DOMAIN}_resources_registered"
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    await setup_family(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

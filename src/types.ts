@@ -1,5 +1,6 @@
 import type { AuroraDayStyleRule, AuroraEventStyleRule } from "./style-rules.js";
 import type { DayMediaRule } from "./day-media.js";
+import type { WallDisplayConfig } from "./wall-display.js";
 
 export type ViewMode = "Month" | "Week" | "Biweek" | "Today" | "Next 7 Days";
 
@@ -14,6 +15,14 @@ export interface AuroraBackgroundMedia {
 }
 
 export interface AuroraCalendarConfig {
+  family_profile?: string;
+  wall_display?: WallDisplayConfig;
+  show_filters?: boolean;
+  show_view_selector?: boolean;
+  show_jump_to?: boolean;
+  show_today?: boolean;
+  show_navigation?: boolean;
+  show_calendar_title?: boolean;
   type: string;
   integration: string;
 
@@ -169,6 +178,7 @@ export interface CalendarEvent {
   uid?: string;
   recurrenceId?: string;
   canDragEdit?: boolean;
+  appearanceIcon?: string;
 }
 
 export interface WeatherDay {
@@ -187,6 +197,7 @@ export interface HassEntityState {
 }
 
 export interface HomeAssistant {
+  config?: { time_zone?: string };
   locale?: {
     language?: string;
   };
@@ -206,6 +217,10 @@ export interface HomeAssistant {
 export type HassUnsubscribe = () => void;
 
 export interface HassConnection {
+  subscribeMessage?<T>(
+    callback: (event: T) => void,
+    message: Record<string, unknown>
+  ): Promise<HassUnsubscribe>;
   subscribeEvents<T>(
     callback: (event: T) => void,
     eventType?: string

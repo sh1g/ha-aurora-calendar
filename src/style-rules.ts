@@ -22,7 +22,7 @@ export interface DayAppearance {
   background_color?: string; background_opacity?: number; opacity?: number;
   border_color?: string; border_width?: number;
 }
-type Rule<M, S> = { id?: string; priority?: number; match: M; style: S };
+type Rule<M, S> = { id?: string; name?: string; enabled?: boolean; priority?: number; match: M; style: S };
 export type AuroraEventStyleRule = Rule<EventMatch, EventAppearance & { color?: string }>;
 export type AuroraDayStyleRule = Rule<DayMatch, DayAppearance>;
 
@@ -202,7 +202,7 @@ function resolveStyle<S extends object>(
   rules: unknown, matches: (match: unknown) => boolean, sanitize: (style: unknown) => S,
 ): Partial<S> {
   if (!Array.isArray(rules)) return {};
-  const matching = rules.filter(isRecord).filter((rule) => matches(rule.match))
+  const matching = rules.filter(isRecord).filter((rule) => rule.enabled !== false && matches(rule.match))
     .sort((a, b) => priority(b) - priority(a));
   const result: Partial<S> = {};
   // Apply weakest first. Stable sorting plus reversal gives earlier ties precedence.
@@ -213,7 +213,10 @@ function resolveStyle<S extends object>(
 }
 
 export function resolveEventStyle(rules: unknown, event: CalendarEvent, now = new Date()): EventAppearance {
-  return resolveStyle(rules, (rule) => matchEvent(rule, event, now) === true, sanitizeEventStyle);
+  return {
+    ...sanitizeEventStyle({ icon: event.appearanceIcon, icon_position: event.appearanceIcon ? "before_title" : undefined }),
+    ...resolveStyle(rules, (rule) => matchEvent(rule, event, now) === true, sanitizeEventStyle),
+  };
 }
 
 export function resolveDayStyle(

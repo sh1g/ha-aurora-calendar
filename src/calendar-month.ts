@@ -1,8 +1,11 @@
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { CalendarEvent, AuroraCalendarConfig, PersonInfo, WeatherByDate, WeekStart } from "./types.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { EventTitleFit } from "./event-title-fit.js";
+import { completeWallItems, wallRowHeights } from "./wall-display.js";
+import { familyMedia, hasManagedDayMedia, occursOn, type FamilyProfile } from "./family-profile.js";
+import type { HomeAssistant } from "./types.js";
 import { normalizeDayMedia, resolveDayMedia } from "./day-media.js";
 import { dayMediaCss, renderDayBackground, renderDayBadges } from "./day-media-rendering.js";
 import { cornerIconClass, dayCellStyle, eventAppearanceCss, eventAppearanceMap, eventChipStyle, eventTitle } from "./style-rendering.js";
@@ -78,9 +81,24 @@ export class AuroraCalendarMonth extends LitElement {
   @property({ attribute: false }) locale = "en";
   @property({ attribute: false }) persons: PersonInfo[] = [];
   @property({ type: Boolean }) dayClickable = false;
+  @property({ type: Boolean }) wallDisplay = false;
+  @property({ attribute: false }) family?: FamilyProfile;
+  @property({ attribute: false }) hass?: HomeAssistant;
   private _autoScrollKey = "";
   private _eventAppearance = new Map<CalendarEvent, EventAppearance>();
   private _dayMedia = normalizeDayMedia({});
+  private _wallObserver?: ResizeObserver;
+  private _wallFrame?: number;
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    if (this.hasUpdated && this.wallDisplay) this.requestUpdate();
+  }
+
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this._stopWallLayout();
+  }
 
   protected willUpdate(changed: Map<string, unknown>): void {
     if (changed.has("config")) this._dayMedia = normalizeDayMedia(this.config);
@@ -88,8 +106,74 @@ export class AuroraCalendarMonth extends LitElement {
 
   updated(): void {
     this._applyAppearanceVars();
+    if (this.wallDisplay) {
+      if (!this._wallObserver && typeof ResizeObserver !== "undefined") {
+        this._wallObserver = new ResizeObserver(this._scheduleWallLayout);
+        const grid = this.shadowRoot?.querySelector(".cells");
+        if (grid) this._wallObserver.observe(grid);
+      }
+      this._scheduleWallLayout();
+      return;
+    }
+    if (this._wallObserver || this._wallFrame !== undefined) {
+      this._stopWallLayout();
+    }
+    this.shadowRoot?.querySelector<HTMLElement>(".cells")?.style.removeProperty("grid-template-rows");
     this._syncScrollFades();
     this._autoScrollCurrentDayEvents();
+  }
+
+  private _stopWallLayout(): void {
+    this._wallObserver?.disconnect();
+    this._wallObserver = undefined;
+    if (this._wallFrame !== undefined) cancelAnimationFrame(this._wallFrame);
+    this._wallFrame = undefined;
+  }
+
+  private _scheduleWallLayout = (): void => {
+    if (this._wallFrame !== undefined || !this.isConnected || !this.wallDisplay) return;
+    // Let the shared title fitter apply its width-dependent font sizes first.
+    this._wallFrame = requestAnimationFrame(() => {
+      this._wallFrame = requestAnimationFrame(() => {
+        this._wallFrame = undefined;
+        this._fitWallRows();
+      });
+    });
+  };
+
+  private _fitWallRows(): void {
+    const grid = this.shadowRoot?.querySelector<HTMLElement>(".cells");
+    if (!grid || !grid.clientHeight) return;
+    const available = grid.clientHeight;
+    const cells = Array.from(grid.querySelectorAll<HTMLElement>(".cell")).map((cell) => {
+      const scroller = cell.querySelector<HTMLElement>(".events-scroll")!;
+      const chips = Array.from(scroller.querySelectorAll<HTMLElement>(".aurora-event-chip"));
+      const rect = scroller.getBoundingClientRect();
+      const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - rect.top);
+      const outside = cell.getBoundingClientRect().height - rect.height;
+      return { cell, scroller, chips, bottoms, outside };
+    });
+    const required: number[] = [];
+    for (const [index, { outside, bottoms }] of cells.entries()) {
+      const row = Math.floor(index / 7);
+      required[row] = Math.max(required[row] ?? 0, Math.ceil(outside + (bottoms[bottoms.length - 1] ?? 0) + 4));
+    }
+    const heights = wallRowHeights(available, required);
+    const rows = heights.map((height) => `${height}px`).join(" ");
+    if (grid.style.gridTemplateRows !== rows) grid.style.gridTemplateRows = rows;
+    for (const { cell, scroller, chips } of cells) {
+      const bounds = scroller.getBoundingClientRect();
+      const available = Math.min(bounds.bottom, cell.getBoundingClientRect().bottom) - bounds.top + 0.5;
+      const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - bounds.top);
+      const visible = completeWallItems(bottoms, available, 18);
+      for (const [chipIndex, chip] of chips.entries()) {
+        chip.toggleAttribute("data-wall-omitted", chipIndex >= visible);
+      }
+      const overflow = cell.querySelector<HTMLElement>(".wall-overflow")!;
+      const hiddenCount = chips.length - visible;
+      overflow.hidden = hiddenCount <= 0;
+      overflow.textContent = hiddenCount > 0 ? `+ ${hiddenCount} more` : "";
+    }
   }
 
   private _applyAppearanceVars(): void {
@@ -110,7 +194,7 @@ export class AuroraCalendarMonth extends LitElement {
     });
 
     return html`
-      <div class="month-grid ${this.config.show_calendar_grid_lines ? "" : "no-grid"} ${this.config.wrap_event_titles ? "wrap-titles" : ""}">
+      <div class="month-grid ${this.config.show_calendar_grid_lines ? "" : "no-grid"} ${this.config.wrap_event_titles ? "wrap-titles" : ""} ${this.wallDisplay ? "wall-grid" : ""}">
         <div class="col-headers">
           ${dayHeaders.map((d) => html`<div class="col-header">${d}</div>`)}
         </div>
@@ -123,24 +207,34 @@ export class AuroraCalendarMonth extends LitElement {
                 day.getFullYear() === this.currentYear);
             const isPast = day < today && !isToday;
             const events = this._eventsOn(day);
-            const media = resolveDayMedia(this._dayMedia, day, events, days[0], days[days.length - 1], now);
-            const topBadges = renderDayBadges(media.badges, "top", this._dayMedia.badgeGap);
+            const media = resolveDayMedia(this._dayMedia, day, events, days[0], days[days.length - 1], now,
+              hasManagedDayMedia(this.family, day));
+            const supplemental = familyMedia(this.family, day);
+            if (supplemental.length) {
+              const managed = resolveDayMedia(normalizeDayMedia({ ...this.config, day_media: supplemental }), day, events, day, day, now);
+              media.badges = [...managed.badges, ...media.badges].slice(0, this._dayMedia.maxBadges);
+              media.background = managed.background ?? media.background;
+            }
             const dayStyle = resolveDayStyle(this.config.day_styles, day, events, now);
+            const accent = this.family?.recurring_dates?.find((item) => item.display_mode === "day_accent" && occursOn(item, day));
+            const tintStyle = accent?.color && /^#[0-9a-f]{6}$/i.test(accent.color)
+              ? { background_color: accent.color, background_opacity: 0.18, ...dayStyle } : dayStyle;
+            const topBadges = renderDayBadges(media.badges, "top", this._dayMedia.badgeGap, this.hass);
             const first = events[0];
             const tint = first ? this._eventAppearance.get(first)?.background_color ?? first.color : undefined;
             const grouped = this._groupEvents(events, day);
-            const focusEventId = isToday ? this._focusEventId(events, day) : "";
+            const focusEventId = isToday && !this.wallDisplay ? this._focusEventId(events, day) : "";
             const weather = this.weatherByDate[dateKey(day)];
             const temps = weather ? weatherTempParts(weather) : null;
             const shouldDimOtherMonth = this.dimOtherMonths && !isCurrent;
 
             return html`
               <div
-                style=${styleMap(dayCellStyle(dayStyle, tint))}
+                style=${styleMap(dayCellStyle(tintStyle, tint))}
                 class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""} ${media.background ? "has-day-media" : ""}"
               >
-                ${renderDayBackground(media.background)}
-                <div class="day-meta ${media.badges.some((badge) => badge.position.startsWith("top")) ? "has-top-badges" : ""} ${weather ? "has-weather" : ""}">
+                ${renderDayBackground(media.background, this.hass)}
+                <div class="day-meta ${weather ? "has-weather" : ""}">
                   ${this.dayClickable
                     ? html`<button
                         class="day-num clickable ${isToday ? "circle" : ""}"
@@ -165,6 +259,8 @@ export class AuroraCalendarMonth extends LitElement {
                     </button>
                   ` : ""}
                   ${topBadges}
+                  ${accent?.icon && /^mdi:[a-z0-9-]+$/.test(accent.icon)
+                    ? html`<ha-icon .icon=${accent.icon} title=${accent.title ?? "Special date"}></ha-icon>` : nothing}
                 </div>
                 <div class="events-wrap">
                   <div
@@ -181,8 +277,9 @@ export class AuroraCalendarMonth extends LitElement {
                   ${grouped.expiredTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   ${grouped.activeTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   </div>
+                  ${this.wallDisplay ? html`<div class="wall-overflow" hidden></div>` : ""}
                 </div>
-                ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap)}
+                ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap, this.hass)}
               </div>
             `;
           })}
@@ -515,6 +612,29 @@ export class AuroraCalendarMonth extends LitElement {
       --fade-top-offset: 0px;
       --fade-top-size: 12px;
       --fade-bottom-size: 22px;
+    }
+
+    .wall-grid .cell { min-height: 0; padding-block: 4px; }
+    .wall-grid .day-meta { min-height: 38px; margin-bottom: 2px; }
+    .wall-grid .all-day-label { display: none; }
+    .wall-grid .events-scroll {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      overflow: clip;
+      padding-bottom: 0;
+      mask-image: none !important;
+    }
+    .wall-grid .all-day-stack { position: relative; top: auto; transform: none; }
+    .wall-grid [data-wall-omitted] { visibility: hidden; }
+    .wall-overflow {
+      position: absolute;
+      inset: auto 0 0;
+      height: 18px;
+      line-height: 18px;
+      font-size: 12px;
+      color: var(--secondary-text-color);
+      pointer-events: none;
     }
 
     .events-scroll.can-scroll-down {

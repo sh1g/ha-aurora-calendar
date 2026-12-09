@@ -24,3 +24,8 @@ icon-concepts.html
 # Editor
 .vscode/
 .idea/
+/aurora-family-private/
+/family-user-media/
+/private-media/
+/.storage/
+/local-media-import/

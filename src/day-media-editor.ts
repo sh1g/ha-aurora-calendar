@@ -1,10 +1,22 @@
 import { html } from "lit";
 import {
-  BACKGROUND_MODES, BACKGROUND_POSITIONS, BACKGROUND_REPEATS, BACKGROUND_SIZES, BADGE_POSITIONS, BADGE_SHAPES,
-  BLEND_MODES, DEFAULT_WATERMARK_OPACITY, OBJECT_FITS, SPAN_MODES, WATERMARK_POSITIONS, type DayMediaRule,
+  BACKGROUND_POSITIONS, BACKGROUND_REPEATS, BACKGROUND_SIZES, BADGE_POSITIONS, BADGE_SHAPES,
+  BLEND_MODES, DEFAULT_WATERMARK_OPACITY, NEW_DAY_IMAGE_OPACITY, OBJECT_FITS, SPAN_MODES, WATERMARK_POSITIONS,
+  dayImageOpacity, type DayMediaRule,
 } from "./day-media.js";
 
-export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayMediaRule[]) => void) {
+export function dayImageOpacityControl(value: number, update: (opacity: number) => void) {
+  const percent = Math.round(value * 10000) / 100;
+  return html`<label class="selector-control"><span>Opacity <output>${percent}%</output></span>
+    <input type="range" min="0" max="100" step="1" .value=${String(Math.round(percent))}
+      @input=${(event: Event) => update((event.target as HTMLInputElement).valueAsNumber / 100)}>
+  </label>`;
+}
+
+type ImageEditor = (media: DayMediaRule["media"], change: (source?: string) => void) => unknown;
+
+export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayMediaRule[]) => void, imageEditor?: ImageEditor,
+  backgroundOpacity?: number) {
   return html`<section class="editor-section">
     <h3>Day Media</h3>
     ${rules.map((rule, index) => {
@@ -12,6 +24,9 @@ export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayM
         <button type="button" @click=${() => update(rules.filter((_, i) => i !== index))}>Remove invalid rule</button>`;
       const media = rule.media;
       const watermark = media.type === "background" && media.render_mode !== "fill";
+      const display = media.type === "badge" ? "badge" : watermark ? "watermark" : "fill";
+      const opacity = dayImageOpacity(media.opacity, display === "badge" ? 1
+        : dayImageOpacity(backgroundOpacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08));
       const replace = (next: DayMediaRule) => update(rules.map((item, i) => i === index ? next : item));
       const field = (key: string, value: unknown) => replace({ ...rule, media: { ...media, [key]: value } });
       const textField = (label: string, key: string, value = "") => html`<label class="selector-control">
@@ -58,38 +73,49 @@ export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayM
               }
             }}></textarea>
         </label>
-        <label class="selector-control"><span>Media type</span>
+        <label class="selector-control"><span>Display style</span>
           <select @change=${(e: Event) => {
-            const type = (e.target as HTMLSelectElement).value === "background" ? "background" : "badge";
-            replace({ ...rule, media: { type, source: media.source, object_fit: media.object_fit, span_mode: media.span_mode } });
+            const mode = (e.target as HTMLSelectElement).value;
+            const shared = { source: media.source, span_mode: media.span_mode, opacity: media.opacity ?? opacity };
+            const next: DayMediaRule["media"] = mode === "badge" ? { ...shared, type: "badge" }
+              : { ...(media.type === "background" ? media : shared), type: "background",
+                render_mode: mode === "fill" ? "fill" : "watermark", opacity: shared.opacity,
+                object_fit: mode === "fill" ? "cover" : "contain",
+                ...(mode === "fill" && imageEditor ? { focal_x: 50, focal_y: 50 } : {}) };
+            replace({ ...rule, media: next });
           }}>
-            <option value="badge" ?selected=${media.type === "badge"}>Badge</option>
-            <option value="background" ?selected=${media.type === "background"}>Background</option>
+            <option value="badge" ?selected=${display === "badge"}>Badge</option>
+            <option value="watermark" ?selected=${display === "watermark"}>Watermark</option>
+            <option value="fill" ?selected=${display === "fill"}>Full background</option>
           </select>
         </label>
-        ${textField("Image source (/local/ or HTTPS)", "source", media.source)}
-        ${select("Object fit", "object_fit", media.object_fit ?? (watermark ? "contain" : "cover"), OBJECT_FITS)}
+        ${imageEditor ? imageEditor(media, (source) => field("source", source)) : textField("Image source (/local/ or HTTPS)", "source", media.source)}
+        ${imageEditor && display === "fill"
+          ? html`<label><span>Object fit</span><select @change=${(e: Event) => {
+            const fit = (e.target as HTMLSelectElement).value as "cover" | "contain";
+            replace({ ...rule, media: { ...media, type: "background", object_fit: fit, size: fit } });
+          }}>${OBJECT_FITS.map(fit => html`<option ?selected=${(media.object_fit ?? "cover") === fit}>${fit}</option>`)}</select></label>`
+          : select("Object fit", "object_fit", media.object_fit ?? (watermark ? "contain" : "cover"), OBJECT_FITS)}
         ${select("Span mode", "span_mode", media.span_mode ?? "all_days", SPAN_MODES)}
+        ${dayImageOpacityControl(opacity, (value) => field("opacity", value))}
         ${media.type === "badge" ? html`
           ${select("Shape", "shape", media.shape ?? "circle", BADGE_SHAPES)}
           ${select("Position", "position", media.position ?? "top_right", BADGE_POSITIONS)}
           ${numeric("Size (px)", "size", media.size ?? 30, 16, 64)}
-          ${numeric("Opacity", "opacity", media.opacity ?? 1, 0, 1, 0.01)}
           ${numeric("Border width (px)", "border_width", media.border_width ?? 0, 0, 4)}
           ${textField("Border color", "border_color", media.border_color)}
           ${numeric("Horizontal offset (px)", "offset_x", media.offset_x ?? 0, -20, 20)}
           ${numeric("Vertical offset (px)", "offset_y", media.offset_y ?? 0, -20, 20)}
         ` : html`
-          ${select("Render mode", "render_mode", watermark ? "watermark" : "fill", BACKGROUND_MODES)}
-          <p>Display the image as a subtle decorative mark inside the day cell instead of filling the entire background.</p>
           ${watermark ? html`
             ${numeric("Scale (%)", "scale", media.scale ?? 50, 20, 90)}
             ${select("Position", "position", media.position ?? "bottom_right", WATERMARK_POSITIONS)}
-            ${numeric("Opacity", "opacity", Math.min(0.25, media.opacity ?? DEFAULT_WATERMARK_OPACITY), 0, 0.25, 0.01)}
+          ` : imageEditor ? html`
+            ${numeric("Horizontal focal point (%)", "focal_x", media.focal_x ?? (media.position === "left" ? 0 : media.position === "right" ? 100 : 50), 0, 100)}
+            ${numeric("Vertical focal point (%)", "focal_y", media.focal_y ?? (media.position === "top" ? 0 : media.position === "bottom" ? 100 : 50), 0, 100)}
           ` : html`
             ${select("Position", "position", media.position ?? "center", BACKGROUND_POSITIONS)}
             ${select("Background size", "size", media.size ?? media.object_fit ?? "cover", BACKGROUND_SIZES)}
-            ${numeric("Opacity", "opacity", media.opacity ?? 0.08, 0, 0.5, 0.01)}
             ${select("Repeat", "repeat", media.repeat ?? "no-repeat", BACKGROUND_REPEATS)}
           `}
           ${select("Blend mode", "blend_mode", media.blend_mode ?? "normal", BLEND_MODES)}
@@ -97,7 +123,7 @@ export function renderDayMediaEditor(rules: DayMediaRule[], update: (rules: DayM
         <button type="button" @click=${() => update(rules.filter((_, i) => i !== index))}>Remove rule</button>
       </fieldset>`;
     })}
-    <button type="button" @click=${() => update([...rules, { match: {}, media: { type: "badge", source: "" } }])}>
+    <button type="button" @click=${() => update([...rules, { match: {}, media: { type: "badge", source: "", opacity: NEW_DAY_IMAGE_OPACITY } }])}>
       Add Day Media rule
     </button>
   </section>`;

@@ -1,12 +1,14 @@
 import { matchDayContext, safeColor } from "./style-rules.js";
 import type { CalendarEvent } from "./types.js";
 import { dateKey } from "./utils.js";
+import { stableLocalPhoto } from "./family-media.js";
 
 export const BADGE_POSITIONS = ["top_right", "top_left", "bottom_right", "bottom_left"] as const;
 export const BACKGROUND_POSITIONS = ["center", "top", "bottom", "left", "right"] as const;
 export const WATERMARK_POSITIONS = [...BACKGROUND_POSITIONS, "top_left", "top_right", "bottom_left", "bottom_right"] as const;
 export const BACKGROUND_MODES = ["watermark", "fill"] as const;
 export const DEFAULT_WATERMARK_OPACITY = 0.07;
+export const NEW_DAY_IMAGE_OPACITY = 0.2;
 export const BADGE_SHAPES = ["circle", "rounded", "square"] as const;
 export const OBJECT_FITS = ["cover", "contain"] as const;
 export const SPAN_MODES = ["all_days", "first_day", "last_day"] as const;
@@ -38,6 +40,8 @@ export type Background = MediaBase & {
   size: typeof BACKGROUND_SIZES[number];
   repeat: typeof BACKGROUND_REPEATS[number];
   blend_mode: typeof BLEND_MODES[number];
+  focal_x?: number;
+  focal_y?: number;
 };
 export interface DayMediaRule {
   name?: string;
@@ -58,11 +62,13 @@ const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const number = (value: unknown, min: number, max: number, fallback: number): number =>
   typeof value === "number" && Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
+export const dayImageOpacity = (value: unknown, fallback: number) => number(value, 0, 1, fallback);
 function option<T extends string>(value: unknown, choices: readonly T[], fallback: T): T {
   return typeof value === "string" && choices.some((choice) => choice === value) ? value as T : fallback;
 }
 
 export function safeMediaSource(source: unknown): string | undefined {
+  if (stableLocalPhoto(source)) return source;
   if (typeof source !== "string" || /[\\\u0000-\u001f\u007f]/.test(source)) return;
   const input = source.trim();
   try {
@@ -112,7 +118,7 @@ export function normalizeDayMedia(config: Settings) {
       appearance = {
         ...base, type: "badge",
         size: number(media.size, 16, 64, badgeSize),
-        opacity: number(media.opacity, 0, 1, 1),
+        opacity: dayImageOpacity(media.opacity, 1),
         position: option(media.position, BADGE_POSITIONS, "top_right"),
         shape: option(media.shape, BADGE_SHAPES, "circle"),
         border_width: number(media.border_width, 0, 4, 0),
@@ -123,15 +129,16 @@ export function normalizeDayMedia(config: Settings) {
     } else if (media.type === "background") {
       const renderMode = option(media.render_mode, BACKGROUND_MODES, "watermark");
       const watermark = renderMode === "watermark";
-      const maxOpacity = watermark ? 0.25 : 0.5;
-      const opacity = number(config.day_media_background_opacity, 0, maxOpacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08);
+      const opacity = dayImageOpacity(config.day_media_background_opacity, watermark ? DEFAULT_WATERMARK_OPACITY : 0.08);
       const objectFit = option(media.object_fit, OBJECT_FITS, watermark ? "contain" : "cover");
       appearance = {
         ...base, type: "background", render_mode: renderMode,
         scale: number(media.scale, 20, 90, 50),
         object_fit: objectFit,
         size: watermark ? objectFit : option(media.size, BACKGROUND_SIZES, objectFit),
-        opacity: number(media.opacity, 0, maxOpacity, opacity),
+        opacity: dayImageOpacity(media.opacity, opacity),
+        focal_x: typeof media.focal_x === "number" ? number(media.focal_x, 0, 100, 50) : undefined,
+        focal_y: typeof media.focal_y === "number" ? number(media.focal_y, 0, 100, 50) : undefined,
         position: watermark
           ? option(media.position, WATERMARK_POSITIONS, "bottom_right")
           : option(media.position, BACKGROUND_POSITIONS, "center"),
@@ -170,10 +177,13 @@ function withinSpan(
 
 export function resolveDayMedia(
   config: MediaConfig, day: Date, events: readonly CalendarEvent[], from: Date, to: Date, now = new Date(),
+  managedDate = false,
 ): ResolvedDayMedia {
   const result: ResolvedDayMedia = { badges: [] };
   let backgroundPriority = -Infinity;
   for (const rule of config.rules) {
+    // Local Dev seeds demonstration badges in this namespace. Managed dates use their own photo choices.
+    if (managedDate && rule.media.type === "badge" && rule.media.source.startsWith("/local/aurora-fixtures/")) continue;
     const eligible = rule.media.span_mode === "all_days" ? events
       : events.filter((event) => withinSpan(event, day, from, to, rule.media.span_mode));
     const matches = rule.eventMatch

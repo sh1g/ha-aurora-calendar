@@ -94,7 +94,8 @@ describe("Day Media rules", () => {
       repeat: "repeat-x", position: "center", object_fit: "cover", size: "cover",
     });
     const opaque: DayMediaRule = { ...winner, media: { ...winner.media, opacity: 9 } };
-    expect(resolved([opaque]).background?.opacity).toBe(0.5);
+    expect(resolved([opaque]).background?.opacity).toBe(1);
+    expect(resolved([{ ...winner, media: { ...winner.media, opacity: -1 } }]).background?.opacity).toBe(0);
   });
 
   it("defaults to a contained bottom-right watermark with subtle opacity", () => {
@@ -106,13 +107,13 @@ describe("Day Media rules", () => {
       .toMatchObject(defaults);
   });
 
-  it("normalizes explicit watermark settings while retaining mode-specific limits", () => {
+  it("preserves the requested watermark opacity while normalizing other settings", () => {
     const rule: DayMediaRule = { ...background("corner"), media: {
       type: "background", source: "/local/corner.jpg", render_mode: "watermark", position: "top_left",
       scale: 100, opacity: 1, object_fit: "cover", size: "auto", repeat: "repeat", blend_mode: "multiply",
     } };
     expect(resolved([rule]).background).toMatchObject({
-      render_mode: "watermark", position: "top_left", size: "cover", scale: 90, opacity: 0.25,
+      render_mode: "watermark", position: "top_left", size: "cover", scale: 90, opacity: 1,
       repeat: "no-repeat", blend_mode: "multiply",
     });
     const state = normalizeDayMedia({ day_media: [{ ...rule, media: { ...rule.media, scale: 1, opacity: undefined } } as DayMediaRule],
@@ -258,6 +259,62 @@ it("keeps one date-owned watermark as events change and hides only a failed sour
   await calendar.updateComplete;
   expect(layer.querySelector("img")).toBe(image);
   expect(image.hidden).toBe(true);
+});
+
+it("keeps the December 22 birthday when a managed badge photo is empty, invalid, or cleared", async () => {
+  const calendar = new AuroraCalendarMonth();
+  const date = new Date(2026, 11, 22);
+  const source = "media-source://image_upload/stock";
+  const entry = { id: "dec22", start_date: "2026-12-22", recurrence: "none" as const };
+  calendar.config = { ...config, day_media: [{ match: { title: "Birthday" },
+    media: { type: "badge", source: "/local/aurora-fixtures/birthday-1.jpg" } }] };
+  calendar.start = calendar.end = date;
+  calendar.currentMonth = 11;
+  calendar.currentYear = 2026;
+  calendar.events = [{ ...birthday, start: "2026-12-22", end: "2026-12-23" }];
+  calendar.hass = { callWS: async () => ({ url: "/api/image/serve/test/original" }) } as typeof calendar.hass;
+  document.body.append(calendar);
+  for (const [reference, expected] of [[undefined, 0], ["javascript:invalid", 0], [source, 1], [undefined, 0]] as const) {
+    calendar.family = { badges: [{ ...entry, photo: reference ? { id: "photo", source: reference } : undefined }] };
+    await calendar.updateComplete;
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    const root = calendar.shadowRoot!;
+    expect(root.querySelectorAll(".day-media-badge")).toHaveLength(expected);
+    expect(root.querySelectorAll(".day-media-badges")).toHaveLength(expected);
+    expect(root.querySelector('[data-event-title="Birthday Recalibration"]')).not.toBeNull();
+  }
+});
+
+it("keeps explicitly configured day badges on a family-managed date", () => {
+  const ordinary = badge("custom", { title: "Birthday" });
+  const demo: DayMediaRule = { match: ordinary.match, media: { type: "badge", source: "/local/aurora-fixtures/birthday.jpg" } };
+  const result = resolveDayMedia(normalizeDayMedia({ day_media: [demo, ordinary] }), today, [birthday], today, today, today, true);
+  expect(result.badges.map((item) => item.source)).toEqual(["/local/custom.jpg"]);
+});
+
+it("retains exact managed full background opacity and a centered cover image for past and future dates", async () => {
+  const calendar = new AuroraCalendarMonth();
+  calendar.config = config;
+  calendar.hass = { callWS: async () => ({ url: "/api/image/serve/test/original" }) } as typeof calendar.hass;
+  document.body.append(calendar);
+  for (const date of ["2026-12-11", "2026-12-22"]) {
+    calendar.start = calendar.end = new Date(date + "T00:00:00");
+    for (const opacity of [0, 0.05, 0.2, 0.5, 1, 0.37]) {
+      const rule = { id: "fill", start_date: date, recurrence: "none" as const, photo_mode: "fill" as const,
+        photo_opacity: opacity, photo: { id: "stock", source: "media-source://image_upload/stock" } };
+      calendar.family = { recurring_dates: [rule] };
+      await calendar.updateComplete;
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      const root = calendar.shadowRoot!;
+      const layer = root.querySelector<HTMLElement>(".day-media-background")!;
+      const image = layer.querySelector<HTMLImageElement>(".day-media-full-image")!;
+      expect(layer.parentElement?.classList.contains("cell")).toBe(true);
+      expect(layer.style.opacity).toBe(String(opacity));
+      expect(image.style.objectFit).toBe("cover");
+      expect(image.style.objectPosition).toBe("50% 50%");
+      expect(rule.photo_opacity).toBe(opacity);
+    }
+  }
 });
 
 it.each(["Week", "Today", "Next 7 Days"] as const)("keeps %s compatible with configured media", async (mode) => {
