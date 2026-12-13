@@ -63,10 +63,9 @@ function fmtTimeRange(
 
 @customElement("aurora-calendar-month")
 export class AuroraCalendarMonth extends LitElement {
-  constructor() {
-    super();
-    new EventTitleFit(this, ".cells", ".cell:first-child");
-  }
+  private readonly _titleFit = new EventTitleFit(this, ".cells", ".cell:first-child", () => {
+    if (this.wallDisplay) this._fitWallRows();
+  });
 
   @property({ attribute: false }) events: CalendarEvent[] = [];
   @property({ attribute: false }) start!: Date;
@@ -88,7 +87,6 @@ export class AuroraCalendarMonth extends LitElement {
   private _eventAppearance = new Map<CalendarEvent, EventAppearance>();
   private _dayMedia = normalizeDayMedia({});
   private _wallObserver?: ResizeObserver;
-  private _wallFrame?: number;
 
   connectedCallback(): void {
     super.connectedCallback();
@@ -108,14 +106,13 @@ export class AuroraCalendarMonth extends LitElement {
     this._applyAppearanceVars();
     if (this.wallDisplay) {
       if (!this._wallObserver && typeof ResizeObserver !== "undefined") {
-        this._wallObserver = new ResizeObserver(this._scheduleWallLayout);
+        this._wallObserver = new ResizeObserver(this._titleFit.schedule);
         const grid = this.shadowRoot?.querySelector(".cells");
         if (grid) this._wallObserver.observe(grid);
       }
-      this._scheduleWallLayout();
       return;
     }
-    if (this._wallObserver || this._wallFrame !== undefined) {
+    if (this._wallObserver) {
       this._stopWallLayout();
     }
     this.shadowRoot?.querySelector<HTMLElement>(".cells")?.style.removeProperty("grid-template-rows");
@@ -126,20 +123,7 @@ export class AuroraCalendarMonth extends LitElement {
   private _stopWallLayout(): void {
     this._wallObserver?.disconnect();
     this._wallObserver = undefined;
-    if (this._wallFrame !== undefined) cancelAnimationFrame(this._wallFrame);
-    this._wallFrame = undefined;
   }
-
-  private _scheduleWallLayout = (): void => {
-    if (this._wallFrame !== undefined || !this.isConnected || !this.wallDisplay) return;
-    // Let the shared title fitter apply its width-dependent font sizes first.
-    this._wallFrame = requestAnimationFrame(() => {
-      this._wallFrame = requestAnimationFrame(() => {
-        this._wallFrame = undefined;
-        this._fitWallRows();
-      });
-    });
-  };
 
   private _fitWallRows(): void {
     const grid = this.shadowRoot?.querySelector<HTMLElement>(".cells");
@@ -148,31 +132,77 @@ export class AuroraCalendarMonth extends LitElement {
     const cells = Array.from(grid.querySelectorAll<HTMLElement>(".cell")).map((cell) => {
       const scroller = cell.querySelector<HTMLElement>(".events-scroll")!;
       const chips = Array.from(scroller.querySelectorAll<HTMLElement>(".aurora-event-chip"));
-      const rect = scroller.getBoundingClientRect();
-      const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - rect.top);
-      const outside = cell.getBoundingClientRect().height - rect.height;
-      return { cell, scroller, chips, bottoms, outside };
+      const titles = this.config.event_font_auto_fit
+        ? Array.from(scroller.querySelectorAll<HTMLElement>("[data-event-title]"), (title) => ({
+          title, preferred: parseFloat(title.style.getPropertyValue("--aurora-fitted-title-size")),
+        })).filter(({ preferred }) => Number.isFinite(preferred))
+        : [];
+      const last = chips[chips.length - 1];
+      const bottom = () => last ? last.getBoundingClientRect().bottom : scroller.getBoundingClientRect().top;
+      const demand = () => cell.getBoundingClientRect().height + bottom() - scroller.getBoundingClientRect().bottom;
+      const cap = (size: number) => {
+        for (const { title, preferred } of titles) {
+          title.style.setProperty("--aurora-fitted-title-size", Math.min(size, preferred) + "px");
+        }
+      };
+      return { cell, scroller, chips, bottom, demand, cap, titles };
     });
-    const required: number[] = [];
-    for (const [index, { outside, bottoms }] of cells.entries()) {
-      const row = Math.floor(index / 7);
-      required[row] = Math.max(required[row] ?? 0, Math.ceil(outside + (bottoms[bottoms.length - 1] ?? 0) + 4));
+    const measureRows = () => {
+      const required: number[] = [];
+      cells.forEach(({ demand }, index) => {
+        const row = Math.floor(index / 7);
+        required[row] = Math.max(required[row] ?? 0, Math.ceil(demand()));
+      });
+      return required;
+    };
+    // Allocate from actual compact card heights when preferred sizes exceed the grid.
+    // Width fitting alone can go below the normal floor on emergency narrow screens.
+    const min = this.config.event_font_min_size;
+    let required = measureRows();
+    const flexible = cells.filter(({ titles }) => titles.some(({ preferred }) => preferred > min));
+    if (flexible.length && required.reduce((sum, h) => sum + Math.max(72, h), 0) > available) {
+      flexible.forEach(({ cap }) => cap(min));
+      required = measureRows();
+      flexible.forEach(({ cap }) => cap(Infinity));
     }
-    const heights = wallRowHeights(available, required);
-    const rows = heights.map((height) => `${height}px`).join(" ");
+    const rows = wallRowHeights(available, required).map((height) => `${height}px`).join(" ");
     if (grid.style.gridTemplateRows !== rows) grid.style.gridTemplateRows = rows;
-    for (const { cell, scroller, chips } of cells) {
+
+    // Find the largest whole-title cap that fits each constrained cell. Batch all
+    // reads before writes at each step. No Lit updates or per-chip observers.
+    const pending = flexible.map(({ titles, cap, bottom, scroller }) => ({
+      cap, bottom, limit: scroller.getBoundingClientRect().bottom,
+      low: min, high: Math.max(...titles.map(({ preferred }) => preferred)),
+    })).filter(({ bottom, limit }) => bottom() > limit);
+    while (pending.length) {
+      for (const item of pending) item.cap(Math.ceil((item.low + item.high) / 2));
+      for (const item of pending) {
+        const mid = Math.ceil((item.low + item.high) / 2);
+        if (item.bottom() <= item.limit) item.low = mid;
+        else item.high = mid - 1;
+      }
+      for (let i = pending.length - 1; i >= 0; i--) {
+        if (pending[i].low >= pending[i].high) {
+          pending[i].cap(pending[i].low);
+          pending.splice(i, 1);
+        }
+      }
+    }
+    const results = cells.map(({ cell, scroller, chips }) => {
       const bounds = scroller.getBoundingClientRect();
-      const available = Math.min(bounds.bottom, cell.getBoundingClientRect().bottom) - bounds.top + 0.5;
+      const available = Math.min(bounds.bottom, cell.getBoundingClientRect().bottom) - bounds.top;
       const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - bounds.top);
-      const visible = completeWallItems(bottoms, available, 18);
+      const overflow = cell.querySelector<HTMLButtonElement>(".wall-overflow")!;
+      const visible = completeWallItems(bottoms, available, parseFloat(getComputedStyle(overflow).height) || 18);
+      return { chips, visible, overflow };
+    });
+    for (const { chips, visible, overflow } of results) {
       for (const [chipIndex, chip] of chips.entries()) {
         chip.toggleAttribute("data-wall-omitted", chipIndex >= visible);
       }
-      const overflow = cell.querySelector<HTMLElement>(".wall-overflow")!;
       const hiddenCount = chips.length - visible;
       overflow.hidden = hiddenCount <= 0;
-      overflow.textContent = hiddenCount > 0 ? `+ ${hiddenCount} more` : "";
+      overflow.textContent = hiddenCount > 0 ? `+${hiddenCount}` : "";
     }
   }
 
@@ -232,14 +262,19 @@ export class AuroraCalendarMonth extends LitElement {
               <div
                 style=${styleMap(dayCellStyle(tintStyle, tint))}
                 class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""} ${media.background ? "has-day-media" : ""}"
+                @click=${this.wallDisplay ? (event: MouseEvent) => {
+                  if (event.target instanceof Element && !event.target.closest("button, .aurora-event-chip")) {
+                    this._selectDay(day, events);
+                  }
+                } : nothing}
               >
                 ${renderDayBackground(media.background, this.hass)}
                 <div class="day-meta ${weather ? "has-weather" : ""}">
-                  ${this.dayClickable
+                  ${this.dayClickable || this.wallDisplay
                     ? html`<button
                         class="day-num clickable ${isToday ? "circle" : ""}"
                         aria-label=${t(this.locale, "tapDayAria")}
-                        @click=${() => this._selectDay(day)}
+                        @click=${() => this._selectDay(day, this.wallDisplay ? events : undefined)}
                       >${day.getDate()}</button>`
                     : html`<div class="day-num ${isToday ? "circle" : ""}">
                         ${day.getDate()}
@@ -277,7 +312,8 @@ export class AuroraCalendarMonth extends LitElement {
                   ${grouped.expiredTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   ${grouped.activeTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   </div>
-                  ${this.wallDisplay ? html`<div class="wall-overflow" hidden></div>` : ""}
+                  ${this.wallDisplay ? html`<button type="button" class="wall-overflow" hidden
+                    aria-label=${t(this.locale, "tapDayAria")} @click=${() => this._selectDay(day, events)}></button>` : ""}
                 </div>
                 ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap, this.hass)}
               </div>
@@ -502,9 +538,9 @@ export class AuroraCalendarMonth extends LitElement {
     }));
   }
 
-  private _selectDay(day: Date): void {
+  private _selectDay(day: Date, events?: CalendarEvent[]): void {
     this.dispatchEvent(new CustomEvent("aurora-day-select", {
-      detail: { date: day },
+      detail: events ? { date: day, events } : { date: day },
       bubbles: true,
       composed: true,
     }));
@@ -615,26 +651,44 @@ export class AuroraCalendarMonth extends LitElement {
     }
 
     .wall-grid .cell { min-height: 0; padding-block: 4px; }
+    .wall-grid .cells, .wall-grid .col-headers { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .wall-grid .cell, .wall-grid .col-header { min-width: 0; }
     .wall-grid .day-meta { min-height: 38px; margin-bottom: 2px; }
     .wall-grid .all-day-label { display: none; }
     .wall-grid .events-scroll {
       position: absolute;
       inset: 0;
       height: auto;
+      isolation: isolate;
       overflow: clip;
       padding-bottom: 0;
       mask-image: none !important;
     }
     .wall-grid .all-day-stack { position: relative; top: auto; transform: none; }
+    .wall-grid .chip {
+      box-sizing: border-box;
+      min-height: 24px;
+      padding-block: 2px;
+      margin-bottom: 2px;
+    }
+    .wall-grid .chip.all-day-chip { min-height: 24px; padding-block: 2px; }
     .wall-grid [data-wall-omitted] { visibility: hidden; }
     .wall-overflow {
       position: absolute;
       inset: auto 0 0;
+      z-index: 1;
       height: 18px;
-      line-height: 18px;
+      padding: 0;
+      border: 0;
+      background: var(--card-background-color, #fff);
       font-size: 12px;
       color: var(--secondary-text-color);
-      pointer-events: none;
+      cursor: pointer;
+    }
+    .wall-overflow[hidden] { display: none; }
+
+    @media (hover: none) and (pointer: coarse) {
+      .wall-overflow { height: 24px; }
     }
 
     .events-scroll.can-scroll-down {
@@ -943,6 +997,27 @@ export class AuroraCalendarMonth extends LitElement {
     .month-grid.no-grid .cell {
       border-right-color: transparent;
       border-bottom-color: transparent;
+    }
+
+    @media (max-width: 540px) {
+      .wall-grid .cell { padding: 2px; }
+      .wall-grid .day-meta { min-height: 22px; }
+      .wall-grid .day-num { font-size: min(var(--aurora-month-day-font-size), 16px); }
+      .wall-grid .col-header { font-size: min(var(--aurora-month-weekday-font-size), 10px); }
+      .wall-grid .chip {
+        min-height: 24px;
+        padding: 2px 3px;
+        box-sizing: border-box;
+      }
+      .wall-grid .chip.all-day-chip { height: auto; min-height: 24px; }
+      .wall-grid .chip .chip-title {
+        display: block;
+        font-size: var(--aurora-fitted-title-size, min(var(--aurora-event-font-size), 12px));
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .wall-grid .event-avatar { display: none; }
     }
 
   `;

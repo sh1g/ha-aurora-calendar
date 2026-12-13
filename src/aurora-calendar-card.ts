@@ -43,7 +43,7 @@ import { localeFromHass, t, viewModeLabel } from "./localize.js";
 import "./calendar-month.js";
 import "./calendar-week-box.js";
 import "./calendar-time.js";
-import { FamilyDisplayClock, FamilySubscription, familyEvents, type FamilyProfile } from "./family-profile.js";
+import { FAMILY_EVENT_DEFAULTS, FamilyDisplayClock, FamilySubscription, familyEvents, type FamilyProfile } from "./family-profile.js";
 
 const VIEW_ICONS: Record<ViewMode, string> = {
   Month: "mdi:calendar-month",
@@ -85,6 +85,7 @@ export class AuroraCalendarCard extends LitElement {
   @state() private _viewMenuOpen = false;
   @state() private _jumpMenuOpen = false;
   @state() private _selectedEvent: CalendarEvent | null = null;
+  @state() private _wallDay: { date: Date; events: CalendarEvent[] } | null = null;
   @state() private _createDialogOpen = false;
   @state() private _createDraft: CreateEventDraft | null = null;
   @state() private _createCalendarMenuOpen = false;
@@ -203,7 +204,8 @@ export class AuroraCalendarCard extends LitElement {
 
   private _applyFamilyConfig(applyDefault = true): void {
     if (!this._familyBase) return;
-    const config = { ...this._familyBase, ...this._family?.calendar };
+    const defaults = this._familyBase.family_profile ? FAMILY_EVENT_DEFAULTS : {};
+    const config = { ...defaults, ...this._familyBase, ...this._family?.calendar };
     const integration = config.integration || "aurora_calendar";
     this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
     this._storageKey = `aurora-calendar-${integration}`;
@@ -568,7 +570,12 @@ export class AuroraCalendarCard extends LitElement {
     persistView(this._storageKey, mode);
   }
 
-  private _handleDaySelect(event: CustomEvent<{ date: Date }>): void {
+  private _handleDaySelect(event: CustomEvent<{ date: Date; events?: CalendarEvent[] }>): void {
+    if (event.detail.events) {
+      this._wallDay = { date: event.detail.date, events: event.detail.events };
+      void this.updateComplete.then(() => this.shadowRoot?.querySelector<HTMLButtonElement>(".wall-day-close")?.focus());
+      return;
+    }
     this._viewMode = "Today";
     this._offset = this._dayDiff(localToday(), event.detail.date);
     this._viewMenuOpen = false;
@@ -655,13 +662,21 @@ export class AuroraCalendarCard extends LitElement {
   }
 
   private _handleEventOpen(event: CustomEvent<{ event: CalendarEvent }>): void {
+    this._openEventDetail(event.detail.event);
+  }
+
+  private _openEventDetail(event: CalendarEvent): void {
     this._clearDialogCloseTimer();
     this._closingDialog = null;
     this._eventActionError = "";
     this._deleteConfirmOpen = false;
     this._editDialogOpen = false;
     this._editDraft = null;
-    this._selectedEvent = event.detail.event;
+    this._selectedEvent = event;
+  }
+
+  private _closeWallDay(): void {
+    this._wallDay = null;
   }
 
   private _closeEventDialog(): void {
@@ -1100,6 +1115,34 @@ export class AuroraCalendarCard extends LitElement {
 
   private _eventDate(value: string, allDay: boolean): Date {
     return new Date(allDay && !value.includes("T") ? `${value}T00:00:00` : value);
+  }
+
+  private _renderWallDay(locale: string) {
+    if (!this._wallDay || this._selectedEvent) return nothing;
+    const { date, events } = this._wallDay;
+    const label = new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date);
+    return html`
+      <div class="event-dialog-backdrop" @click=${this._closeWallDay}>
+        <section class="event-dialog create-dialog themed-dialog wall-day-dialog" role="dialog" aria-modal="true"
+          aria-label=${label} @click=${(event: Event) => event.stopPropagation()}
+          @keydown=${(event: KeyboardEvent) => { if (event.key === "Escape") this._closeWallDay(); }}>
+          <header class="create-dialog-header">
+            <ha-icon icon="mdi:calendar-text"></ha-icon>
+            <h2>${label}</h2>
+            <button type="button" class="create-dialog-close wall-day-close"
+              @click=${this._closeWallDay} aria-label=${t(locale, "close")}>x</button>
+          </header>
+          <div class="create-form event-view-form">
+            ${events.length ? events.map((event) => html`
+              <button type="button" class="wall-day-event" @click=${() => this._openEventDetail(event)}>
+                <strong>${event.title}</strong>
+                <span>${this._eventTimeLabel(event, locale)} · ${event.calendarName || event.person}</span>
+              </button>
+            `) : html`<p>${t(locale, "noEvents")}</p>`}
+          </div>
+        </section>
+      </div>
+    `;
   }
 
   private _renderEventDialog(locale: string) {
@@ -1843,6 +1886,7 @@ export class AuroraCalendarCard extends LitElement {
           >
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
           </button>
+          ${this._renderWallDay(locale)}
           ${this._renderEventDialog(locale)}
           ${this._renderEditDialog(locale)}
           ${this._renderCreateDialog(locale)}
@@ -2520,6 +2564,21 @@ export class AuroraCalendarCard extends LitElement {
 
     .event-dialog-backdrop.closing {
       animation: aurora-backdrop-out 0.16s ease-in both;
+    }
+
+    .wall-day-event {
+      display: grid;
+      gap: 4px;
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--divider-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: var(--secondary-background-color);
+      color: inherit;
+      text-align: start;
+      overflow-wrap: anywhere;
+      cursor: pointer;
     }
 
     .event-dialog {

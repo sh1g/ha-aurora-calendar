@@ -468,6 +468,7 @@ const TRANSLATIONS = {
         calendarNavigation: "Calendar navigation",
         calendarView: "Calendar view",
         close: "Close",
+        noEvents: "No events",
         cleanDashboard: "Clean dashboard",
         date: "Date",
         default: "Default",
@@ -1845,10 +1846,11 @@ function fitTitleSize(title, width, min, max, hasInlineIcon, measure) {
 }
 /** Measures rendered title boxes together after layout, then applies one size per title. */
 class EventTitleFit {
-    constructor(host, layoutSelector, additionalTargets) {
+    constructor(host, layoutSelector, additionalTargets, afterFit) {
         this.host = host;
         this.layoutSelector = layoutSelector;
         this.additionalTargets = additionalTargets;
+        this.afterFit = afterFit;
         this.observedWidths = new Map();
         this.hasFittedTitles = false;
         // Glyph measurements are layout-independent. Fitted sizes are never cached.
@@ -1878,6 +1880,7 @@ class EventTitleFit {
                 this.frame = requestAnimationFrame(() => {
                     this.frame = undefined;
                     this.fitTitles();
+                    this.afterFit?.();
                 });
             }
         };
@@ -2183,6 +2186,11 @@ function heroFallback(image, position) {
     return { image, position, caption: "This Week", diagnostic: "Fallback photo" };
 }
 
+const FAMILY_EVENT_DEFAULTS = {
+    event_font_size: 18,
+    event_font_min_size: 12,
+    event_font_auto_fit: true,
+};
 function displayedMonth(display, now = new Date(), zone) {
     if (display && !display.follow_current_month)
         return display;
@@ -2639,7 +2647,11 @@ function fmtTimeRange$1(event, format, locale) {
 }
 let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
     constructor() {
-        super();
+        super(...arguments);
+        this._titleFit = new EventTitleFit(this, ".cells", ".cell:first-child", () => {
+            if (this.wallDisplay)
+                this._fitWallRows();
+        });
         this.events = [];
         this.dimOtherMonths = true;
         this.weekStart = "sunday";
@@ -2652,18 +2664,6 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
         this._autoScrollKey = "";
         this._eventAppearance = new Map();
         this._dayMedia = normalizeDayMedia({});
-        this._scheduleWallLayout = () => {
-            if (this._wallFrame !== undefined || !this.isConnected || !this.wallDisplay)
-                return;
-            // Let the shared title fitter apply its width-dependent font sizes first.
-            this._wallFrame = requestAnimationFrame(() => {
-                this._wallFrame = requestAnimationFrame(() => {
-                    this._wallFrame = undefined;
-                    this._fitWallRows();
-                });
-            });
-        };
-        new EventTitleFit(this, ".cells", ".cell:first-child");
     }
     connectedCallback() {
         super.connectedCallback();
@@ -2682,15 +2682,14 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
         this._applyAppearanceVars();
         if (this.wallDisplay) {
             if (!this._wallObserver && typeof ResizeObserver !== "undefined") {
-                this._wallObserver = new ResizeObserver(this._scheduleWallLayout);
+                this._wallObserver = new ResizeObserver(this._titleFit.schedule);
                 const grid = this.shadowRoot?.querySelector(".cells");
                 if (grid)
                     this._wallObserver.observe(grid);
             }
-            this._scheduleWallLayout();
             return;
         }
-        if (this._wallObserver || this._wallFrame !== undefined) {
+        if (this._wallObserver) {
             this._stopWallLayout();
         }
         this.shadowRoot?.querySelector(".cells")?.style.removeProperty("grid-template-rows");
@@ -2700,9 +2699,6 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
     _stopWallLayout() {
         this._wallObserver?.disconnect();
         this._wallObserver = undefined;
-        if (this._wallFrame !== undefined)
-            cancelAnimationFrame(this._wallFrame);
-        this._wallFrame = undefined;
     }
     _fitWallRows() {
         const grid = this.shadowRoot?.querySelector(".cells");
@@ -2712,32 +2708,80 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
         const cells = Array.from(grid.querySelectorAll(".cell")).map((cell) => {
             const scroller = cell.querySelector(".events-scroll");
             const chips = Array.from(scroller.querySelectorAll(".aurora-event-chip"));
-            const rect = scroller.getBoundingClientRect();
-            const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - rect.top);
-            const outside = cell.getBoundingClientRect().height - rect.height;
-            return { cell, scroller, chips, bottoms, outside };
+            const titles = this.config.event_font_auto_fit
+                ? Array.from(scroller.querySelectorAll("[data-event-title]"), (title) => ({
+                    title, preferred: parseFloat(title.style.getPropertyValue("--aurora-fitted-title-size")),
+                })).filter(({ preferred }) => Number.isFinite(preferred))
+                : [];
+            const last = chips[chips.length - 1];
+            const bottom = () => last ? last.getBoundingClientRect().bottom : scroller.getBoundingClientRect().top;
+            const demand = () => cell.getBoundingClientRect().height + bottom() - scroller.getBoundingClientRect().bottom;
+            const cap = (size) => {
+                for (const { title, preferred } of titles) {
+                    title.style.setProperty("--aurora-fitted-title-size", Math.min(size, preferred) + "px");
+                }
+            };
+            return { cell, scroller, chips, bottom, demand, cap, titles };
         });
-        const required = [];
-        for (const [index, { outside, bottoms }] of cells.entries()) {
-            const row = Math.floor(index / 7);
-            required[row] = Math.max(required[row] ?? 0, Math.ceil(outside + (bottoms[bottoms.length - 1] ?? 0) + 4));
+        const measureRows = () => {
+            const required = [];
+            cells.forEach(({ demand }, index) => {
+                const row = Math.floor(index / 7);
+                required[row] = Math.max(required[row] ?? 0, Math.ceil(demand()));
+            });
+            return required;
+        };
+        // Allocate from actual compact card heights when preferred sizes exceed the grid.
+        // Width fitting alone can go below the normal floor on emergency narrow screens.
+        const min = this.config.event_font_min_size;
+        let required = measureRows();
+        const flexible = cells.filter(({ titles }) => titles.some(({ preferred }) => preferred > min));
+        if (flexible.length && required.reduce((sum, h) => sum + Math.max(72, h), 0) > available) {
+            flexible.forEach(({ cap }) => cap(min));
+            required = measureRows();
+            flexible.forEach(({ cap }) => cap(Infinity));
         }
-        const heights = wallRowHeights(available, required);
-        const rows = heights.map((height) => `${height}px`).join(" ");
+        const rows = wallRowHeights(available, required).map((height) => `${height}px`).join(" ");
         if (grid.style.gridTemplateRows !== rows)
             grid.style.gridTemplateRows = rows;
-        for (const { cell, scroller, chips } of cells) {
+        // Find the largest whole-title cap that fits each constrained cell. Batch all
+        // reads before writes at each step. No Lit updates or per-chip observers.
+        const pending = flexible.map(({ titles, cap, bottom, scroller }) => ({
+            cap, bottom, limit: scroller.getBoundingClientRect().bottom,
+            low: min, high: Math.max(...titles.map(({ preferred }) => preferred)),
+        })).filter(({ bottom, limit }) => bottom() > limit);
+        while (pending.length) {
+            for (const item of pending)
+                item.cap(Math.ceil((item.low + item.high) / 2));
+            for (const item of pending) {
+                const mid = Math.ceil((item.low + item.high) / 2);
+                if (item.bottom() <= item.limit)
+                    item.low = mid;
+                else
+                    item.high = mid - 1;
+            }
+            for (let i = pending.length - 1; i >= 0; i--) {
+                if (pending[i].low >= pending[i].high) {
+                    pending[i].cap(pending[i].low);
+                    pending.splice(i, 1);
+                }
+            }
+        }
+        const results = cells.map(({ cell, scroller, chips }) => {
             const bounds = scroller.getBoundingClientRect();
-            const available = Math.min(bounds.bottom, cell.getBoundingClientRect().bottom) - bounds.top + 0.5;
+            const available = Math.min(bounds.bottom, cell.getBoundingClientRect().bottom) - bounds.top;
             const bottoms = chips.map((chip) => chip.getBoundingClientRect().bottom - bounds.top);
-            const visible = completeWallItems(bottoms, available, 18);
+            const overflow = cell.querySelector(".wall-overflow");
+            const visible = completeWallItems(bottoms, available, parseFloat(getComputedStyle(overflow).height) || 18);
+            return { chips, visible, overflow };
+        });
+        for (const { chips, visible, overflow } of results) {
             for (const [chipIndex, chip] of chips.entries()) {
                 chip.toggleAttribute("data-wall-omitted", chipIndex >= visible);
             }
-            const overflow = cell.querySelector(".wall-overflow");
             const hiddenCount = chips.length - visible;
             overflow.hidden = hiddenCount <= 0;
-            overflow.textContent = hiddenCount > 0 ? `+ ${hiddenCount} more` : "";
+            overflow.textContent = hiddenCount > 0 ? `+${hiddenCount}` : "";
         }
     }
     _applyAppearanceVars() {
@@ -2792,14 +2836,19 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
               <div
                 style=${o$2(dayCellStyle(tintStyle, tint))}
                 class="cell ${isToday ? "today" : ""} ${!isCurrent ? "other-month" : ""} ${isPast ? "past" : ""} ${media.background ? "has-day-media" : ""}"
+                @click=${this.wallDisplay ? (event) => {
+                if (event.target instanceof Element && !event.target.closest("button, .aurora-event-chip")) {
+                    this._selectDay(day, events);
+                }
+            } : A}
               >
                 ${renderDayBackground(media.background, this.hass)}
                 <div class="day-meta ${weather ? "has-weather" : ""}">
-                  ${this.dayClickable
+                  ${this.dayClickable || this.wallDisplay
                 ? b `<button
                         class="day-num clickable ${isToday ? "circle" : ""}"
                         aria-label=${t$2(this.locale, "tapDayAria")}
-                        @click=${() => this._selectDay(day)}
+                        @click=${() => this._selectDay(day, this.wallDisplay ? events : undefined)}
                       >${day.getDate()}</button>`
                 : b `<div class="day-num ${isToday ? "circle" : ""}">
                         ${day.getDate()}
@@ -2837,7 +2886,8 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
                   ${grouped.expiredTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   ${grouped.activeTimed.map((e) => this._renderEventChip(e, focusEventId, shouldDimOtherMonth, false))}
                   </div>
-                  ${this.wallDisplay ? b `<div class="wall-overflow" hidden></div>` : ""}
+                  ${this.wallDisplay ? b `<button type="button" class="wall-overflow" hidden
+                    aria-label=${t$2(this.locale, "tapDayAria")} @click=${() => this._selectDay(day, events)}></button>` : ""}
                 </div>
                 ${renderDayBadges(media.badges, "bottom", this._dayMedia.badgeGap, this.hass)}
               </div>
@@ -3044,9 +3094,9 @@ let AuroraCalendarMonth = class AuroraCalendarMonth extends i$5 {
             composed: true,
         }));
     }
-    _selectDay(day) {
+    _selectDay(day, events) {
         this.dispatchEvent(new CustomEvent("aurora-day-select", {
-            detail: { date: day },
+            detail: events ? { date: day, events } : { date: day },
             bubbles: true,
             composed: true,
         }));
@@ -3155,26 +3205,44 @@ AuroraCalendarMonth.styles = i$8 `
     }
 
     .wall-grid .cell { min-height: 0; padding-block: 4px; }
+    .wall-grid .cells, .wall-grid .col-headers { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .wall-grid .cell, .wall-grid .col-header { min-width: 0; }
     .wall-grid .day-meta { min-height: 38px; margin-bottom: 2px; }
     .wall-grid .all-day-label { display: none; }
     .wall-grid .events-scroll {
       position: absolute;
       inset: 0;
       height: auto;
+      isolation: isolate;
       overflow: clip;
       padding-bottom: 0;
       mask-image: none !important;
     }
     .wall-grid .all-day-stack { position: relative; top: auto; transform: none; }
+    .wall-grid .chip {
+      box-sizing: border-box;
+      min-height: 24px;
+      padding-block: 2px;
+      margin-bottom: 2px;
+    }
+    .wall-grid .chip.all-day-chip { min-height: 24px; padding-block: 2px; }
     .wall-grid [data-wall-omitted] { visibility: hidden; }
     .wall-overflow {
       position: absolute;
       inset: auto 0 0;
+      z-index: 1;
       height: 18px;
-      line-height: 18px;
+      padding: 0;
+      border: 0;
+      background: var(--card-background-color, #fff);
       font-size: 12px;
       color: var(--secondary-text-color);
-      pointer-events: none;
+      cursor: pointer;
+    }
+    .wall-overflow[hidden] { display: none; }
+
+    @media (hover: none) and (pointer: coarse) {
+      .wall-overflow { height: 24px; }
     }
 
     .events-scroll.can-scroll-down {
@@ -3483,6 +3551,27 @@ AuroraCalendarMonth.styles = i$8 `
     .month-grid.no-grid .cell {
       border-right-color: transparent;
       border-bottom-color: transparent;
+    }
+
+    @media (max-width: 540px) {
+      .wall-grid .cell { padding: 2px; }
+      .wall-grid .day-meta { min-height: 22px; }
+      .wall-grid .day-num { font-size: min(var(--aurora-month-day-font-size), 16px); }
+      .wall-grid .col-header { font-size: min(var(--aurora-month-weekday-font-size), 10px); }
+      .wall-grid .chip {
+        min-height: 24px;
+        padding: 2px 3px;
+        box-sizing: border-box;
+      }
+      .wall-grid .chip.all-day-chip { height: auto; min-height: 24px; }
+      .wall-grid .chip .chip-title {
+        display: block;
+        font-size: var(--aurora-fitted-title-size, min(var(--aurora-event-font-size), 12px));
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .wall-grid .event-avatar { display: none; }
     }
 
   `;
@@ -5905,7 +5994,8 @@ let AuroraFamilyTasksCard = class AuroraFamilyTasksCard extends i$5 {
         this.capacities = [];
         this.lists = new Map();
         this.pending = new Set();
-        this.errors = new Set();
+        this.errors = new Map();
+        this.completed = new Map();
         this.itemAreas = [];
         this.baseConfig = {};
         this.measureCapacity = () => {
@@ -5967,6 +6057,7 @@ let AuroraFamilyTasksCard = class AuroraFamilyTasksCard extends i$5 {
         const unsubscribe = this.lists.get(entity)?.unsubscribe;
         this.lists.delete(entity);
         this.errors.delete(entity);
+        this.completed.delete(entity);
         if (unsubscribe)
             void Promise.resolve(unsubscribe()).catch(() => undefined);
     }
@@ -6041,7 +6132,7 @@ let AuroraFamilyTasksCard = class AuroraFamilyTasksCard extends i$5 {
             this.requestUpdate();
         }
     }
-    async complete(entity, uid) {
+    async updateTask(entity, uid, status) {
         const key = JSON.stringify([entity, uid]);
         const list = this.lists.get(entity);
         if (!list || this.pending.has(key))
@@ -6050,13 +6141,19 @@ let AuroraFamilyTasksCard = class AuroraFamilyTasksCard extends i$5 {
         this.errors.delete(entity);
         this.requestUpdate();
         try {
-            await this.hass.callService("todo", "update_item", { item: uid, status: "completed" }, { entity_id: entity });
-            if (this.lists.get(entity) === list)
+            await this.hass.callService("todo", "update_item", { item: uid, status }, { entity_id: entity });
+            if (this.lists.get(entity) === list) {
+                if (status === "completed")
+                    this.completed.set(entity, uid);
+                else if (this.completed.get(entity) === uid)
+                    this.completed.delete(entity);
                 await this.fetchItems(list);
+            }
         }
         catch {
-            if (this.lists.get(entity) === list)
-                this.errors.add(entity);
+            if (this.lists.get(entity) === list) {
+                this.errors.set(entity, status === "completed" ? "Couldn’t complete task" : "Couldn’t undo completion");
+            }
         }
         finally {
             this.pending.delete(key);
@@ -6084,28 +6181,32 @@ let AuroraFamilyTasksCard = class AuroraFamilyTasksCard extends i$5 {
             const features = entity ? this.hass?.states[entity]?.attributes.supported_features : undefined;
             const canUpdate = typeof features !== "number" || !!(features & 4);
             const capacity = this.capacities[index];
-            const error = !!entity && this.errors.has(entity);
-            const visible = items && capacity ? visibleTaskCount(items.length, capacity, column.maxItems, error) : 0;
+            const error = entity && this.errors.get(entity);
+            const completed = entity && this.completed.get(entity);
+            const visible = items && capacity ? visibleTaskCount(items.length, capacity, column.maxItems, !!(error || completed)) : 0;
             const extra = items && capacity ? items.length - visible : 0;
             return b `<section>
           <header><ha-icon .icon=${column.icon} aria-hidden="true"></ha-icon>
             <h2>${column.name}</h2>
             ${this.config.showCounts && items ? b `<span class="count" aria-label=${`${items.length} open`}>${items.length}</span>` : A}
           </header>
-          <div class="item-area">
+          <div class=${completed ? "item-area has-undo" : "item-area"}>
           <div class="measure" aria-hidden="true"><div class="task-row"></div><div class="foot">+ 1 more</div></div>
           ${items?.length ? b `<ul>${c(items.slice(0, visible), (item) => item.uid, (item) => {
                 const due = this.dueLabel(item.due);
                 return b `<li class="task-row">
               <button type="button" aria-label=${`Complete ${item.summary}`} title=${`Complete ${item.summary}`}
                 ?disabled=${!canUpdate || this.pending.has(JSON.stringify([entity, item.uid]))}
-                @click=${() => void this.complete(entity, item.uid)}></button>
+                @click=${() => void this.updateTask(entity, item.uid, "completed")}></button>
               <span class="summary" title=${item.summary}>${item.summary}</span>
               ${due ? b `<span class="due" title=${`Due ${due}`}>${due}</span>` : A}
             </li>`;
             })}</ul>` : b `<div class="empty">${items ? "All done" : "Unavailable"}</div>`}
-          ${extra > 0 || error ? b `<div class="foot" role=${error ? "status" : "none"}>
-            ${extra > 0 ? `+ ${extra} more` : ""}${extra > 0 && error ? " · " : ""}${error ? "Couldn’t complete task" : ""}
+          ${extra > 0 || error || completed ? b `<div class="foot">
+            <span role=${error ? "status" : "none"}>${extra > 0 ? `+ ${extra} more` : ""}${extra > 0 && error ? " · " : ""}${error ?? ""}</span>
+            ${completed ? b `<button class="undo" type="button"
+              ?disabled=${!canUpdate || this.pending.has(JSON.stringify([entity, completed]))}
+              @click=${() => void this.updateTask(entity, completed, "needs_action")}>Undo</button>` : A}
           </div>` : A}
           </div>
         </section>`;
@@ -6134,17 +6235,24 @@ AuroraFamilyTasksCard.styles = i$8 `
     ul { margin: 0; padding: 0; list-style: none; flex: none; }
     .task-row { display: flex; align-items: center; gap: 7px; box-sizing: border-box; height: var(--task-row-height); min-width: 0; border-block-end: 1px solid var(--divider-color, #dadde0); }
     li:last-child { border-block-end-color: transparent; }
-    button { border: 0; background: none; color: var(--task-accent); border-radius: 3px; padding: 0; width: 24px; height: 26px; flex: none; display: grid; place-items: center; cursor: pointer; }
-    button::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
+    .task-row button { border: 0; background: none; color: var(--task-accent); border-radius: 3px; padding: 0; width: 24px; height: 26px; flex: none; display: grid; place-items: center; cursor: pointer; }
+    .task-row button::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
     button:disabled { opacity: .45; cursor: default; }
     .summary { min-width: 0; font-size: 17px; line-height: 1.05; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .due { margin-inline-start: auto; white-space: nowrap; flex: none; }
-    .foot { margin-block-start: 5px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .foot { margin-block-start: 5px; flex: none; display: flex; align-items: center; gap: 6px; }
+    .has-undo .foot { min-height: var(--task-footer-height, 26px); }
+    .foot span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .undo { border: 0; background: none; color: var(--primary-color); padding: 0 6px; min-height: var(--task-footer-height, 26px); cursor: pointer; }
     .empty { flex: 1; display: grid; place-items: center; }
     @container (max-width: 540px) {
       ha-card { height: auto; }
       .columns { height: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 270px; }
       section + section { border-inline-start: 0; border-block-start: 1px solid var(--divider-color, #dadde0); }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      ha-card { --task-footer-height: 36px; }
+      .task-row button { width: 36px; height: 36px; }
     }
   `;
 __decorate([
@@ -6534,7 +6642,7 @@ let AuroraFamilyManagerCard = class AuroraFamilyManagerCard extends i$5 {
       </details>`;
     }
     calendar() {
-        const settings = this.draft.calendar ?? {};
+        const settings = { ...FAMILY_EVENT_DEFAULTS, ...this.draft.calendar };
         const set = (patch) => this.change((draft) => { draft.calendar = { ...draft.calendar, ...patch }; });
         const sources = settings.sources ?? [];
         const wall = settings.wall_display ?? {};
@@ -6728,6 +6836,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
         this._viewMenuOpen = false;
         this._jumpMenuOpen = false;
         this._selectedEvent = null;
+        this._wallDay = null;
         this._createDialogOpen = false;
         this._createDraft = null;
         this._createCalendarMenuOpen = false;
@@ -6855,7 +6964,8 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
     _applyFamilyConfig(applyDefault = true) {
         if (!this._familyBase)
             return;
-        const config = { ...this._familyBase, ...this._family?.calendar };
+        const defaults = this._familyBase.family_profile ? FAMILY_EVENT_DEFAULTS : {};
+        const config = { ...defaults, ...this._familyBase, ...this._family?.calendar };
         const integration = config.integration || "aurora_calendar";
         this._config = normalizeTypography({ ...CONFIG_DEFAULTS, ...config, integration });
         this._storageKey = `aurora-calendar-${integration}`;
@@ -7159,6 +7269,11 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
         persistView(this._storageKey, mode);
     }
     _handleDaySelect(event) {
+        if (event.detail.events) {
+            this._wallDay = { date: event.detail.date, events: event.detail.events };
+            void this.updateComplete.then(() => this.shadowRoot?.querySelector(".wall-day-close")?.focus());
+            return;
+        }
         this._viewMode = "Today";
         this._offset = this._dayDiff(localToday(), event.detail.date);
         this._viewMenuOpen = false;
@@ -7239,13 +7354,19 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
         event.stopPropagation();
     }
     _handleEventOpen(event) {
+        this._openEventDetail(event.detail.event);
+    }
+    _openEventDetail(event) {
         this._clearDialogCloseTimer();
         this._closingDialog = null;
         this._eventActionError = "";
         this._deleteConfirmOpen = false;
         this._editDialogOpen = false;
         this._editDraft = null;
-        this._selectedEvent = event.detail.event;
+        this._selectedEvent = event;
+    }
+    _closeWallDay() {
+        this._wallDay = null;
     }
     _closeEventDialog() {
         if (this._deletingEvent)
@@ -7654,6 +7775,35 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
     }
     _eventDate(value, allDay) {
         return new Date(allDay && !value.includes("T") ? `${value}T00:00:00` : value);
+    }
+    _renderWallDay(locale) {
+        if (!this._wallDay || this._selectedEvent)
+            return A;
+        const { date, events } = this._wallDay;
+        const label = new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date);
+        return b `
+      <div class="event-dialog-backdrop" @click=${this._closeWallDay}>
+        <section class="event-dialog create-dialog themed-dialog wall-day-dialog" role="dialog" aria-modal="true"
+          aria-label=${label} @click=${(event) => event.stopPropagation()}
+          @keydown=${(event) => { if (event.key === "Escape")
+            this._closeWallDay(); }}>
+          <header class="create-dialog-header">
+            <ha-icon icon="mdi:calendar-text"></ha-icon>
+            <h2>${label}</h2>
+            <button type="button" class="create-dialog-close wall-day-close"
+              @click=${this._closeWallDay} aria-label=${t$2(locale, "close")}>x</button>
+          </header>
+          <div class="create-form event-view-form">
+            ${events.length ? events.map((event) => b `
+              <button type="button" class="wall-day-event" @click=${() => this._openEventDetail(event)}>
+                <strong>${event.title}</strong>
+                <span>${this._eventTimeLabel(event, locale)} · ${event.calendarName || event.person}</span>
+              </button>
+            `) : b `<p>${t$2(locale, "noEvents")}</p>`}
+          </div>
+        </section>
+      </div>
+    `;
     }
     _renderEventDialog(locale) {
         const event = this._selectedEvent;
@@ -8390,6 +8540,7 @@ let AuroraCalendarCard = class AuroraCalendarCard extends i$5 {
           >
             <ha-icon icon="mdi:calendar-plus"></ha-icon>
           </button>
+          ${this._renderWallDay(locale)}
           ${this._renderEventDialog(locale)}
           ${this._renderEditDialog(locale)}
           ${this._renderCreateDialog(locale)}
@@ -9066,6 +9217,21 @@ AuroraCalendarCard.styles = i$8 `
       animation: aurora-backdrop-out 0.16s ease-in both;
     }
 
+    .wall-day-event {
+      display: grid;
+      gap: 4px;
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--divider-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: var(--secondary-background-color);
+      color: inherit;
+      text-align: start;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
     .event-dialog {
       width: min(520px, 100%);
       max-height: min(720px, calc(100vh - 48px));
@@ -9676,6 +9842,9 @@ __decorate([
 __decorate([
     r$2()
 ], AuroraCalendarCard.prototype, "_selectedEvent", void 0);
+__decorate([
+    r$2()
+], AuroraCalendarCard.prototype, "_wallDay", void 0);
 __decorate([
     r$2()
 ], AuroraCalendarCard.prototype, "_createDialogOpen", void 0);

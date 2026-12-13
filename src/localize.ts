@@ -16,6 +16,7 @@ type TranslationKey =
   | "calendarNavigation"
   | "calendarView"
   | "close"
+  | "noEvents"
   | "cleanDashboard"
   | "date"
   | "default"
@@ -153,6 +154,7 @@ const TRANSLATIONS: Record<string, TranslationMap> = {
     calendarNavigation: "Calendar navigation",
     calendarView: "Calendar view",
     close: "Close",
+    noEvents: "No events",
     cleanDashboard: "Clean dashboard",
     date: "Date",
     default: "Default",

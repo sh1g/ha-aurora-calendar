@@ -72,7 +72,8 @@ export class AuroraFamilyTasksCard extends LitElement {
   @state() private capacities: TaskCapacity[] = [];
   private lists = new Map<string, ListState>();
   private pending = new Set<string>();
-  private errors = new Set<string>();
+  private errors = new Map<string, string>();
+  private completed = new Map<string, string>();
   private connection?: HassConnection;
   private resize?: ResizeObserver;
   private itemAreas: HTMLElement[] = [];
@@ -140,6 +141,7 @@ export class AuroraFamilyTasksCard extends LitElement {
     const unsubscribe = this.lists.get(entity)?.unsubscribe;
     this.lists.delete(entity);
     this.errors.delete(entity);
+    this.completed.delete(entity);
     if (unsubscribe) void Promise.resolve(unsubscribe()).catch(() => undefined);
   }
 
@@ -206,7 +208,7 @@ export class AuroraFamilyTasksCard extends LitElement {
     }
   }
 
-  private async complete(entity: string, uid: string): Promise<void> {
+  private async updateTask(entity: string, uid: string, status: "completed" | "needs_action"): Promise<void> {
     const key = JSON.stringify([entity, uid]);
     const list = this.lists.get(entity);
     if (!list || this.pending.has(key)) return;
@@ -214,10 +216,16 @@ export class AuroraFamilyTasksCard extends LitElement {
     this.errors.delete(entity);
     this.requestUpdate();
     try {
-      await this.hass!.callService("todo", "update_item", { item: uid, status: "completed" }, { entity_id: entity });
-      if (this.lists.get(entity) === list) await this.fetchItems(list);
+      await this.hass!.callService("todo", "update_item", { item: uid, status }, { entity_id: entity });
+      if (this.lists.get(entity) === list) {
+        if (status === "completed") this.completed.set(entity, uid);
+        else if (this.completed.get(entity) === uid) this.completed.delete(entity);
+        await this.fetchItems(list);
+      }
     } catch {
-      if (this.lists.get(entity) === list) this.errors.add(entity);
+      if (this.lists.get(entity) === list) {
+        this.errors.set(entity, status === "completed" ? "Couldn’t complete task" : "Couldn’t undo completion");
+      }
     } finally {
       this.pending.delete(key);
       this.requestUpdate();
@@ -243,28 +251,32 @@ export class AuroraFamilyTasksCard extends LitElement {
         const features = entity ? this.hass?.states[entity]?.attributes.supported_features : undefined;
         const canUpdate = typeof features !== "number" || !!(features & 4);
         const capacity = this.capacities[index];
-        const error = !!entity && this.errors.has(entity);
-        const visible = items && capacity ? visibleTaskCount(items.length, capacity, column.maxItems, error) : 0;
+        const error = entity && this.errors.get(entity);
+        const completed = entity && this.completed.get(entity);
+        const visible = items && capacity ? visibleTaskCount(items.length, capacity, column.maxItems, !!(error || completed)) : 0;
         const extra = items && capacity ? items.length - visible : 0;
         return html`<section>
           <header><ha-icon .icon=${column.icon} aria-hidden="true"></ha-icon>
             <h2>${column.name}</h2>
             ${this.config.showCounts && items ? html`<span class="count" aria-label=${`${items.length} open`}>${items.length}</span>` : nothing}
           </header>
-          <div class="item-area">
+          <div class=${completed ? "item-area has-undo" : "item-area"}>
           <div class="measure" aria-hidden="true"><div class="task-row"></div><div class="foot">+ 1 more</div></div>
           ${items?.length ? html`<ul>${repeat(items.slice(0, visible), (item) => item.uid, (item) => {
             const due = this.dueLabel(item.due);
             return html`<li class="task-row">
               <button type="button" aria-label=${`Complete ${item.summary}`} title=${`Complete ${item.summary}`}
                 ?disabled=${!canUpdate || this.pending.has(JSON.stringify([entity, item.uid]))}
-                @click=${() => void this.complete(entity!, item.uid)}></button>
+                @click=${() => void this.updateTask(entity!, item.uid, "completed")}></button>
               <span class="summary" title=${item.summary}>${item.summary}</span>
               ${due ? html`<span class="due" title=${`Due ${due}`}>${due}</span>` : nothing}
             </li>`;
           })}</ul>` : html`<div class="empty">${items ? "All done" : "Unavailable"}</div>`}
-          ${extra > 0 || error ? html`<div class="foot" role=${error ? "status" : "none"}>
-            ${extra > 0 ? `+ ${extra} more` : ""}${extra > 0 && error ? " · " : ""}${error ? "Couldn’t complete task" : ""}
+          ${extra > 0 || error || completed ? html`<div class="foot">
+            <span role=${error ? "status" : "none"}>${extra > 0 ? `+ ${extra} more` : ""}${extra > 0 && error ? " · " : ""}${error ?? ""}</span>
+            ${completed ? html`<button class="undo" type="button"
+              ?disabled=${!canUpdate || this.pending.has(JSON.stringify([entity, completed]))}
+              @click=${() => void this.updateTask(entity!, completed, "needs_action")}>Undo</button>` : nothing}
           </div>` : nothing}
           </div>
         </section>`;
@@ -293,17 +305,24 @@ export class AuroraFamilyTasksCard extends LitElement {
     ul { margin: 0; padding: 0; list-style: none; flex: none; }
     .task-row { display: flex; align-items: center; gap: 7px; box-sizing: border-box; height: var(--task-row-height); min-width: 0; border-block-end: 1px solid var(--divider-color, #dadde0); }
     li:last-child { border-block-end-color: transparent; }
-    button { border: 0; background: none; color: var(--task-accent); border-radius: 3px; padding: 0; width: 24px; height: 26px; flex: none; display: grid; place-items: center; cursor: pointer; }
-    button::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
+    .task-row button { border: 0; background: none; color: var(--task-accent); border-radius: 3px; padding: 0; width: 24px; height: 26px; flex: none; display: grid; place-items: center; cursor: pointer; }
+    .task-row button::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 3px; }
     button:disabled { opacity: .45; cursor: default; }
     .summary { min-width: 0; font-size: 17px; line-height: 1.05; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .due { margin-inline-start: auto; white-space: nowrap; flex: none; }
-    .foot { margin-block-start: 5px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .foot { margin-block-start: 5px; flex: none; display: flex; align-items: center; gap: 6px; }
+    .has-undo .foot { min-height: var(--task-footer-height, 26px); }
+    .foot span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .undo { border: 0; background: none; color: var(--primary-color); padding: 0 6px; min-height: var(--task-footer-height, 26px); cursor: pointer; }
     .empty { flex: 1; display: grid; place-items: center; }
     @container (max-width: 540px) {
       ha-card { height: auto; }
       .columns { height: auto; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 270px; }
       section + section { border-inline-start: 0; border-block-start: 1px solid var(--divider-color, #dadde0); }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      ha-card { --task-footer-height: 36px; }
+      .task-row button { width: 36px; height: 36px; }
     }
   `;
 }

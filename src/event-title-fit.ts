@@ -33,6 +33,7 @@ export class EventTitleFit implements ReactiveController {
     private host: ReactiveControllerHost & HTMLElement & { config: AuroraCalendarConfig },
     private layoutSelector: string,
     private additionalTargets: string,
+    private afterFit?: () => void,
   ) {
     host.addController(this);
   }
@@ -105,11 +106,12 @@ export class EventTitleFit implements ReactiveController {
     this.schedule();
   };
 
-  private schedule = (): void => {
+  schedule = (): void => {
     if (this.frame === undefined && this.host.isConnected) {
       this.frame = requestAnimationFrame(() => {
         this.frame = undefined;
         this.fitTitles();
+        this.afterFit?.();
       });
     }
   };

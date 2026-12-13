@@ -7,7 +7,7 @@ import { dayImageOpacityControl, renderDayMediaEditor } from "./day-media-editor
 import { normalizeViewMode, VIEW_MODES } from "./utils.js";
 import { dayImageOpacity, DEFAULT_WATERMARK_OPACITY, NEW_DAY_IMAGE_OPACITY, safeMediaSource, WATERMARK_POSITIONS } from "./day-media.js";
 import { resolveFamilyMedia, stableLocalPhoto } from "./family-media.js";
-import { displayedMonth, FamilyDisplayClock, FamilySubscription, familyRequest, stepDisplay, type DateEntry,
+import { FAMILY_EVENT_DEFAULTS, displayedMonth, FamilyDisplayClock, FamilySubscription, familyRequest, stepDisplay, type DateEntry,
   type DisplayPeriod, type FamilyProfile, type FamilySnapshot, type Photo } from "./family-profile.js";
 import { CONFIG_DEFAULTS, type HomeAssistant } from "./types.js";
 import { WALL_CONTROLS } from "./wall-display.js";
@@ -406,7 +406,7 @@ export class AuroraFamilyManagerCard extends LitElement {
   }
 
   private calendar() {
-    const settings = this.draft.calendar ?? {};
+    const settings = { ...FAMILY_EVENT_DEFAULTS, ...this.draft.calendar };
     const set = (patch: FamilyProfile["calendar"]) => this.change((draft) => { draft.calendar = { ...draft.calendar, ...patch }; });
     const sources = settings.sources ?? [];
     const wall = settings.wall_display ?? {};

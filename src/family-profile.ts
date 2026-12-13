@@ -14,6 +14,12 @@ export type DateEntry = {
   color?: string; icon?: string; display_mode?: "event" | "day_accent"; photo_mode?: "badge" | "watermark" | "fill";
   photo_opacity?: number; photo_scale?: number; photo_position?: Background["position"]; photo_fit?: Background["object_fit"];
 };
+export const FAMILY_EVENT_DEFAULTS = {
+  event_font_size: 18,
+  event_font_min_size: 12,
+  event_font_auto_fit: true,
+};
+
 export type FamilyCalendar = Partial<AuroraCalendarConfig> & {
   sources?: { entity: string; enabled?: boolean; label?: string; color?: string }[];
   default_view?: ViewMode;

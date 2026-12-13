@@ -151,6 +151,10 @@ it("subscribes to list updates and completes the configured entity without optim
   await flush(card);
   expect(callService).toHaveBeenCalledWith("todo", "update_item", { item: "milk", status: "completed" }, { entity_id: groceries });
   expect(root.querySelector(".summary")?.textContent).toBe("eggs");
+  root.querySelector<HTMLButtonElement>("button.undo")!.click();
+  await flush(card);
+  expect(callService).toHaveBeenLastCalledWith("todo", "update_item", { item: "milk", status: "needs_action" }, { entity_id: groceries });
+  expect(root.querySelector("button.undo")).toBeNull();
   emit({ items: [open("coffee")] });
   await flush(card);
   expect(root.querySelector(".summary")?.textContent).toBe("coffee");

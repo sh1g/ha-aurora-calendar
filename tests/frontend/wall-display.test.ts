@@ -1,4 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { AuroraFamilyManagerCard } from "../../src/family-manager-card";
+import { fitTitleSize, titleFitMinimum } from "../../src/event-title-fit";
 import { AuroraCalendarCard } from "../../src/aurora-calendar-card";
 import { CONFIG_DEFAULTS, type HomeAssistant } from "../../src/types";
 import { completeWallItems, wallDisplayOptions, wallRowHeights } from "../../src/wall-display";
@@ -89,3 +91,88 @@ it("counts only complete cards and reserves an overflow label when needed", () =
   expect(completeWallItems([30, 70], 40, 18)).toBe(0);
   expect(completeWallItems([], 40, 18)).toBe(0);
 });
+
+it.each([undefined, 14])("shows the managed minimum and preserves saved values (%s)", async (saved) => {
+  const manager = new AuroraFamilyManagerCard();
+  manager.setConfig({});
+  document.body.append(manager);
+  const calendar = saved ? { event_font_min_size: saved } : {};
+  manager["accept"]({ revision: 1, profile: { calendar } });
+  await manager.updateComplete;
+  const root = manager.shadowRoot!;
+  Array.from(root.querySelectorAll("nav button")).find(b => b.textContent === "Calendar")!.click();
+  await manager.updateComplete;
+  const field = Array.from(root.querySelectorAll("label")).find(l => l.textContent!.includes("Minimum event font"))!
+    .querySelector("input")!;
+  expect(field.valueAsNumber).toBe(saved ?? 12);
+  field.value = "12";
+  expect(field.checkValidity()).toBe(true);
+  const card = new AuroraCalendarCard();
+  card.setConfig({ type: config.type, family_profile: "family", ...calendar } as typeof config);
+  expect(card["_config"]).toMatchObject({ event_font_auto_fit: true, event_font_size: 18, event_font_min_size: saved ?? 12 });
+});
+
+it("only allows sub-12px width fitting below the emergency threshold", () => {
+  const fit = (word: string, width: number) => fitTitleSize(word, 90, titleFitMinimum(12, 18, 900, width),
+    18, false, (text, size) => text.length * size);
+  expect(fit("Park", 1080)).toBe(18);
+  expect(fit("Pickup", 1080)).toBe(15);
+  expect(fit("Appointment", 900)).toBe(12);
+  expect(fit("Appointment", 390)).toBeLessThan(12);
+});
+
+for (const mode of ["Month", "Biweek"] as const) {
+  it.each([2, 6])(mode + " measures complete Feb 5 cards after height fitting (%i events)", async (count) => {
+    const card = new AuroraCalendarCard();
+    const events = Array.from({ length: count }, (_, i) => ({
+      summary: i ? "SDSUSD Family Friday & Coffee with the Principal (tentative)" : "Aurora Test Holiday",
+      start: { date: "2027-02-05" }, end: { date: "2027-02-06" },
+    }));
+    card.setConfig({ ...config, family_profile: "family", wall_display: { enabled: true } });
+    card.hass = {
+      states: {}, callApi: async () => events, connection: {
+        subscribeEvents: async () => () => undefined,
+        subscribeMessage: async (cb: (snapshot: FamilySnapshot) => void) => {
+          cb({ revision: 1, profile: { display: { year: 2027, month: 2, follow_current_month: false },
+            calendar: { default_view: mode, sources: [{ entity: "calendar.test" }],
+              event_font_auto_fit: true, event_font_min_size: 12, event_font_size: 18 } } });
+          return () => undefined;
+        },
+      },
+    } as unknown as HomeAssistant;
+    document.body.append(card);
+    await card.updateComplete;
+    const month = card.shadowRoot!.querySelector("aurora-calendar-month")!;
+    const root = month.shadowRoot!;
+    await vi.waitFor(() => expect(root.querySelectorAll(".aurora-event-chip")).toHaveLength(count));
+    const grid = root.querySelector<HTMLElement>(".cells")!;
+    const cell = grid.querySelector(".aurora-event-chip")!.closest(".cell")!;
+    const scroller = cell.querySelector(".events-scroll")!;
+    const chips = Array.from(cell.querySelectorAll<HTMLElement>(".aurora-event-chip"));
+    const overflow = cell.querySelector<HTMLButtonElement>(".wall-overflow")!;
+    const titles = chips.map(chip => chip.querySelector<HTMLElement>("[data-event-title]")!);
+    const key = "--aurora-fitted-title-size";
+    const seed = () => titles.forEach(title => title.style.setProperty(key, "18px"));
+    const size = () => parseFloat(titles[0].style.getPropertyValue(key));
+    seed();
+    // happy-dom has no layout engine. Model line wrapping with a height jump above 12px.
+    let height = 100;
+    Object.defineProperty(grid, "clientHeight", { value: 360 });
+    cell.getBoundingClientRect = () => new DOMRect(0, 0, 150, height + 40);
+    scroller.getBoundingClientRect = () => new DOMRect(0, 0, 140, height);
+    chips.forEach((chip, i) => {
+      chip.getBoundingClientRect = () => new DOMRect(0, 0, 140, (i + 1) * (size() > 12 ? 85 : 48));
+    });
+    month["_fitWallRows"]();
+    expect(size()).toBe(12);
+    expect(chips.filter(c => !c.hasAttribute("data-wall-omitted"))).toHaveLength(count === 2 ? 2 : 1);
+    expect(overflow.hidden).toBe(count === 2);
+    expect(overflow.textContent).toBe(count === 2 ? "" : "+5");
+    height = 600;
+    seed();
+    month["_fitWallRows"]();
+    expect(size()).toBe(18);
+    expect(overflow.hidden).toBe(true);
+    expect(cell.querySelector("[data-wall-omitted]")).toBeNull();
+  });
+}
